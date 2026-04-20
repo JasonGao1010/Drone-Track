@@ -1,0 +1,18 @@
+{
+  "group": "21",
+  "video": "raw/videos/21/192.168.1.64_01_20260106081611954.mp4",
+  "fps": 25.0,
+  "total_frames": 2484,
+  "frame_step": 10,
+  "processed_frames": 249,
+  "detections": 276,
+  "tracks": 12,
+  "persistent_tracks": 6,
+  "tile_size": 448,
+  "tile_overlap": 0.6,
+  "imgsz": 896,
+  "profile": "adaptive",
+  "conf": 0.35,
+  "iou": 0.45,
+  "weights": "experiments/exp-20260419-r004-yolo-train-v3-g17/weights/best.pt"
+}

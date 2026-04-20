@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Generated experiment artifacts can be large. Keep source scripts and logs tracked.
+experiments/*/samples/
+experiments/*/rgb_motion_baseline/
+experiments/*/rgb_motion_baseline_seq/
+experiments/*/weights/
+raw/videos/
+
+# Local-only ARIS upstream wiring. Keep the source metadata, skip local symlinked vendor tree.
+.aris/upstream/
+.agents/skills/aris
+tools
+templates

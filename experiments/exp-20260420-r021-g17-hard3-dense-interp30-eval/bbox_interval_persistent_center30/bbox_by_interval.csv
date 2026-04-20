@@ -1,0 +1,6 @@
+group,interval,start_sec,end_sec,frames,source,note,tp,fp,fn,precision,recall,f1
+17,clear,44.0,69.0,0,labels,target appears and is relatively clear,0,0,0,0.0,0.0,0.0
+17,difficult,69.0,199.0,1083,labels,target visible but harder interval,1024,9,59,0.9912875121006777,0.9455216989843028,0.9678638941398867
+17,hard_1,69.0,112.33333333333334,0,derived,subdivided from difficult interval,0,0,0,0.0,0.0,0.0
+17,hard_2,112.33333333333334,155.66666666666669,0,derived,subdivided from difficult interval,0,0,0,0.0,0.0,0.0
+17,hard_3,155.66666666666669,199.0,1083,derived,subdivided from difficult interval,1024,9,59,0.9912875121006777,0.9455216989843028,0.9678638941398867

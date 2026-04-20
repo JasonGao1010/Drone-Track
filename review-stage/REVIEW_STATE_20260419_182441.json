@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "agent_id": "local-self-review",
+  "status": "completed",
+  "last_score": 6.8,
+  "last_verdict": "almost",
+  "pending_experiments": [],
+  "timestamp": "2026-04-19T18:24:41+08:00"
+}

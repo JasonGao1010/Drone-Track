@@ -1,0 +1,18 @@
+{
+  "group": "01",
+  "video": "raw/videos/01/192.168.1.64_01_20251211164226672.mp4",
+  "fps": 25.0,
+  "total_frames": 4459,
+  "processed_frames": 446,
+  "frame_step": 10,
+  "detections": 440,
+  "tracks": 128,
+  "persistent_tracks": 46,
+  "min_track_hits": 3,
+  "outputs": {
+    "detections_csv": "experiments/exp-20260419-b1-association-sweep/runs/070_thr12_mina3_maxa300_box64_dist60_gap5_hits3/group_01/detections.csv",
+    "tracks_json": "experiments/exp-20260419-b1-association-sweep/runs/070_thr12_mina3_maxa300_box64_dist60_gap5_hits3/group_01/tracks.json",
+    "summary_json": "experiments/exp-20260419-b1-association-sweep/runs/070_thr12_mina3_maxa300_box64_dist60_gap5_hits3/group_01/summary.json",
+    "preview_dir": "experiments/exp-20260419-b1-association-sweep/runs/070_thr12_mina3_maxa300_box64_dist60_gap5_hits3/group_01/preview_frames"
+  }
+}

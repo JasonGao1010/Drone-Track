@@ -1,0 +1,23 @@
+{
+  "group": "17",
+  "video": "raw/videos/17/192.168.1.64_01_20260106074624921.mp4",
+  "fps": 25.0,
+  "total_frames": 5359,
+  "frame_step": 10,
+  "processed_frames": 536,
+  "detections": 368,
+  "tracks": 28,
+  "persistent_tracks": 11,
+  "tile_size": 448,
+  "tile_overlap": 0.6,
+  "imgsz": 896,
+  "profile": "adaptive",
+  "conf": 0.4,
+  "iou": 0.45,
+  "weights": "experiments/exp-20260419-r004-yolo-train-v3-g17/weights/best.pt",
+  "max_distance": 95.0,
+  "max_gap": 5,
+  "use_motion_prediction": false,
+  "score_match_beta": 0.0,
+  "min_track_mean_score": 0.0
+}

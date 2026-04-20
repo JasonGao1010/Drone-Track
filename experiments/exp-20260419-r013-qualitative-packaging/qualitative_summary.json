@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "g01_clear_stable",
+    "group": "01",
+    "frame": 50,
+    "time_sec": 2.0,
+    "title": "Group 01 clear segment",
+    "caption": "Clear high-resolution case: tiled detector routes are stable; B1 still produces clutter boxes.",
+    "output": "experiments/exp-20260419-r013-qualitative-packaging/g01_clear_stable.png",
+    "gt_boxes": 1,
+    "crop": [
+      671,
+      196,
+      1667,
+      1192
+    ],
+    "detections": {
+      "B1 RGB motion": 2,
+      "YOLOv1 tiled": 1,
+      "Clean R010": 1,
+      "R020-R017 demo": 1
+    }
+  },
+  {
+    "slug": "g17_no_target_fp",
+    "group": "17",
+    "frame": 600,
+    "time_sec": 24.0,
+    "title": "Group 17 no-target interval",
+    "caption": "No-target interval: the classical motion baseline fires on background motion, while detector routes stay quiet.",
+    "output": "experiments/exp-20260419-r013-qualitative-packaging/g17_no_target_fp.png",
+    "gt_boxes": 0,
+    "crop": [
+      490,
+      360,
+      850,
+      720
+    ],
+    "detections": {
+      "B1 RGB motion": 8,
+      "YOLOv1 tiled": 0,
+      "Clean R010": 0,
+      "R020-R017 demo": 0
+    }
+  },
+  {
+    "slug": "g17_hard3_recovery",
+    "group": "17",
+    "frame": 3890,
+    "time_sec": 155.6,
+    "title": "Group 17 hard_3 tiny target",
+    "caption": "Hardest low-resolution slice: R020-R017 recovers the tiny target missed by the clean temporal-split routes.",
+    "output": "experiments/exp-20260419-r013-qualitative-packaging/g17_hard3_recovery.png",
+    "gt_boxes": 1,
+    "crop": [
+      367,
+      173,
+      727,
+      533
+    ],
+    "detections": {
+      "B1 RGB motion": 0,
+      "YOLOv1 tiled": 0,
+      "Clean R010": 0,
+      "R020-R017 demo": 1
+    }
+  },
+  {
+    "slug": "g21_difficult_background",
+    "group": "21",
+    "frame": 1280,
+    "time_sec": 51.2,
+    "title": "Group 21 difficult background",
+    "caption": "Complex background interval: the adaptive/deployment route keeps the target localized where earlier baselines miss.",
+    "output": "experiments/exp-20260419-r013-qualitative-packaging/g21_difficult_background.png",
+    "gt_boxes": 1,
+    "crop": [
+      449,
+      170,
+      809,
+      530
+    ],
+    "detections": {
+      "B1 RGB motion": 0,
+      "YOLOv1 tiled": 0,
+      "Clean R010": 1,
+      "R020-R017 demo": 1
+    }
+  },
+  {
+    "slug": "g01_remaining_failure",
+    "group": "01",
+    "frame": 3700,
+    "time_sec": 148.0,
+    "title": "Remaining miss case",
+    "caption": "Honest failure: a late high-resolution frame where all compared routes miss the annotated target.",
+    "output": "experiments/exp-20260419-r013-qualitative-packaging/g01_remaining_failure.png",
+    "gt_boxes": 1,
+    "crop": [
+      1108,
+      506,
+      1468,
+      866
+    ],
+    "detections": {
+      "B1 RGB motion": 0,
+      "YOLOv1 tiled": 0,
+      "Clean R010": 0,
+      "R020-R017 demo": 0
+    }
+  }
+]

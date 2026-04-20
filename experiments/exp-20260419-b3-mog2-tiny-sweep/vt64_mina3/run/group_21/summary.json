@@ -1,0 +1,25 @@
+{
+  "group": "21",
+  "video": "raw/videos/21/192.168.1.64_01_20260106081611954.mp4",
+  "fps": 25.0,
+  "total_frames": 2484,
+  "processed_frames": 249,
+  "frame_step": 10,
+  "detections": 387,
+  "tracks": 123,
+  "persistent_tracks": 43,
+  "min_track_hits": 3,
+  "motion_mode": "mog2",
+  "mog2": {
+    "history": 300,
+    "var_threshold": 64.0,
+    "learning_rate": -1.0,
+    "warmup_frames": 50
+  },
+  "outputs": {
+    "detections_csv": "experiments/exp-20260419-b3-mog2-tiny-sweep/vt64_mina3/run/group_21/detections.csv",
+    "tracks_json": "experiments/exp-20260419-b3-mog2-tiny-sweep/vt64_mina3/run/group_21/tracks.json",
+    "summary_json": "experiments/exp-20260419-b3-mog2-tiny-sweep/vt64_mina3/run/group_21/summary.json",
+    "preview_dir": "experiments/exp-20260419-b3-mog2-tiny-sweep/vt64_mina3/run/group_21/preview_frames"
+  }
+}

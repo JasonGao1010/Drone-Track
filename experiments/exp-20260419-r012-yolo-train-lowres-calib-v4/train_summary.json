@@ -1,0 +1,12 @@
+{
+  "dataset_dir": "/home/jasongao/Study/drone_detect_v3/experiments/exp-20260419-r012-yolo-dataset-lowres-calib-v4",
+  "weights": "experiments/exp-20260419-r004-yolo-train-v3-g17/weights/best.pt",
+  "epochs_requested": 10,
+  "epochs_completed": 2,
+  "imgsz": 896,
+  "batch": 16,
+  "device": "0",
+  "best": "/home/jasongao/Study/drone_detect_v3/experiments/exp-20260419-r012-yolo-train-lowres-calib-v4/weights/best.pt",
+  "last": "/home/jasongao/Study/drone_detect_v3/experiments/exp-20260419-r012-yolo-train-lowres-calib-v4/weights/last.pt",
+  "note": "Training was intentionally stopped after epoch 2 because the deployment-calibration checkpoint was already sufficient for video-level validation."
+}

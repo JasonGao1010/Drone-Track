@@ -1,0 +1,4 @@
+group,gt_track_id,gt_frames,matched_frames,track_recall,det_track_fragments,matched_detector_track_ids,id_switches,det_track_ids
+01,0,443,414,0.9345372460496614,6,3,2,1 2 3
+17,0,427,92,0.2154566744730679,6,2,1,10 16
+21,0,245,132,0.5387755102040817,7,3,2,1 12 13

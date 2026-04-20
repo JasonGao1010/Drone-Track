@@ -1,0 +1,56 @@
+[
+  {
+    "group": "01",
+    "video": "raw/videos/01/192.168.1.64_01_20251211164226672.mp4",
+    "fps": 25.0,
+    "total_frames": 4459,
+    "processed_frames": 446,
+    "frame_step": 10,
+    "detections": 440,
+    "tracks": 128,
+    "persistent_tracks": 46,
+    "min_track_hits": 3,
+    "outputs": {
+      "detections_csv": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_01/detections.csv",
+      "tracks_json": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_01/tracks.json",
+      "summary_json": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_01/summary.json",
+      "preview_dir": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_01/preview_frames"
+    }
+  },
+  {
+    "group": "17",
+    "video": "raw/videos/17/192.168.1.64_01_20260106074624921.mp4",
+    "fps": 25.0,
+    "total_frames": 5359,
+    "processed_frames": 536,
+    "frame_step": 10,
+    "detections": 545,
+    "tracks": 256,
+    "persistent_tracks": 50,
+    "min_track_hits": 3,
+    "outputs": {
+      "detections_csv": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_17/detections.csv",
+      "tracks_json": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_17/tracks.json",
+      "summary_json": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_17/summary.json",
+      "preview_dir": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_17/preview_frames"
+    }
+  },
+  {
+    "group": "21",
+    "video": "raw/videos/21/192.168.1.64_01_20260106081611954.mp4",
+    "fps": 25.0,
+    "total_frames": 2484,
+    "processed_frames": 249,
+    "frame_step": 10,
+    "detections": 252,
+    "tracks": 79,
+    "persistent_tracks": 19,
+    "min_track_hits": 3,
+    "outputs": {
+      "detections_csv": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_21/detections.csv",
+      "tracks_json": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_21/tracks.json",
+      "summary_json": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_21/summary.json",
+      "preview_dir": "experiments/exp-20260419-b1-association-sweep/runs/058_thr12_mina2_maxa300_box64_dist60_gap5_hits3/group_21/preview_frames"
+    }
+  }
+]

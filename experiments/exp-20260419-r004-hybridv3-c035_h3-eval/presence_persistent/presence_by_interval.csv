@@ -1,0 +1,12 @@
+group,start_sec,end_sec,target_present,subset,tp,fp,tn,fn,precision,recall,f1,accuracy,false_positive_rate,note
+01,0.0,21.0,1,clear,53,0,0,0,1.0,1.0,1.0,1.0,0.0,target visible from start
+01,23.0,90.0,1,clear,167,0,0,0,1.0,1.0,1.0,1.0,0.0,target visible
+01,90.0,130.0,1,difficult,100,0,0,0,1.0,1.0,1.0,1.0,0.0,target visible but harder background
+17,0.0,23.0,0,no_target,0,0,58,0,0.0,0.0,0.0,1.0,0.0,no target before about 44s
+17,24.0,44.0,0,no_target,0,1,49,0,0.0,0.0,0.0,0.98,0.02,no target before about 44s
+17,44.0,69.0,1,clear,63,0,0,0,1.0,1.0,1.0,1.0,0.0,target appears and is relatively clear
+17,69.0,199.0,1,difficult,217,0,0,108,1.0,0.6676923076923077,0.8007380073800737,0.6676923076923077,0.0,target visible but harder interval
+21,0.0,11.0,1,clear,28,0,0,0,1.0,1.0,1.0,1.0,0.0,target visible from start
+21,13.0,40.0,1,normal,67,0,0,0,1.0,1.0,1.0,1.0,0.0,target visible
+21,40.0,75.0,1,difficult,86,0,0,2,1.0,0.9772727272727273,0.9885057471264368,0.9772727272727273,0.0,difficult background interval
+21,87.0,99.0,1,clear,28,0,0,2,1.0,0.9333333333333333,0.9655172413793104,0.9333333333333333,0.0,clearest late interval

@@ -1,0 +1,13 @@
+group,interval,start_sec,end_sec,frames,source,note,tp,fp,fn,precision,recall,f1
+01,clear,0.0,21.0,53,labels,target visible from start,53,0,0,1.0,1.0,1.0
+01,clear,23.0,90.0,167,labels,target visible,167,0,0,1.0,1.0,1.0
+01,difficult,90.0,130.0,100,labels,target visible but harder background,100,0,0,1.0,1.0,1.0
+17,clear,44.0,69.0,63,labels,target appears and is relatively clear,63,0,0,1.0,1.0,1.0
+17,difficult,69.0,199.0,325,labels,target visible but harder interval,184,0,141,1.0,0.5661538461538461,0.7229862475442044
+17,hard_1,69.0,112.33333333333334,108,derived,subdivided from difficult interval,102,0,6,1.0,0.9444444444444444,0.9714285714285714
+17,hard_2,112.33333333333334,155.66666666666669,109,derived,subdivided from difficult interval,64,0,45,1.0,0.5871559633027523,0.7398843930635839
+17,hard_3,155.66666666666669,199.0,108,derived,subdivided from difficult interval,18,0,90,1.0,0.16666666666666666,0.2857142857142857
+21,clear,0.0,11.0,28,labels,target visible from start,28,14,0,0.6666666666666666,1.0,0.8
+21,normal,13.0,40.0,67,labels,target visible,67,15,0,0.8170731707317073,1.0,0.8993288590604027
+21,difficult,40.0,75.0,88,labels,difficult background interval,82,0,6,1.0,0.9318181818181818,0.9647058823529412
+21,clear,87.0,99.0,30,labels,clearest late interval,18,8,12,0.6923076923076923,0.6,0.6428571428571429

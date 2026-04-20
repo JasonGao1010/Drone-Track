@@ -1,0 +1,100 @@
+{
+  "run_dir": "experiments/exp-20260419-yolo-g17-infer-v2-c020",
+  "labels": "labels/interval_labels.csv",
+  "require_persistent": true,
+  "min_track_hits": 3,
+  "overall": {
+    "tp": 232,
+    "fp": 10,
+    "tn": 98,
+    "fn": 156,
+    "precision": 0.9586776859504132,
+    "recall": 0.5979381443298969,
+    "f1": 0.7365079365079364,
+    "accuracy": 0.6653225806451613,
+    "false_positive_rate": 0.09259259259259259
+  },
+  "by_group": {
+    "17": {
+      "tp": 232,
+      "fp": 10,
+      "tn": 98,
+      "fn": 156,
+      "precision": 0.9586776859504132,
+      "recall": 0.5979381443298969,
+      "f1": 0.7365079365079364,
+      "accuracy": 0.6653225806451613,
+      "false_positive_rate": 0.09259259259259259
+    }
+  },
+  "by_interval": [
+    {
+      "group": "17",
+      "start_sec": 0.0,
+      "end_sec": 23.0,
+      "target_present": "0",
+      "subset": "no_target",
+      "tp": 0,
+      "fp": 5,
+      "tn": 53,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9137931034482759,
+      "false_positive_rate": 0.08620689655172414,
+      "note": "no target before about 44s"
+    },
+    {
+      "group": "17",
+      "start_sec": 24.0,
+      "end_sec": 44.0,
+      "target_present": "0",
+      "subset": "no_target",
+      "tp": 0,
+      "fp": 5,
+      "tn": 45,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.9,
+      "false_positive_rate": 0.1,
+      "note": "no target before about 44s"
+    },
+    {
+      "group": "17",
+      "start_sec": 44.0,
+      "end_sec": 69.0,
+      "target_present": "1",
+      "subset": "clear",
+      "tp": 62,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9841269841269841,
+      "f1": 0.9919999999999999,
+      "accuracy": 0.9841269841269841,
+      "false_positive_rate": 0.0,
+      "note": "target appears and is relatively clear"
+    },
+    {
+      "group": "17",
+      "start_sec": 69.0,
+      "end_sec": 199.0,
+      "target_present": "1",
+      "subset": "difficult",
+      "tp": 170,
+      "fp": 0,
+      "tn": 0,
+      "fn": 155,
+      "precision": 1.0,
+      "recall": 0.5230769230769231,
+      "f1": 0.686868686868687,
+      "accuracy": 0.5230769230769231,
+      "false_positive_rate": 0.0,
+      "note": "target visible but harder interval"
+    }
+  ]
+}

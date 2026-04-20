@@ -1,0 +1,6 @@
+path: /home/jasongao/Study/drone_detect_v3/experiments/exp-20260419-r012-yolo-dataset-lowres-calib-v4
+train: images/train
+val: images/train
+test: images/train
+names:
+  0: drone

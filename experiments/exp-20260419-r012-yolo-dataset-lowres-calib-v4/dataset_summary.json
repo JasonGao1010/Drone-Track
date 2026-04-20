@@ -1,0 +1,55 @@
+{
+  "groups": [
+    "17",
+    "21"
+  ],
+  "modality": "rgb",
+  "frame_stride": 5,
+  "frame_stride_overrides": {
+    "17": 2,
+    "21": 5
+  },
+  "tile_size": 448,
+  "tile_overlap": 0.6,
+  "positive_tile_policy": "all_center",
+  "split_mode": "all_train",
+  "label_expand_ratio": 0.25,
+  "label_min_width": 28.0,
+  "label_min_height": 18.0,
+  "17": {
+    "video": "raw/videos/17/192.168.1.64_01_20260106074624921.mp4",
+    "frame_stride": 2,
+    "annotated_frames": 4269,
+    "ignored_frames": 1,
+    "generated_tiles": 17398,
+    "positive_tiles": 14720,
+    "background_tiles": 2678,
+    "image_width": 1280,
+    "image_height": 720
+  },
+  "21": {
+    "video": "raw/videos/21/192.168.1.64_01_20260106081611954.mp4",
+    "frame_stride": 5,
+    "annotated_frames": 2449,
+    "ignored_frames": 32,
+    "generated_tiles": 3978,
+    "positive_tiles": 3488,
+    "background_tiles": 490,
+    "image_width": 1280,
+    "image_height": 720
+  },
+  "splits": {
+    "train": {
+      "tiles": 21376,
+      "positive_tiles": 18208
+    },
+    "val": {
+      "tiles": 0,
+      "positive_tiles": 0
+    },
+    "test": {
+      "tiles": 0,
+      "positive_tiles": 0
+    }
+  }
+}

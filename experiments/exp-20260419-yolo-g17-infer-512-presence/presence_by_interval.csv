@@ -1,0 +1,5 @@
+group,start_sec,end_sec,target_present,subset,tp,fp,tn,fn,precision,recall,f1,accuracy,false_positive_rate,note
+17,0.0,23.0,0,no_target,0,0,58,0,0.0,0.0,0.0,1.0,0.0,no target before about 44s
+17,24.0,44.0,0,no_target,0,1,49,0,0.0,0.0,0.0,0.98,0.02,no target before about 44s
+17,44.0,69.0,1,clear,63,0,0,0,1.0,1.0,1.0,1.0,0.0,target appears and is relatively clear
+17,69.0,199.0,1,difficult,144,0,0,181,1.0,0.4430769230769231,0.6140724946695096,0.4430769230769231,0.0,target visible but harder interval

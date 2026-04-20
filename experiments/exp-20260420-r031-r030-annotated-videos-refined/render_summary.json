@@ -1,0 +1,43 @@
+{
+  "run_dir": "experiments/exp-20260420-r030-r023b-featureaware-boxcalib",
+  "title": "R030 final system: detector + tracker + motion bridge + feature-aware box calibration",
+  "mark_bridge": true,
+  "groups": [
+    {
+      "group": "01",
+      "video": "raw/videos/01/192.168.1.64_01_20251211164226672.mp4",
+      "output": "experiments/exp-20260420-r031-r030-annotated-videos-refined/group_01_r023b_detection_tracking.mp4",
+      "source_width": 2688,
+      "source_height": 1520,
+      "output_width": 1280,
+      "output_height": 724,
+      "fps": 25.0,
+      "rendered_frames": 4451,
+      "detections_drawn": 4342
+    },
+    {
+      "group": "17",
+      "video": "raw/videos/17/192.168.1.64_01_20260106074624921.mp4",
+      "output": "experiments/exp-20260420-r031-r030-annotated-videos-refined/group_17_r023b_detection_tracking.mp4",
+      "source_width": 1280,
+      "source_height": 720,
+      "output_width": 1280,
+      "output_height": 720,
+      "fps": 25.0,
+      "rendered_frames": 5356,
+      "detections_drawn": 4092
+    },
+    {
+      "group": "21",
+      "video": "raw/videos/21/192.168.1.64_01_20260106081611954.mp4",
+      "output": "experiments/exp-20260420-r031-r030-annotated-videos-refined/group_21_r023b_detection_tracking.mp4",
+      "source_width": 1280,
+      "source_height": 720,
+      "output_width": 1280,
+      "output_height": 720,
+      "fps": 25.0,
+      "rendered_frames": 2481,
+      "detections_drawn": 2472
+    }
+  ]
+}

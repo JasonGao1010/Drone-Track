@@ -1,0 +1,101 @@
+{
+  "overall": {
+    "tp": 2048,
+    "fp": 18,
+    "fn": 118,
+    "precision": 0.9912875121006777,
+    "recall": 0.9455216989843028,
+    "f1": 0.9678638941398867
+  },
+  "by_group": {
+    "17": {
+      "tp": 2048,
+      "fp": 18,
+      "fn": 118,
+      "precision": 0.9912875121006777,
+      "recall": 0.9455216989843028,
+      "f1": 0.9678638941398867
+    }
+  },
+  "by_interval": [
+    {
+      "group": "17",
+      "interval": "clear",
+      "start_sec": 44.0,
+      "end_sec": 69.0,
+      "frames": 0,
+      "source": "labels",
+      "note": "target appears and is relatively clear",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "group": "17",
+      "interval": "difficult",
+      "start_sec": 69.0,
+      "end_sec": 199.0,
+      "frames": 1083,
+      "source": "labels",
+      "note": "target visible but harder interval",
+      "tp": 1024,
+      "fp": 9,
+      "fn": 59,
+      "precision": 0.9912875121006777,
+      "recall": 0.9455216989843028,
+      "f1": 0.9678638941398867
+    },
+    {
+      "group": "17",
+      "interval": "hard_1",
+      "start_sec": 69.0,
+      "end_sec": 112.33333333333334,
+      "frames": 0,
+      "source": "derived",
+      "note": "subdivided from difficult interval",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "group": "17",
+      "interval": "hard_2",
+      "start_sec": 112.33333333333334,
+      "end_sec": 155.66666666666669,
+      "frames": 0,
+      "source": "derived",
+      "note": "subdivided from difficult interval",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "group": "17",
+      "interval": "hard_3",
+      "start_sec": 155.66666666666669,
+      "end_sec": 199.0,
+      "frames": 1083,
+      "source": "derived",
+      "note": "subdivided from difficult interval",
+      "tp": 1024,
+      "fp": 9,
+      "fn": 59,
+      "precision": 0.9912875121006777,
+      "recall": 0.9455216989843028,
+      "f1": 0.9678638941398867
+    }
+  ],
+  "run_dir": "experiments/exp-20260420-r021-g17-hard3-dense-interp30",
+  "bbox_by_frame": "experiments/exp-20260420-r021-g17-hard3-dense-interp30-eval/bbox_persistent_center30/bbox_by_frame.csv",
+  "labels": "labels/interval_labels.csv",
+  "subdivide_group17_hard": true
+}

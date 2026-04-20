@@ -1,0 +1,6862 @@
+[
+  {
+    "track_id": 1,
+    "last_center": [
+      512.451048951049,
+      45.60489510489511
+    ],
+    "last_frame": 100,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 36,
+        "w": 21,
+        "h": 20,
+        "area": 286,
+        "cx": 512.451048951049,
+        "cy": 45.60489510489511,
+        "score": 286.0,
+        "frame": 100,
+        "time_sec": 4.0,
+        "ir_overlap_current": 0.299359,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.299359,
+        "ir_motion_pixels_best": 467,
+        "ir_validated": 1,
+        "track_id": 1
+      }
+    ]
+  },
+  {
+    "track_id": 2,
+    "last_center": [
+      510.72222222222223,
+      32.63492063492063
+    ],
+    "last_frame": 180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 126,
+        "cx": 510.72222222222223,
+        "cy": 32.63492063492063,
+        "score": 126.0,
+        "frame": 180,
+        "time_sec": 7.2,
+        "ir_overlap_current": 0.205,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.205,
+        "ir_motion_pixels_best": 205,
+        "ir_validated": 1,
+        "track_id": 2
+      }
+    ]
+  },
+  {
+    "track_id": 3,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 180,
+        "time_sec": 7.2,
+        "ir_overlap_current": 0.230769,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.230769,
+        "ir_motion_pixels_best": 174,
+        "ir_validated": 1,
+        "track_id": 3
+      }
+    ]
+  },
+  {
+    "track_id": 4,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 250,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 230,
+        "time_sec": 9.2,
+        "ir_overlap_current": 0.132231,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.132231,
+        "ir_motion_pixels_best": 64,
+        "ir_validated": 1,
+        "track_id": 4
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 250,
+        "time_sec": 10.0,
+        "ir_overlap_current": 0.022727,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.022727,
+        "ir_motion_pixels_best": 11,
+        "ir_validated": 1,
+        "track_id": 4
+      }
+    ]
+  },
+  {
+    "track_id": 5,
+    "last_center": [
+      512.3275862068965,
+      45.57586206896552
+    ],
+    "last_frame": 350,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 36,
+        "w": 21,
+        "h": 20,
+        "area": 290,
+        "cx": 512.3275862068965,
+        "cy": 45.57586206896552,
+        "score": 290.0,
+        "frame": 350,
+        "time_sec": 14.0,
+        "ir_overlap_current": 0.023077,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.023077,
+        "ir_motion_pixels_best": 36,
+        "ir_validated": 1,
+        "track_id": 5
+      }
+    ]
+  },
+  {
+    "track_id": 6,
+    "last_center": [
+      510.8,
+      32.632
+    ],
+    "last_frame": 430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 29,
+        "w": 20,
+        "h": 9,
+        "area": 125,
+        "cx": 510.8,
+        "cy": 32.632,
+        "score": 125.0,
+        "frame": 430,
+        "time_sec": 17.2,
+        "ir_overlap_current": 0.210256,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.210256,
+        "ir_motion_pixels_best": 205,
+        "ir_validated": 1,
+        "track_id": 6
+      }
+    ]
+  },
+  {
+    "track_id": 7,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 430,
+        "time_sec": 17.2,
+        "ir_overlap_current": 0.229443,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.229443,
+        "ir_motion_pixels_best": 173,
+        "ir_validated": 1,
+        "track_id": 7
+      }
+    ]
+  },
+  {
+    "track_id": 8,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 500,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 480,
+        "time_sec": 19.2,
+        "ir_overlap_current": 0.134298,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.134298,
+        "ir_motion_pixels_best": 65,
+        "ir_validated": 1,
+        "track_id": 8
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 500,
+        "time_sec": 20.0,
+        "ir_overlap_current": 0.171488,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.171488,
+        "ir_motion_pixels_best": 83,
+        "ir_validated": 1,
+        "track_id": 8
+      }
+    ]
+  },
+  {
+    "track_id": 9,
+    "last_center": [
+      509.4920634920635,
+      48.05291005291005
+    ],
+    "last_frame": 500,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 189,
+        "cx": 509.4920634920635,
+        "cy": 48.05291005291005,
+        "score": 189.0,
+        "frame": 500,
+        "time_sec": 20.0,
+        "ir_overlap_current": 0.247059,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.247059,
+        "ir_motion_pixels_best": 336,
+        "ir_validated": 1,
+        "track_id": 9
+      }
+    ]
+  },
+  {
+    "track_id": 10,
+    "last_center": [
+      134.0,
+      290.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 132,
+        "y": 287,
+        "w": 5,
+        "h": 7,
+        "area": 23,
+        "cx": 134.0,
+        "cy": 290.0,
+        "score": 23.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 418,
+        "ir_validated": 1,
+        "track_id": 10
+      }
+    ]
+  },
+  {
+    "track_id": 11,
+    "last_center": [
+      670.0,
+      298.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 668,
+        "y": 296,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 670.0,
+        "cy": 298.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 400,
+        "ir_validated": 1,
+        "track_id": 11
+      }
+    ]
+  },
+  {
+    "track_id": 12,
+    "last_center": [
+      729.5,
+      303.5
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 724,
+        "y": 301,
+        "w": 12,
+        "h": 6,
+        "area": 44,
+        "cx": 729.5,
+        "cy": 303.5,
+        "score": 44.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 609,
+        "ir_validated": 1,
+        "track_id": 12
+      }
+    ]
+  },
+  {
+    "track_id": 13,
+    "last_center": [
+      825.5,
+      320.0
+    ],
+    "last_frame": 590,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 801,
+        "y": 301,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 803.0,
+        "cy": 303.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 361,
+        "ir_validated": 1,
+        "track_id": 13
+      },
+      {
+        "x": 823,
+        "y": 318,
+        "w": 6,
+        "h": 5,
+        "area": 18,
+        "cx": 825.5,
+        "cy": 320.0,
+        "score": 18.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 399,
+        "ir_validated": 1,
+        "track_id": 13
+      }
+    ]
+  },
+  {
+    "track_id": 14,
+    "last_center": [
+      785.0,
+      333.0
+    ],
+    "last_frame": 590,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 790,
+        "y": 303,
+        "w": 9,
+        "h": 12,
+        "area": 58,
+        "cx": 794.4827586206897,
+        "cy": 308.2413793103448,
+        "score": 58.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 700,
+        "ir_validated": 1,
+        "track_id": 14
+      },
+      {
+        "x": 782,
+        "y": 331,
+        "w": 7,
+        "h": 5,
+        "area": 23,
+        "cx": 785.0,
+        "cy": 333.0,
+        "score": 23.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 418,
+        "ir_validated": 1,
+        "track_id": 14
+      }
+    ]
+  },
+  {
+    "track_id": 15,
+    "last_center": [
+      781.5555555555555,
+      309.2
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 778,
+        "y": 305,
+        "w": 8,
+        "h": 10,
+        "area": 45,
+        "cx": 781.5555555555555,
+        "cy": 309.2,
+        "score": 45.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 598,
+        "ir_validated": 1,
+        "track_id": 15
+      }
+    ]
+  },
+  {
+    "track_id": 16,
+    "last_center": [
+      698.52,
+      316.57666666666665
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 674,
+        "y": 311,
+        "w": 48,
+        "h": 10,
+        "area": 300,
+        "cx": 698.52,
+        "cy": 316.57666666666665,
+        "score": 300.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 2002,
+        "ir_validated": 1,
+        "track_id": 16
+      }
+    ]
+  },
+  {
+    "track_id": 17,
+    "last_center": [
+      644.5,
+      315.5
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 642,
+        "y": 313,
+        "w": 6,
+        "h": 6,
+        "area": 24,
+        "cx": 644.5,
+        "cy": 315.5,
+        "score": 24.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 420,
+        "ir_validated": 1,
+        "track_id": 17
+      }
+    ]
+  },
+  {
+    "track_id": 18,
+    "last_center": [
+      519.1914893617021,
+      305.3670212765957
+    ],
+    "last_frame": 590,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 487,
+        "y": 314,
+        "w": 8,
+        "h": 7,
+        "area": 36,
+        "cx": 490.9166666666667,
+        "cy": 316.5833333333333,
+        "score": 36.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 506,
+        "ir_validated": 1,
+        "track_id": 18
+      },
+      {
+        "x": 502,
+        "y": 299,
+        "w": 33,
+        "h": 11,
+        "area": 188,
+        "cx": 519.1914893617021,
+        "cy": 305.3670212765957,
+        "score": 188.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 1596,
+        "ir_validated": 1,
+        "track_id": 18
+      }
+    ]
+  },
+  {
+    "track_id": 19,
+    "last_center": [
+      503.22033898305085,
+      318.10169491525426
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 498,
+        "y": 314,
+        "w": 10,
+        "h": 10,
+        "area": 59,
+        "cx": 503.22033898305085,
+        "cy": 318.10169491525426,
+        "score": 59.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 676,
+        "ir_validated": 1,
+        "track_id": 19
+      }
+    ]
+  },
+  {
+    "track_id": 20,
+    "last_center": [
+      729.0,
+      317.5
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 727,
+        "y": 315,
+        "w": 5,
+        "h": 6,
+        "area": 18,
+        "cx": 729.0,
+        "cy": 317.5,
+        "score": 18.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 380,
+        "ir_validated": 1,
+        "track_id": 20
+      }
+    ]
+  },
+  {
+    "track_id": 21,
+    "last_center": [
+      185.3548387096774,
+      319.64516129032256
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 182,
+        "y": 316,
+        "w": 7,
+        "h": 8,
+        "area": 31,
+        "cx": 185.3548387096774,
+        "cy": 319.64516129032256,
+        "score": 31.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 0.867589,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.867589,
+        "ir_motion_pixels_best": 439,
+        "ir_validated": 1,
+        "track_id": 21
+      }
+    ]
+  },
+  {
+    "track_id": 22,
+    "last_center": [
+      177.0,
+      320.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 175,
+        "y": 318,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 177.0,
+        "cy": 320.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 0.958449,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.958449,
+        "ir_motion_pixels_best": 346,
+        "ir_validated": 1,
+        "track_id": 22
+      }
+    ]
+  },
+  {
+    "track_id": 23,
+    "last_center": [
+      480.5,
+      320.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 478,
+        "y": 318,
+        "w": 6,
+        "h": 5,
+        "area": 18,
+        "cx": 480.5,
+        "cy": 320.0,
+        "score": 18.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 399,
+        "ir_validated": 1,
+        "track_id": 23
+      }
+    ]
+  },
+  {
+    "track_id": 24,
+    "last_center": [
+      623.765625,
+      322.125
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 614,
+        "y": 318,
+        "w": 23,
+        "h": 10,
+        "area": 128,
+        "cx": 623.765625,
+        "cy": 322.125,
+        "score": 128.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 1144,
+        "ir_validated": 1,
+        "track_id": 24
+      }
+    ]
+  },
+  {
+    "track_id": 25,
+    "last_center": [
+      667.0,
+      321.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 665,
+        "y": 319,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 667.0,
+        "cy": 321.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 380,
+        "ir_validated": 1,
+        "track_id": 25
+      }
+    ]
+  },
+  {
+    "track_id": 26,
+    "last_center": [
+      509.8229166666667,
+      328.46875
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 322,
+        "w": 15,
+        "h": 13,
+        "area": 96,
+        "cx": 509.8229166666667,
+        "cy": 328.46875,
+        "score": 96.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 960,
+        "ir_validated": 1,
+        "track_id": 26
+      }
+    ]
+  },
+  {
+    "track_id": 27,
+    "last_center": [
+      492.12307692307695,
+      328.95384615384614
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 488,
+        "y": 324,
+        "w": 11,
+        "h": 10,
+        "area": 65,
+        "cx": 492.12307692307695,
+        "cy": 328.95384615384614,
+        "score": 65.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 728,
+        "ir_validated": 1,
+        "track_id": 27
+      }
+    ]
+  },
+  {
+    "track_id": 28,
+    "last_center": [
+      168.61290322580646,
+      330.4516129032258
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 164,
+        "y": 327,
+        "w": 10,
+        "h": 8,
+        "area": 31,
+        "cx": 168.61290322580646,
+        "cy": 330.4516129032258,
+        "score": 31.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 598,
+        "ir_validated": 1,
+        "track_id": 28
+      }
+    ]
+  },
+  {
+    "track_id": 29,
+    "last_center": [
+      849.9322033898305,
+      329.8135593220339
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 846,
+        "y": 326,
+        "w": 9,
+        "h": 9,
+        "area": 59,
+        "cx": 849.9322033898305,
+        "cy": 329.8135593220339,
+        "score": 59.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 600,
+        "ir_validated": 1,
+        "track_id": 29
+      }
+    ]
+  },
+  {
+    "track_id": 30,
+    "last_center": [
+      337.2842105263158,
+      366.7894736842105
+    ],
+    "last_frame": 600,
+    "hits": 3,
+    "boxes": [
+      {
+        "x": 328,
+        "y": 331,
+        "w": 6,
+        "h": 6,
+        "area": 18,
+        "cx": 330.5,
+        "cy": 333.5,
+        "score": 18.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 441,
+        "ir_validated": 1,
+        "track_id": 30
+      },
+      {
+        "x": 345,
+        "y": 345,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 347.0,
+        "cy": 347.0,
+        "score": 13.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.703601,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 361,
+        "ir_validated": 1,
+        "track_id": 30
+      },
+      {
+        "x": 328,
+        "y": 362,
+        "w": 20,
+        "h": 10,
+        "area": 95,
+        "cx": 337.2842105263158,
+        "cy": 366.7894736842105,
+        "score": 95.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.329389,
+        "ir_overlap_best": 0.329389,
+        "ir_motion_pixels_best": 334,
+        "ir_validated": 1,
+        "track_id": 30
+      }
+    ]
+  },
+  {
+    "track_id": 31,
+    "last_center": [
+      325.0,
+      370.0
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 336,
+        "y": 331,
+        "w": 8,
+        "h": 13,
+        "area": 55,
+        "cx": 338.96363636363634,
+        "cy": 337.54545454545456,
+        "score": 55.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 690,
+        "ir_validated": 1,
+        "track_id": 31
+      },
+      {
+        "x": 323,
+        "y": 368,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 325.0,
+        "cy": 370.0,
+        "score": 13.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.1275,
+        "ir_overlap_best": 0.1275,
+        "ir_motion_pixels_best": 51,
+        "ir_validated": 1,
+        "track_id": 31
+      }
+    ]
+  },
+  {
+    "track_id": 32,
+    "last_center": [
+      356.6666666666667,
+      337.0833333333333
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 344,
+        "y": 332,
+        "w": 27,
+        "h": 14,
+        "area": 192,
+        "cx": 356.6666666666667,
+        "cy": 337.0833333333333,
+        "score": 192.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 1568,
+        "ir_validated": 1,
+        "track_id": 32
+      }
+    ]
+  },
+  {
+    "track_id": 33,
+    "last_center": [
+      390.0,
+      339.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 388,
+        "y": 337,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 390.0,
+        "cy": 339.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 361,
+        "ir_validated": 1,
+        "track_id": 33
+      }
+    ]
+  },
+  {
+    "track_id": 34,
+    "last_center": [
+      330.37735849056605,
+      342.45283018867923
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 325,
+        "y": 339,
+        "w": 11,
+        "h": 8,
+        "area": 53,
+        "cx": 330.37735849056605,
+        "cy": 342.45283018867923,
+        "score": 53.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 621,
+        "ir_validated": 1,
+        "track_id": 34
+      }
+    ]
+  },
+  {
+    "track_id": 35,
+    "last_center": [
+      374.0,
+      340.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 372,
+        "y": 338,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 374.0,
+        "cy": 340.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 380,
+        "ir_validated": 1,
+        "track_id": 35
+      }
+    ]
+  },
+  {
+    "track_id": 36,
+    "last_center": [
+      128.5,
+      343.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 126,
+        "y": 341,
+        "w": 6,
+        "h": 5,
+        "area": 18,
+        "cx": 128.5,
+        "cy": 343.0,
+        "score": 18.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 400,
+        "ir_validated": 1,
+        "track_id": 36
+      }
+    ]
+  },
+  {
+    "track_id": 37,
+    "last_center": [
+      236.1818181818182,
+      349.76363636363635
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 238,
+        "y": 349,
+        "w": 8,
+        "h": 8,
+        "area": 35,
+        "cx": 241.5142857142857,
+        "cy": 352.42857142857144,
+        "score": 35.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 529,
+        "ir_validated": 1,
+        "track_id": 37
+      },
+      {
+        "x": 232,
+        "y": 346,
+        "w": 9,
+        "h": 8,
+        "area": 55,
+        "cx": 236.1818181818182,
+        "cy": 349.76363636363635,
+        "score": 55.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.366957,
+        "ir_overlap_best": 0.366957,
+        "ir_motion_pixels_best": 211,
+        "ir_validated": 1,
+        "track_id": 37
+      }
+    ]
+  },
+  {
+    "track_id": 38,
+    "last_center": [
+      127.0,
+      352.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 125,
+        "y": 350,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 127.0,
+        "cy": 352.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 400,
+        "ir_validated": 1,
+        "track_id": 38
+      }
+    ]
+  },
+  {
+    "track_id": 39,
+    "last_center": [
+      269.5,
+      345.0
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 231,
+        "y": 353,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 233.0,
+        "cy": 355.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 380,
+        "ir_validated": 1,
+        "track_id": 39
+      },
+      {
+        "x": 264,
+        "y": 343,
+        "w": 12,
+        "h": 5,
+        "area": 48,
+        "cx": 269.5,
+        "cy": 345.0,
+        "score": 48.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.772556,
+        "ir_overlap_best": 0.772556,
+        "ir_motion_pixels_best": 411,
+        "ir_validated": 1,
+        "track_id": 39
+      }
+    ]
+  },
+  {
+    "track_id": 40,
+    "last_center": [
+      603.0,
+      357.0
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 628,
+        "y": 353,
+        "w": 8,
+        "h": 6,
+        "area": 29,
+        "cx": 631.4827586206897,
+        "cy": 355.41379310344826,
+        "score": 29.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 483,
+        "ir_validated": 1,
+        "track_id": 40
+      },
+      {
+        "x": 600,
+        "y": 354,
+        "w": 7,
+        "h": 7,
+        "area": 31,
+        "cx": 603.0,
+        "cy": 357.0,
+        "score": 31.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.518595,
+        "ir_overlap_best": 0.518595,
+        "ir_motion_pixels_best": 251,
+        "ir_validated": 1,
+        "track_id": 40
+      }
+    ]
+  },
+  {
+    "track_id": 41,
+    "last_center": [
+      350.56756756756755,
+      358.4864864864865
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 348,
+        "y": 354,
+        "w": 6,
+        "h": 10,
+        "area": 37,
+        "cx": 350.56756756756755,
+        "cy": 358.4864864864865,
+        "score": 37.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 520,
+        "ir_validated": 1,
+        "track_id": 41
+      }
+    ]
+  },
+  {
+    "track_id": 42,
+    "last_center": [
+      370.0,
+      358.5
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 368,
+        "y": 356,
+        "w": 5,
+        "h": 6,
+        "area": 18,
+        "cx": 370.0,
+        "cy": 358.5,
+        "score": 18.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 420,
+        "ir_validated": 1,
+        "track_id": 42
+      }
+    ]
+  },
+  {
+    "track_id": 43,
+    "last_center": [
+      273.0,
+      363.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 271,
+        "y": 361,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 273.0,
+        "cy": 363.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 361,
+        "ir_validated": 1,
+        "track_id": 43
+      }
+    ]
+  },
+  {
+    "track_id": 44,
+    "last_center": [
+      253.0,
+      364.5
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 251,
+        "y": 362,
+        "w": 5,
+        "h": 6,
+        "area": 18,
+        "cx": 253.0,
+        "cy": 364.5,
+        "score": 18.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 420,
+        "ir_validated": 1,
+        "track_id": 44
+      }
+    ]
+  },
+  {
+    "track_id": 45,
+    "last_center": [
+      228.025,
+      368.475
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 225,
+        "y": 364,
+        "w": 7,
+        "h": 9,
+        "area": 40,
+        "cx": 228.025,
+        "cy": 368.475,
+        "score": 40.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 550,
+        "ir_validated": 1,
+        "track_id": 45
+      }
+    ]
+  },
+  {
+    "track_id": 46,
+    "last_center": [
+      263.0,
+      391.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 261,
+        "y": 389,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 263.0,
+        "cy": 391.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 380,
+        "ir_validated": 1,
+        "track_id": 46
+      }
+    ]
+  },
+  {
+    "track_id": 47,
+    "last_center": [
+      266.0,
+      397.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 264,
+        "y": 395,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 266.0,
+        "cy": 397.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 380,
+        "ir_validated": 1,
+        "track_id": 47
+      }
+    ]
+  },
+  {
+    "track_id": 48,
+    "last_center": [
+      70.0,
+      400.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 68,
+        "y": 398,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 70.0,
+        "cy": 400.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 400,
+        "ir_validated": 1,
+        "track_id": 48
+      }
+    ]
+  },
+  {
+    "track_id": 49,
+    "last_center": [
+      307.0,
+      391.0
+    ],
+    "last_frame": 590,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 326,
+        "y": 398,
+        "w": 5,
+        "h": 7,
+        "area": 23,
+        "cx": 328.0,
+        "cy": 401.0,
+        "score": 23.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 440,
+        "ir_validated": 1,
+        "track_id": 49
+      },
+      {
+        "x": 305,
+        "y": 389,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 307.0,
+        "cy": 391.0,
+        "score": 13.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 400,
+        "ir_validated": 1,
+        "track_id": 49
+      }
+    ]
+  },
+  {
+    "track_id": 50,
+    "last_center": [
+      799.0,
+      407.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 796,
+        "y": 405,
+        "w": 7,
+        "h": 5,
+        "area": 23,
+        "cx": 799.0,
+        "cy": 407.0,
+        "score": 23.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 418,
+        "ir_validated": 1,
+        "track_id": 50
+      }
+    ]
+  },
+  {
+    "track_id": 51,
+    "last_center": [
+      74.5,
+      408.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 71,
+        "y": 406,
+        "w": 8,
+        "h": 5,
+        "area": 24,
+        "cx": 74.5,
+        "cy": 408.0,
+        "score": 24.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 456,
+        "ir_validated": 1,
+        "track_id": 51
+      }
+    ]
+  },
+  {
+    "track_id": 52,
+    "last_center": [
+      793.0,
+      409.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 791,
+        "y": 407,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 793.0,
+        "cy": 409.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 0.9675,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.9675,
+        "ir_motion_pixels_best": 387,
+        "ir_validated": 1,
+        "track_id": 52
+      }
+    ]
+  },
+  {
+    "track_id": 53,
+    "last_center": [
+      182.0,
+      381.0
+    ],
+    "last_frame": 590,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 176,
+        "y": 410,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 178.0,
+        "cy": 412.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 400,
+        "ir_validated": 1,
+        "track_id": 53
+      },
+      {
+        "x": 180,
+        "y": 379,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 182.0,
+        "cy": 381.0,
+        "score": 13.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 361,
+        "ir_validated": 1,
+        "track_id": 53
+      }
+    ]
+  },
+  {
+    "track_id": 54,
+    "last_center": [
+      222.0,
+      423.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 220,
+        "y": 421,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 222.0,
+        "cy": 423.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 361,
+        "ir_validated": 1,
+        "track_id": 54
+      }
+    ]
+  },
+  {
+    "track_id": 55,
+    "last_center": [
+      739.0,
+      485.0
+    ],
+    "last_frame": 610,
+    "hits": 3,
+    "boxes": [
+      {
+        "x": 687,
+        "y": 446,
+        "w": 16,
+        "h": 20,
+        "area": 173,
+        "cx": 692.971098265896,
+        "cy": 456.5433526011561,
+        "score": 173.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 1360,
+        "ir_validated": 1,
+        "track_id": 55
+      },
+      {
+        "x": 725,
+        "y": 453,
+        "w": 6,
+        "h": 5,
+        "area": 18,
+        "cx": 727.5,
+        "cy": 455.0,
+        "score": 18.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.157895,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.157895,
+        "ir_motion_pixels_best": 63,
+        "ir_validated": 1,
+        "track_id": 55
+      },
+      {
+        "x": 737,
+        "y": 483,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 739.0,
+        "cy": 485.0,
+        "score": 13.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.705263,
+        "ir_overlap_best": 0.705263,
+        "ir_motion_pixels_best": 268,
+        "ir_validated": 1,
+        "track_id": 55
+      }
+    ]
+  },
+  {
+    "track_id": 56,
+    "last_center": [
+      214.52542372881356,
+      489.3728813559322
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 214,
+        "y": 469,
+        "w": 7,
+        "h": 7,
+        "area": 27,
+        "cx": 217.22222222222223,
+        "cy": 472.22222222222223,
+        "score": 27.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 484,
+        "ir_validated": 1,
+        "track_id": 56
+      },
+      {
+        "x": 210,
+        "y": 485,
+        "w": 11,
+        "h": 9,
+        "area": 59,
+        "cx": 214.52542372881356,
+        "cy": 489.3728813559322,
+        "score": 59.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 675,
+        "ir_validated": 1,
+        "track_id": 56
+      }
+    ]
+  },
+  {
+    "track_id": 57,
+    "last_center": [
+      749.2307692307693,
+      484.7692307692308
+    ],
+    "last_frame": 610,
+    "hits": 3,
+    "boxes": [
+      {
+        "x": 685,
+        "y": 480,
+        "w": 10,
+        "h": 7,
+        "area": 42,
+        "cx": 689.547619047619,
+        "cy": 483.6904761904762,
+        "score": 42.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 0.88986,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.88986,
+        "ir_motion_pixels_best": 509,
+        "ir_validated": 1,
+        "track_id": 57
+      },
+      {
+        "x": 718,
+        "y": 492,
+        "w": 6,
+        "h": 7,
+        "area": 29,
+        "cx": 720.4137931034483,
+        "cy": 495.0,
+        "score": 29.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.733766,
+        "ir_overlap_previous": 0.106061,
+        "ir_overlap_best": 0.733766,
+        "ir_motion_pixels_best": 339,
+        "ir_validated": 1,
+        "track_id": 57
+      },
+      {
+        "x": 746,
+        "y": 482,
+        "w": 7,
+        "h": 6,
+        "area": 26,
+        "cx": 749.2307692307693,
+        "cy": 484.7692307692308,
+        "score": 26.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.792208,
+        "ir_overlap_best": 0.792208,
+        "ir_motion_pixels_best": 366,
+        "ir_validated": 1,
+        "track_id": 57
+      }
+    ]
+  },
+  {
+    "track_id": 58,
+    "last_center": [
+      128.31132075471697,
+      519.1320754716982
+    ],
+    "last_frame": 610,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 133,
+        "y": 482,
+        "w": 8,
+        "h": 5,
+        "area": 28,
+        "cx": 136.5,
+        "cy": 484.0,
+        "score": 28.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 460,
+        "ir_validated": 1,
+        "track_id": 58
+      },
+      {
+        "x": 123,
+        "y": 512,
+        "w": 11,
+        "h": 16,
+        "area": 106,
+        "cx": 128.31132075471697,
+        "cy": 519.1320754716982,
+        "score": 106.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 918,
+        "ir_validated": 1,
+        "track_id": 58
+      }
+    ]
+  },
+  {
+    "track_id": 59,
+    "last_center": [
+      679.2857142857143,
+      486.7142857142857
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 677,
+        "y": 484,
+        "w": 6,
+        "h": 6,
+        "area": 21,
+        "cx": 679.2857142857143,
+        "cy": 486.7142857142857,
+        "score": 21.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 441,
+        "ir_validated": 1,
+        "track_id": 59
+      }
+    ]
+  },
+  {
+    "track_id": 60,
+    "last_center": [
+      629.4432432432433,
+      461.6972972972973
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 626,
+        "y": 491,
+        "w": 7,
+        "h": 7,
+        "area": 30,
+        "cx": 629.1,
+        "cy": 494.4,
+        "score": 30.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 484,
+        "ir_validated": 1,
+        "track_id": 60
+      },
+      {
+        "x": 622,
+        "y": 455,
+        "w": 15,
+        "h": 14,
+        "area": 185,
+        "cx": 629.4432432432433,
+        "cy": 461.6972972972973,
+        "score": 185.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.5625,
+        "ir_overlap_previous": 0.017045,
+        "ir_overlap_best": 0.5625,
+        "ir_motion_pixels_best": 594,
+        "ir_validated": 1,
+        "track_id": 60
+      }
+    ]
+  },
+  {
+    "track_id": 61,
+    "last_center": [
+      547.2647058823529,
+      506.20588235294116
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 542,
+        "y": 503,
+        "w": 11,
+        "h": 7,
+        "area": 34,
+        "cx": 547.2647058823529,
+        "cy": 506.20588235294116,
+        "score": 34.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 0.550325,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.550325,
+        "ir_motion_pixels_best": 339,
+        "ir_validated": 1,
+        "track_id": 61
+      }
+    ]
+  },
+  {
+    "track_id": 62,
+    "last_center": [
+      497.5,
+      530.0
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 491,
+        "y": 524,
+        "w": 8,
+        "h": 11,
+        "area": 45,
+        "cx": 494.73333333333335,
+        "cy": 529.2,
+        "score": 45.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 672,
+        "ir_validated": 1,
+        "track_id": 62
+      },
+      {
+        "x": 491,
+        "y": 527,
+        "w": 14,
+        "h": 7,
+        "area": 86,
+        "cx": 497.5,
+        "cy": 530.0,
+        "score": 86.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 704,
+        "ir_validated": 1,
+        "track_id": 62
+      }
+    ]
+  },
+  {
+    "track_id": 63,
+    "last_center": [
+      205.96629213483146,
+      535.1685393258427
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 200,
+        "y": 528,
+        "w": 12,
+        "h": 12,
+        "area": 89,
+        "cx": 205.96629213483146,
+        "cy": 535.1685393258427,
+        "score": 89.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 638,
+        "ir_validated": 1,
+        "track_id": 63
+      }
+    ]
+  },
+  {
+    "track_id": 64,
+    "last_center": [
+      216.73584905660377,
+      534.9245283018868
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 214,
+        "y": 529,
+        "w": 8,
+        "h": 11,
+        "area": 53,
+        "cx": 216.73584905660377,
+        "cy": 534.9245283018868,
+        "score": 53.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 483,
+        "ir_validated": 1,
+        "track_id": 64
+      }
+    ]
+  },
+  {
+    "track_id": 65,
+    "last_center": [
+      389.5,
+      537.2758620689655
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 387,
+        "y": 529,
+        "w": 13,
+        "h": 11,
+        "area": 124,
+        "cx": 392.7096774193548,
+        "cy": 534.5322580645161,
+        "score": 124.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 630,
+        "ir_validated": 1,
+        "track_id": 65
+      },
+      {
+        "x": 383,
+        "y": 535,
+        "w": 14,
+        "h": 5,
+        "area": 58,
+        "cx": 389.5,
+        "cy": 537.2758620689655,
+        "score": 58.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 416,
+        "ir_validated": 1,
+        "track_id": 65
+      }
+    ]
+  },
+  {
+    "track_id": 66,
+    "last_center": [
+      520.7096774193549,
+      532.5645161290323
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 513,
+        "y": 530,
+        "w": 15,
+        "h": 8,
+        "area": 62,
+        "cx": 520.7096774193549,
+        "cy": 532.5645161290323,
+        "score": 62.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 640,
+        "ir_validated": 1,
+        "track_id": 66
+      }
+    ]
+  },
+  {
+    "track_id": 67,
+    "last_center": [
+      233.0,
+      535.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 231,
+        "y": 533,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 233.0,
+        "cy": 535.0,
+        "score": 13.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 304,
+        "ir_validated": 1,
+        "track_id": 67
+      }
+    ]
+  },
+  {
+    "track_id": 68,
+    "last_center": [
+      344.0,
+      530.0
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 353,
+        "y": 533,
+        "w": 24,
+        "h": 7,
+        "area": 142,
+        "cx": 364.03521126760563,
+        "cy": 536.4507042253521,
+        "score": 142.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 720,
+        "ir_validated": 1,
+        "track_id": 68
+      },
+      {
+        "x": 341,
+        "y": 527,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 344.0,
+        "cy": 530.0,
+        "score": 37.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 484,
+        "ir_validated": 1,
+        "track_id": 68
+      }
+    ]
+  },
+  {
+    "track_id": 69,
+    "last_center": [
+      8.0,
+      538.0
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 6,
+        "y": 536,
+        "w": 5,
+        "h": 4,
+        "area": 14,
+        "cx": 8.0,
+        "cy": 538.0,
+        "score": 14.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 228,
+        "ir_validated": 1,
+        "track_id": 69
+      }
+    ]
+  },
+  {
+    "track_id": 70,
+    "last_center": [
+      59.0,
+      538.4444444444445
+    ],
+    "last_frame": 580,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 57,
+        "y": 537,
+        "w": 5,
+        "h": 3,
+        "area": 9,
+        "cx": 59.0,
+        "cy": 538.4444444444445,
+        "score": 9.0,
+        "frame": 580,
+        "time_sec": 23.2,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 190,
+        "ir_validated": 1,
+        "track_id": 70
+      }
+    ]
+  },
+  {
+    "track_id": 71,
+    "last_center": [
+      339.04,
+      261.97
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 328,
+        "y": 259,
+        "w": 24,
+        "h": 7,
+        "area": 100,
+        "cx": 339.04,
+        "cy": 261.97,
+        "score": 100.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.166667,
+        "ir_overlap_previous": 0.99798,
+        "ir_overlap_best": 0.99798,
+        "ir_motion_pixels_best": 988,
+        "ir_validated": 1,
+        "track_id": 71
+      }
+    ]
+  },
+  {
+    "track_id": 72,
+    "last_center": [
+      366.07339449541286,
+      261.6697247706422
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 357,
+        "y": 259,
+        "w": 20,
+        "h": 7,
+        "area": 109,
+        "cx": 366.07339449541286,
+        "cy": 261.6697247706422,
+        "score": 109.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.082751,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 858,
+        "ir_validated": 1,
+        "track_id": 72
+      }
+    ]
+  },
+  {
+    "track_id": 73,
+    "last_center": [
+      401.18285714285713,
+      233.37142857142857
+    ],
+    "last_frame": 600,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 382,
+        "y": 259,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 384.0,
+        "cy": 261.0,
+        "score": 13.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 361,
+        "ir_validated": 1,
+        "track_id": 73
+      },
+      {
+        "x": 395,
+        "y": 227,
+        "w": 14,
+        "h": 14,
+        "area": 175,
+        "cx": 401.18285714285713,
+        "cy": 233.37142857142857,
+        "score": 175.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.068359,
+        "ir_overlap_best": 0.068359,
+        "ir_motion_pixels_best": 70,
+        "ir_validated": 1,
+        "track_id": 73
+      }
+    ]
+  },
+  {
+    "track_id": 74,
+    "last_center": [
+      399.5365853658537,
+      261.4390243902439
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 395,
+        "y": 259,
+        "w": 10,
+        "h": 6,
+        "area": 41,
+        "cx": 399.5365853658537,
+        "cy": 261.4390243902439,
+        "score": 41.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 546,
+        "ir_validated": 1,
+        "track_id": 74
+      }
+    ]
+  },
+  {
+    "track_id": 75,
+    "last_center": [
+      290.22222222222223,
+      276.3333333333333
+    ],
+    "last_frame": 610,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 307,
+        "y": 260,
+        "w": 19,
+        "h": 7,
+        "area": 101,
+        "cx": 316.64356435643566,
+        "cy": 262.6930693069307,
+        "score": 101.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.998804,
+        "ir_overlap_best": 0.998804,
+        "ir_motion_pixels_best": 835,
+        "ir_validated": 1,
+        "track_id": 75
+      },
+      {
+        "x": 287,
+        "y": 274,
+        "w": 7,
+        "h": 6,
+        "area": 27,
+        "cx": 290.22222222222223,
+        "cy": 276.3333333333333,
+        "score": 27.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.030303,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.030303,
+        "ir_motion_pixels_best": 14,
+        "ir_validated": 1,
+        "track_id": 75
+      }
+    ]
+  },
+  {
+    "track_id": 76,
+    "last_center": [
+      263.5,
+      266.0
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 260,
+        "y": 264,
+        "w": 8,
+        "h": 5,
+        "area": 28,
+        "cx": 263.5,
+        "cy": 266.0,
+        "score": 28.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 456,
+        "ir_validated": 1,
+        "track_id": 76
+      }
+    ]
+  },
+  {
+    "track_id": 77,
+    "last_center": [
+      278.0,
+      266.0
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 269,
+        "y": 264,
+        "w": 19,
+        "h": 5,
+        "area": 83,
+        "cx": 278.0,
+        "cy": 266.0,
+        "score": 83.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.860111,
+        "ir_overlap_best": 0.860111,
+        "ir_motion_pixels_best": 621,
+        "ir_validated": 1,
+        "track_id": 77
+      }
+    ]
+  },
+  {
+    "track_id": 78,
+    "last_center": [
+      302.0,
+      266.0
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 299,
+        "y": 264,
+        "w": 7,
+        "h": 5,
+        "area": 23,
+        "cx": 302.0,
+        "cy": 266.0,
+        "score": 23.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 418,
+        "ir_validated": 1,
+        "track_id": 78
+      }
+    ]
+  },
+  {
+    "track_id": 79,
+    "last_center": [
+      365.2372093023256,
+      270.4651162790698
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 343,
+        "y": 268,
+        "w": 45,
+        "h": 6,
+        "area": 215,
+        "cx": 365.2372093023256,
+        "cy": 270.4651162790698,
+        "score": 215.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 1533,
+        "ir_validated": 1,
+        "track_id": 79
+      }
+    ]
+  },
+  {
+    "track_id": 80,
+    "last_center": [
+      396.0,
+      271.0
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 392,
+        "y": 269,
+        "w": 9,
+        "h": 5,
+        "area": 33,
+        "cx": 396.0,
+        "cy": 271.0,
+        "score": 33.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 500,
+        "ir_validated": 1,
+        "track_id": 80
+      }
+    ]
+  },
+  {
+    "track_id": 81,
+    "last_center": [
+      406.0,
+      271.0
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 404,
+        "y": 269,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 406.0,
+        "cy": 271.0,
+        "score": 13.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 400,
+        "ir_validated": 1,
+        "track_id": 81
+      }
+    ]
+  },
+  {
+    "track_id": 82,
+    "last_center": [
+      401.09615384615387,
+      424.87692307692305
+    ],
+    "last_frame": 590,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 394,
+        "y": 407,
+        "w": 16,
+        "h": 36,
+        "area": 260,
+        "cx": 401.09615384615387,
+        "cy": 424.87692307692305,
+        "score": 260.0,
+        "frame": 590,
+        "time_sec": 23.6,
+        "ir_overlap_current": 0.297493,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 2074,
+        "ir_validated": 1,
+        "track_id": 82
+      }
+    ]
+  },
+  {
+    "track_id": 83,
+    "last_center": [
+      808.8983050847457,
+      2.6271186440677967
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 803,
+        "y": 0,
+        "w": 11,
+        "h": 8,
+        "area": 59,
+        "cx": 808.8983050847457,
+        "cy": 2.6271186440677967,
+        "score": 59.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 476,
+        "ir_validated": 1,
+        "track_id": 83
+      }
+    ]
+  },
+  {
+    "track_id": 84,
+    "last_center": [
+      147.28571428571428,
+      223.28571428571428
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 145,
+        "y": 221,
+        "w": 6,
+        "h": 6,
+        "area": 21,
+        "cx": 147.28571428571428,
+        "cy": 223.28571428571428,
+        "score": 21.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.070295,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.070295,
+        "ir_motion_pixels_best": 31,
+        "ir_validated": 1,
+        "track_id": 84
+      }
+    ]
+  },
+  {
+    "track_id": 85,
+    "last_center": [
+      449.8447204968944,
+      485.111801242236
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 443,
+        "y": 479,
+        "w": 14,
+        "h": 13,
+        "area": 161,
+        "cx": 449.8447204968944,
+        "cy": 485.111801242236,
+        "score": 161.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 960,
+        "ir_validated": 1,
+        "track_id": 85
+      }
+    ]
+  },
+  {
+    "track_id": 86,
+    "last_center": [
+      838.0,
+      495.0
+    ],
+    "last_frame": 610,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 826,
+        "y": 480,
+        "w": 8,
+        "h": 18,
+        "area": 101,
+        "cx": 829.4356435643564,
+        "cy": 488.6831683168317,
+        "score": 101.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.793478,
+        "ir_overlap_previous": 0.045894,
+        "ir_overlap_best": 0.793478,
+        "ir_motion_pixels_best": 657,
+        "ir_validated": 1,
+        "track_id": 86
+      },
+      {
+        "x": 836,
+        "y": 493,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 838.0,
+        "cy": 495.0,
+        "score": 13.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.768421,
+        "ir_overlap_best": 0.768421,
+        "ir_motion_pixels_best": 292,
+        "ir_validated": 1,
+        "track_id": 86
+      }
+    ]
+  },
+  {
+    "track_id": 87,
+    "last_center": [
+      339.1767955801105,
+      487.6353591160221
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 324,
+        "y": 483,
+        "w": 28,
+        "h": 10,
+        "area": 181,
+        "cx": 339.1767955801105,
+        "cy": 487.6353591160221,
+        "score": 181.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 1300,
+        "ir_validated": 1,
+        "track_id": 87
+      }
+    ]
+  },
+  {
+    "track_id": 88,
+    "last_center": [
+      774.5,
+      484.32142857142856
+    ],
+    "last_frame": 610,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 790,
+        "y": 492,
+        "w": 5,
+        "h": 7,
+        "area": 23,
+        "cx": 792.0,
+        "cy": 495.0,
+        "score": 23.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 0.782297,
+        "ir_overlap_previous": 0.083732,
+        "ir_overlap_best": 0.782297,
+        "ir_motion_pixels_best": 327,
+        "ir_validated": 1,
+        "track_id": 88
+      },
+      {
+        "x": 771,
+        "y": 482,
+        "w": 8,
+        "h": 6,
+        "area": 28,
+        "cx": 774.5,
+        "cy": 484.32142857142856,
+        "score": 28.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.848861,
+        "ir_overlap_best": 0.848861,
+        "ir_motion_pixels_best": 410,
+        "ir_validated": 1,
+        "track_id": 88
+      }
+    ]
+  },
+  {
+    "track_id": 89,
+    "last_center": [
+      411.31413612565444,
+      506.9842931937173
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 403,
+        "y": 500,
+        "w": 18,
+        "h": 14,
+        "area": 191,
+        "cx": 411.31413612565444,
+        "cy": 506.9842931937173,
+        "score": 191.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 1184,
+        "ir_validated": 1,
+        "track_id": 89
+      }
+    ]
+  },
+  {
+    "track_id": 90,
+    "last_center": [
+      333.5,
+      519.0
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 331,
+        "y": 516,
+        "w": 6,
+        "h": 7,
+        "area": 30,
+        "cx": 333.5,
+        "cy": 519.0,
+        "score": 30.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 462,
+        "ir_validated": 1,
+        "track_id": 90
+      }
+    ]
+  },
+  {
+    "track_id": 91,
+    "last_center": [
+      452.5,
+      519.5
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 449,
+        "y": 517,
+        "w": 8,
+        "h": 6,
+        "area": 36,
+        "cx": 452.5,
+        "cy": 519.5,
+        "score": 36.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 504,
+        "ir_validated": 1,
+        "track_id": 91
+      }
+    ]
+  },
+  {
+    "track_id": 92,
+    "last_center": [
+      274.0,
+      523.0
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 272,
+        "y": 521,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 274.0,
+        "cy": 523.0,
+        "score": 13.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 400,
+        "ir_validated": 1,
+        "track_id": 92
+      }
+    ]
+  },
+  {
+    "track_id": 93,
+    "last_center": [
+      412.44525547445255,
+      534.1605839416059
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 407,
+        "y": 527,
+        "w": 14,
+        "h": 13,
+        "area": 137,
+        "cx": 412.44525547445255,
+        "cy": 534.1605839416059,
+        "score": 137.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 768,
+        "ir_validated": 1,
+        "track_id": 93
+      }
+    ]
+  },
+  {
+    "track_id": 94,
+    "last_center": [
+      338.73770491803276,
+      537.672131147541
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 323,
+        "y": 535,
+        "w": 37,
+        "h": 5,
+        "area": 122,
+        "cx": 338.73770491803276,
+        "cy": 537.672131147541,
+        "score": 122.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 806,
+        "ir_validated": 1,
+        "track_id": 94
+      }
+    ]
+  },
+  {
+    "track_id": 95,
+    "last_center": [
+      152.0,
+      538.4444444444445
+    ],
+    "last_frame": 600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 150,
+        "y": 537,
+        "w": 5,
+        "h": 3,
+        "area": 9,
+        "cx": 152.0,
+        "cy": 538.4444444444445,
+        "score": 9.0,
+        "frame": 600,
+        "time_sec": 24.0,
+        "ir_overlap_current": 1.0,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 190,
+        "ir_validated": 1,
+        "track_id": 95
+      }
+    ]
+  },
+  {
+    "track_id": 96,
+    "last_center": [
+      916.7556818181819,
+      263.0
+    ],
+    "last_frame": 610,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 909,
+        "y": 255,
+        "w": 15,
+        "h": 16,
+        "area": 176,
+        "cx": 916.7556818181819,
+        "cy": 263.0,
+        "score": 176.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.007353,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 1088,
+        "ir_validated": 1,
+        "track_id": 96
+      }
+    ]
+  },
+  {
+    "track_id": 97,
+    "last_center": [
+      115.5,
+      413.14864864864865
+    ],
+    "last_frame": 610,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 111,
+        "y": 407,
+        "w": 9,
+        "h": 13,
+        "area": 74,
+        "cx": 115.5,
+        "cy": 413.14864864864865,
+        "score": 74.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 720,
+        "ir_validated": 1,
+        "track_id": 97
+      }
+    ]
+  },
+  {
+    "track_id": 98,
+    "last_center": [
+      768.5,
+      491.19565217391306
+    ],
+    "last_frame": 610,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 765,
+        "y": 487,
+        "w": 7,
+        "h": 10,
+        "area": 46,
+        "cx": 768.5,
+        "cy": 491.19565217391306,
+        "score": 46.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.756993,
+        "ir_overlap_best": 0.756993,
+        "ir_motion_pixels_best": 433,
+        "ir_validated": 1,
+        "track_id": 98
+      }
+    ]
+  },
+  {
+    "track_id": 99,
+    "last_center": [
+      91.0,
+      505.0
+    ],
+    "last_frame": 610,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 89,
+        "y": 503,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 91.0,
+        "cy": 505.0,
+        "score": 13.0,
+        "frame": 610,
+        "time_sec": 24.4,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 1.0,
+        "ir_overlap_best": 1.0,
+        "ir_motion_pixels_best": 400,
+        "ir_validated": 1,
+        "track_id": 99
+      }
+    ]
+  },
+  {
+    "track_id": 100,
+    "last_center": [
+      306.1034482758621,
+      27.482758620689655
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 304,
+        "y": 24,
+        "w": 6,
+        "h": 8,
+        "area": 29,
+        "cx": 306.1034482758621,
+        "cy": 27.482758620689655,
+        "score": 29.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.554865,
+        "ir_overlap_best": 0.554865,
+        "ir_motion_pixels_best": 268,
+        "ir_validated": 1,
+        "track_id": 100
+      }
+    ]
+  },
+  {
+    "track_id": 101,
+    "last_center": [
+      446.5,
+      29.5
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 444,
+        "y": 27,
+        "w": 6,
+        "h": 6,
+        "area": 18,
+        "cx": 446.5,
+        "cy": 29.5,
+        "score": 18.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.28,
+        "ir_overlap_best": 0.28,
+        "ir_motion_pixels_best": 112,
+        "ir_validated": 1,
+        "track_id": 101
+      }
+    ]
+  },
+  {
+    "track_id": 102,
+    "last_center": [
+      305.225,
+      37.125
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 303,
+        "y": 33,
+        "w": 6,
+        "h": 10,
+        "area": 40,
+        "cx": 305.225,
+        "cy": 37.125,
+        "score": 40.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.980769,
+        "ir_overlap_best": 0.980769,
+        "ir_motion_pixels_best": 510,
+        "ir_validated": 1,
+        "track_id": 102
+      }
+    ]
+  },
+  {
+    "track_id": 103,
+    "last_center": [
+      290.0,
+      37.0
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 288,
+        "y": 35,
+        "w": 5,
+        "h": 5,
+        "area": 13,
+        "cx": 290.0,
+        "cy": 37.0,
+        "score": 13.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.565789,
+        "ir_overlap_best": 0.565789,
+        "ir_motion_pixels_best": 215,
+        "ir_validated": 1,
+        "track_id": 103
+      }
+    ]
+  },
+  {
+    "track_id": 104,
+    "last_center": [
+      297.72727272727275,
+      44.36363636363637
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 294,
+        "y": 42,
+        "w": 8,
+        "h": 6,
+        "area": 33,
+        "cx": 297.72727272727275,
+        "cy": 44.36363636363637,
+        "score": 33.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.971739,
+        "ir_overlap_best": 0.971739,
+        "ir_motion_pixels_best": 447,
+        "ir_validated": 1,
+        "track_id": 104
+      }
+    ]
+  },
+  {
+    "track_id": 105,
+    "last_center": [
+      508.0,
+      46.5
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 505,
+        "y": 44,
+        "w": 7,
+        "h": 6,
+        "area": 30,
+        "cx": 508.0,
+        "cy": 46.5,
+        "score": 30.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.87013,
+        "ir_overlap_best": 0.87013,
+        "ir_motion_pixels_best": 402,
+        "ir_validated": 1,
+        "track_id": 105
+      }
+    ]
+  },
+  {
+    "track_id": 106,
+    "last_center": [
+      523.056179775281,
+      52.662921348314605
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 516,
+        "y": 45,
+        "w": 13,
+        "h": 15,
+        "area": 89,
+        "cx": 523.056179775281,
+        "cy": 52.662921348314605,
+        "score": 89.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.273958,
+        "ir_overlap_best": 0.273958,
+        "ir_motion_pixels_best": 263,
+        "ir_validated": 1,
+        "track_id": 106
+      }
+    ]
+  },
+  {
+    "track_id": 107,
+    "last_center": [
+      310.8666666666667,
+      51.61666666666667
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 304,
+        "y": 48,
+        "w": 13,
+        "h": 8,
+        "area": 60,
+        "cx": 310.8666666666667,
+        "cy": 51.61666666666667,
+        "score": 60.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.911594,
+        "ir_overlap_best": 0.911594,
+        "ir_motion_pixels_best": 629,
+        "ir_validated": 1,
+        "track_id": 107
+      }
+    ]
+  },
+  {
+    "track_id": 108,
+    "last_center": [
+      288.7142857142857,
+      53.714285714285715
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 286,
+        "y": 51,
+        "w": 6,
+        "h": 6,
+        "area": 21,
+        "cx": 288.7142857142857,
+        "cy": 53.714285714285715,
+        "score": 21.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.5,
+        "ir_overlap_best": 0.5,
+        "ir_motion_pixels_best": 210,
+        "ir_validated": 1,
+        "track_id": 108
+      }
+    ]
+  },
+  {
+    "track_id": 109,
+    "last_center": [
+      396.2857142857143,
+      53.714285714285715
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 394,
+        "y": 51,
+        "w": 6,
+        "h": 6,
+        "area": 21,
+        "cx": 396.2857142857143,
+        "cy": 53.714285714285715,
+        "score": 21.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.492857,
+        "ir_overlap_best": 0.492857,
+        "ir_motion_pixels_best": 207,
+        "ir_validated": 1,
+        "track_id": 109
+      }
+    ]
+  },
+  {
+    "track_id": 110,
+    "last_center": [
+      297.4,
+      56.9
+    ],
+    "last_frame": 640,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 294,
+        "y": 54,
+        "w": 7,
+        "h": 7,
+        "area": 30,
+        "cx": 297.4,
+        "cy": 56.9,
+        "score": 30.0,
+        "frame": 640,
+        "time_sec": 25.6,
+        "ir_overlap_current": 0.0,
+        "ir_overlap_previous": 0.590909,
+        "ir_overlap_best": 0.590909,
+        "ir_motion_pixels_best": 286,
+        "ir_validated": 1,
+        "track_id": 110
+      }
+    ]
+  },
+  {
+    "track_id": 111,
+    "last_center": [
+      510.72222222222223,
+      32.63492063492063
+    ],
+    "last_frame": 680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 126,
+        "cx": 510.72222222222223,
+        "cy": 32.63492063492063,
+        "score": 126.0,
+        "frame": 680,
+        "time_sec": 27.2,
+        "ir_overlap_current": 0.202,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.202,
+        "ir_motion_pixels_best": 202,
+        "ir_validated": 1,
+        "track_id": 111
+      }
+    ]
+  },
+  {
+    "track_id": 112,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 680,
+        "time_sec": 27.2,
+        "ir_overlap_current": 0.232095,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.232095,
+        "ir_motion_pixels_best": 175,
+        "ir_validated": 1,
+        "track_id": 112
+      }
+    ]
+  },
+  {
+    "track_id": 113,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 750,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 730,
+        "time_sec": 29.2,
+        "ir_overlap_current": 0.126033,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.126033,
+        "ir_motion_pixels_best": 61,
+        "ir_validated": 1,
+        "track_id": 113
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 750,
+        "time_sec": 30.0,
+        "ir_overlap_current": 0.173554,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.173554,
+        "ir_motion_pixels_best": 84,
+        "ir_validated": 1,
+        "track_id": 113
+      }
+    ]
+  },
+  {
+    "track_id": 114,
+    "last_center": [
+      509.4684210526316,
+      48.084210526315786
+    ],
+    "last_frame": 750,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 190,
+        "cx": 509.4684210526316,
+        "cy": 48.084210526315786,
+        "score": 190.0,
+        "frame": 750,
+        "time_sec": 30.0,
+        "ir_overlap_current": 0.245588,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.245588,
+        "ir_motion_pixels_best": 334,
+        "ir_validated": 1,
+        "track_id": 114
+      }
+    ]
+  },
+  {
+    "track_id": 115,
+    "last_center": [
+      464.0,
+      32.0
+    ],
+    "last_frame": 780,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 461,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 464.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 780,
+        "time_sec": 31.2,
+        "ir_overlap_current": 0.119835,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.119835,
+        "ir_motion_pixels_best": 58,
+        "ir_validated": 1,
+        "track_id": 115
+      }
+    ]
+  },
+  {
+    "track_id": 116,
+    "last_center": [
+      512.3667820069204,
+      45.57093425605537
+    ],
+    "last_frame": 850,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 289,
+        "cx": 512.3667820069204,
+        "cy": 45.57093425605537,
+        "score": 289.0,
+        "frame": 850,
+        "time_sec": 34.0,
+        "ir_overlap_current": 0.292571,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.292571,
+        "ir_motion_pixels_best": 445,
+        "ir_validated": 1,
+        "track_id": 116
+      }
+    ]
+  },
+  {
+    "track_id": 117,
+    "last_center": [
+      510.6456692913386,
+      32.645669291338585
+    ],
+    "last_frame": 930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 127,
+        "cx": 510.6456692913386,
+        "cy": 32.645669291338585,
+        "score": 127.0,
+        "frame": 930,
+        "time_sec": 37.2,
+        "ir_overlap_current": 0.212,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.212,
+        "ir_motion_pixels_best": 212,
+        "ir_validated": 1,
+        "track_id": 117
+      }
+    ]
+  },
+  {
+    "track_id": 118,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 930,
+        "time_sec": 37.2,
+        "ir_overlap_current": 0.238727,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.238727,
+        "ir_motion_pixels_best": 180,
+        "ir_validated": 1,
+        "track_id": 118
+      }
+    ]
+  },
+  {
+    "track_id": 119,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 1000,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 980,
+        "time_sec": 39.2,
+        "ir_overlap_current": 0.113636,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.113636,
+        "ir_motion_pixels_best": 55,
+        "ir_validated": 1,
+        "track_id": 119
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 1000,
+        "time_sec": 40.0,
+        "ir_overlap_current": 0.144628,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.144628,
+        "ir_motion_pixels_best": 70,
+        "ir_validated": 1,
+        "track_id": 119
+      }
+    ]
+  },
+  {
+    "track_id": 120,
+    "last_center": [
+      509.375,
+      47.880208333333336
+    ],
+    "last_frame": 1000,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 192,
+        "cx": 509.375,
+        "cy": 47.880208333333336,
+        "score": 192.0,
+        "frame": 1000,
+        "time_sec": 40.0,
+        "ir_overlap_current": 0.238971,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.238971,
+        "ir_motion_pixels_best": 325,
+        "ir_validated": 1,
+        "track_id": 120
+      }
+    ]
+  },
+  {
+    "track_id": 121,
+    "last_center": [
+      512.4261168384879,
+      45.487972508591064
+    ],
+    "last_frame": 1100,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 291,
+        "cx": 512.4261168384879,
+        "cy": 45.487972508591064,
+        "score": 291.0,
+        "frame": 1100,
+        "time_sec": 44.0,
+        "ir_overlap_current": 0.292571,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.292571,
+        "ir_motion_pixels_best": 445,
+        "ir_validated": 1,
+        "track_id": 121
+      }
+    ]
+  },
+  {
+    "track_id": 122,
+    "last_center": [
+      510.72222222222223,
+      32.63492063492063
+    ],
+    "last_frame": 1180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 126,
+        "cx": 510.72222222222223,
+        "cy": 32.63492063492063,
+        "score": 126.0,
+        "frame": 1180,
+        "time_sec": 47.2,
+        "ir_overlap_current": 0.205,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.205,
+        "ir_motion_pixels_best": 205,
+        "ir_validated": 1,
+        "track_id": 122
+      }
+    ]
+  },
+  {
+    "track_id": 123,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 1180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 1180,
+        "time_sec": 47.2,
+        "ir_overlap_current": 0.22679,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.22679,
+        "ir_motion_pixels_best": 171,
+        "ir_validated": 1,
+        "track_id": 123
+      }
+    ]
+  },
+  {
+    "track_id": 124,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 1250,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 1230,
+        "time_sec": 49.2,
+        "ir_overlap_current": 0.132231,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.132231,
+        "ir_motion_pixels_best": 64,
+        "ir_validated": 1,
+        "track_id": 124
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 1250,
+        "time_sec": 50.0,
+        "ir_overlap_current": 0.144628,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.144628,
+        "ir_motion_pixels_best": 70,
+        "ir_validated": 1,
+        "track_id": 124
+      }
+    ]
+  },
+  {
+    "track_id": 125,
+    "last_center": [
+      509.7704918032787,
+      48.07103825136612
+    ],
+    "last_frame": 1250,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 40,
+        "w": 20,
+        "h": 16,
+        "area": 183,
+        "cx": 509.7704918032787,
+        "cy": 48.07103825136612,
+        "score": 183.0,
+        "frame": 1250,
+        "time_sec": 50.0,
+        "ir_overlap_current": 0.241327,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.241327,
+        "ir_motion_pixels_best": 320,
+        "ir_validated": 1,
+        "track_id": 125
+      }
+    ]
+  },
+  {
+    "track_id": 126,
+    "last_center": [
+      512.3827586206896,
+      45.59655172413793
+    ],
+    "last_frame": 1350,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 36,
+        "w": 22,
+        "h": 20,
+        "area": 290,
+        "cx": 512.3827586206896,
+        "cy": 45.59655172413793,
+        "score": 290.0,
+        "frame": 1350,
+        "time_sec": 54.0,
+        "ir_overlap_current": 0.275946,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.275946,
+        "ir_motion_pixels_best": 452,
+        "ir_validated": 1,
+        "track_id": 126
+      }
+    ]
+  },
+  {
+    "track_id": 127,
+    "last_center": [
+      510.6456692913386,
+      32.645669291338585
+    ],
+    "last_frame": 1430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 127,
+        "cx": 510.6456692913386,
+        "cy": 32.645669291338585,
+        "score": 127.0,
+        "frame": 1430,
+        "time_sec": 57.2,
+        "ir_overlap_current": 0.203,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.203,
+        "ir_motion_pixels_best": 203,
+        "ir_validated": 1,
+        "track_id": 127
+      }
+    ]
+  },
+  {
+    "track_id": 128,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 1430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 1430,
+        "time_sec": 57.2,
+        "ir_overlap_current": 0.22679,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.22679,
+        "ir_motion_pixels_best": 171,
+        "ir_validated": 1,
+        "track_id": 128
+      }
+    ]
+  },
+  {
+    "track_id": 129,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 1500,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 1480,
+        "time_sec": 59.2,
+        "ir_overlap_current": 0.132231,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.132231,
+        "ir_motion_pixels_best": 64,
+        "ir_validated": 1,
+        "track_id": 129
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 1500,
+        "time_sec": 60.0,
+        "ir_overlap_current": 0.169421,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.169421,
+        "ir_motion_pixels_best": 82,
+        "ir_validated": 1,
+        "track_id": 129
+      }
+    ]
+  },
+  {
+    "track_id": 130,
+    "last_center": [
+      509.7704918032787,
+      48.07103825136612
+    ],
+    "last_frame": 1500,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 40,
+        "w": 20,
+        "h": 16,
+        "area": 183,
+        "cx": 509.7704918032787,
+        "cy": 48.07103825136612,
+        "score": 183.0,
+        "frame": 1500,
+        "time_sec": 60.0,
+        "ir_overlap_current": 0.255656,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.255656,
+        "ir_motion_pixels_best": 339,
+        "ir_validated": 1,
+        "track_id": 130
+      }
+    ]
+  },
+  {
+    "track_id": 131,
+    "last_center": [
+      512.4486301369863,
+      45.58561643835616
+    ],
+    "last_frame": 1600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 36,
+        "w": 22,
+        "h": 20,
+        "area": 292,
+        "cx": 512.4486301369863,
+        "cy": 45.58561643835616,
+        "score": 292.0,
+        "frame": 1600,
+        "time_sec": 64.0,
+        "ir_overlap_current": 0.278388,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.278388,
+        "ir_motion_pixels_best": 456,
+        "ir_validated": 1,
+        "track_id": 131
+      }
+    ]
+  },
+  {
+    "track_id": 132,
+    "last_center": [
+      510.8,
+      32.632
+    ],
+    "last_frame": 1680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 29,
+        "w": 20,
+        "h": 9,
+        "area": 125,
+        "cx": 510.8,
+        "cy": 32.632,
+        "score": 125.0,
+        "frame": 1680,
+        "time_sec": 67.2,
+        "ir_overlap_current": 0.210256,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.210256,
+        "ir_motion_pixels_best": 205,
+        "ir_validated": 1,
+        "track_id": 132
+      }
+    ]
+  },
+  {
+    "track_id": 133,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 1680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 1680,
+        "time_sec": 67.2,
+        "ir_overlap_current": 0.230769,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.230769,
+        "ir_motion_pixels_best": 174,
+        "ir_validated": 1,
+        "track_id": 133
+      }
+    ]
+  },
+  {
+    "track_id": 134,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 1750,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 1730,
+        "time_sec": 69.2,
+        "ir_overlap_current": 0.126033,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.126033,
+        "ir_motion_pixels_best": 61,
+        "ir_validated": 1,
+        "track_id": 134
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 1750,
+        "time_sec": 70.0,
+        "ir_overlap_current": 0.161157,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.161157,
+        "ir_motion_pixels_best": 78,
+        "ir_validated": 1,
+        "track_id": 134
+      }
+    ]
+  },
+  {
+    "track_id": 135,
+    "last_center": [
+      509.58288770053474,
+      48.037433155080215
+    ],
+    "last_frame": 1750,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 187,
+        "cx": 509.58288770053474,
+        "cy": 48.037433155080215,
+        "score": 187.0,
+        "frame": 1750,
+        "time_sec": 70.0,
+        "ir_overlap_current": 0.244118,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.244118,
+        "ir_motion_pixels_best": 332,
+        "ir_validated": 1,
+        "track_id": 135
+      }
+    ]
+  },
+  {
+    "track_id": 136,
+    "last_center": [
+      512.4912280701755,
+      45.58245614035088
+    ],
+    "last_frame": 1850,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 285,
+        "cx": 512.4912280701755,
+        "cy": 45.58245614035088,
+        "score": 285.0,
+        "frame": 1850,
+        "time_sec": 74.0,
+        "ir_overlap_current": 0.292571,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.292571,
+        "ir_motion_pixels_best": 445,
+        "ir_validated": 1,
+        "track_id": 136
+      }
+    ]
+  },
+  {
+    "track_id": 137,
+    "last_center": [
+      510.7716535433071,
+      32.669291338582674
+    ],
+    "last_frame": 1930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 127,
+        "cx": 510.7716535433071,
+        "cy": 32.669291338582674,
+        "score": 127.0,
+        "frame": 1930,
+        "time_sec": 77.2,
+        "ir_overlap_current": 0.204,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.204,
+        "ir_motion_pixels_best": 204,
+        "ir_validated": 1,
+        "track_id": 137
+      }
+    ]
+  },
+  {
+    "track_id": 138,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 1930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 1930,
+        "time_sec": 77.2,
+        "ir_overlap_current": 0.230769,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.230769,
+        "ir_motion_pixels_best": 174,
+        "ir_validated": 1,
+        "track_id": 138
+      }
+    ]
+  },
+  {
+    "track_id": 139,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 2000,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 1980,
+        "time_sec": 79.2,
+        "ir_overlap_current": 0.119835,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.119835,
+        "ir_motion_pixels_best": 58,
+        "ir_validated": 1,
+        "track_id": 139
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 2000,
+        "time_sec": 80.0,
+        "ir_overlap_current": 0.17562,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.17562,
+        "ir_motion_pixels_best": 85,
+        "ir_validated": 1,
+        "track_id": 139
+      }
+    ]
+  },
+  {
+    "track_id": 140,
+    "last_center": [
+      509.45454545454544,
+      48.144385026737964
+    ],
+    "last_frame": 2000,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 187,
+        "cx": 509.45454545454544,
+        "cy": 48.144385026737964,
+        "score": 187.0,
+        "frame": 2000,
+        "time_sec": 80.0,
+        "ir_overlap_current": 0.248529,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.248529,
+        "ir_motion_pixels_best": 338,
+        "ir_validated": 1,
+        "track_id": 140
+      }
+    ]
+  },
+  {
+    "track_id": 141,
+    "last_center": [
+      512.3745704467354,
+      45.487972508591064
+    ],
+    "last_frame": 2100,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 291,
+        "cx": 512.3745704467354,
+        "cy": 45.487972508591064,
+        "score": 291.0,
+        "frame": 2100,
+        "time_sec": 84.0,
+        "ir_overlap_current": 0.291913,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.291913,
+        "ir_motion_pixels_best": 444,
+        "ir_validated": 1,
+        "track_id": 141
+      }
+    ]
+  },
+  {
+    "track_id": 142,
+    "last_center": [
+      510.8,
+      32.632
+    ],
+    "last_frame": 2180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 29,
+        "w": 20,
+        "h": 9,
+        "area": 125,
+        "cx": 510.8,
+        "cy": 32.632,
+        "score": 125.0,
+        "frame": 2180,
+        "time_sec": 87.2,
+        "ir_overlap_current": 0.213333,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.213333,
+        "ir_motion_pixels_best": 208,
+        "ir_validated": 1,
+        "track_id": 142
+      }
+    ]
+  },
+  {
+    "track_id": 143,
+    "last_center": [
+      505.8484848484849,
+      45.515151515151516
+    ],
+    "last_frame": 2180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 99,
+        "cx": 505.8484848484849,
+        "cy": 45.515151515151516,
+        "score": 99.0,
+        "frame": 2180,
+        "time_sec": 87.2,
+        "ir_overlap_current": 0.230769,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.230769,
+        "ir_motion_pixels_best": 174,
+        "ir_validated": 1,
+        "track_id": 143
+      }
+    ]
+  },
+  {
+    "track_id": 144,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 2250,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 2230,
+        "time_sec": 89.2,
+        "ir_overlap_current": 0.13843,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.13843,
+        "ir_motion_pixels_best": 67,
+        "ir_validated": 1,
+        "track_id": 144
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 2250,
+        "time_sec": 90.0,
+        "ir_overlap_current": 0.152893,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.152893,
+        "ir_motion_pixels_best": 74,
+        "ir_validated": 1,
+        "track_id": 144
+      }
+    ]
+  },
+  {
+    "track_id": 145,
+    "last_center": [
+      509.58288770053474,
+      48.037433155080215
+    ],
+    "last_frame": 2250,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 187,
+        "cx": 509.58288770053474,
+        "cy": 48.037433155080215,
+        "score": 187.0,
+        "frame": 2250,
+        "time_sec": 90.0,
+        "ir_overlap_current": 0.234559,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.234559,
+        "ir_motion_pixels_best": 319,
+        "ir_validated": 1,
+        "track_id": 145
+      }
+    ]
+  },
+  {
+    "track_id": 146,
+    "last_center": [
+      464.0,
+      41.0
+    ],
+    "last_frame": 2280,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 461,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 464.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 2280,
+        "time_sec": 91.2,
+        "ir_overlap_current": 0.167355,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.167355,
+        "ir_motion_pixels_best": 81,
+        "ir_validated": 1,
+        "track_id": 146
+      }
+    ]
+  },
+  {
+    "track_id": 147,
+    "last_center": [
+      455.48936170212767,
+      48.18617021276596
+    ],
+    "last_frame": 2280,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 447,
+        "y": 40,
+        "w": 21,
+        "h": 17,
+        "area": 188,
+        "cx": 455.48936170212767,
+        "cy": 48.18617021276596,
+        "score": 188.0,
+        "frame": 2280,
+        "time_sec": 91.2,
+        "ir_overlap_current": 0.237857,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.237857,
+        "ir_motion_pixels_best": 333,
+        "ir_validated": 1,
+        "track_id": 147
+      }
+    ]
+  },
+  {
+    "track_id": 148,
+    "last_center": [
+      512.3494809688582,
+      45.60553633217993
+    ],
+    "last_frame": 2350,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 36,
+        "w": 21,
+        "h": 20,
+        "area": 289,
+        "cx": 512.3494809688582,
+        "cy": 45.60553633217993,
+        "score": 289.0,
+        "frame": 2350,
+        "time_sec": 94.0,
+        "ir_overlap_current": 0.284615,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.284615,
+        "ir_motion_pixels_best": 444,
+        "ir_validated": 1,
+        "track_id": 148
+      }
+    ]
+  },
+  {
+    "track_id": 149,
+    "last_center": [
+      510.72222222222223,
+      32.63492063492063
+    ],
+    "last_frame": 2430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 126,
+        "cx": 510.72222222222223,
+        "cy": 32.63492063492063,
+        "score": 126.0,
+        "frame": 2430,
+        "time_sec": 97.2,
+        "ir_overlap_current": 0.208,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.208,
+        "ir_motion_pixels_best": 208,
+        "ir_validated": 1,
+        "track_id": 149
+      }
+    ]
+  },
+  {
+    "track_id": 150,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 2430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 2430,
+        "time_sec": 97.2,
+        "ir_overlap_current": 0.230769,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.230769,
+        "ir_motion_pixels_best": 174,
+        "ir_validated": 1,
+        "track_id": 150
+      }
+    ]
+  },
+  {
+    "track_id": 151,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 2500,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 2480,
+        "time_sec": 99.2,
+        "ir_overlap_current": 0.126033,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.126033,
+        "ir_motion_pixels_best": 61,
+        "ir_validated": 1,
+        "track_id": 151
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 2500,
+        "time_sec": 100.0,
+        "ir_overlap_current": 0.169421,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.169421,
+        "ir_motion_pixels_best": 82,
+        "ir_validated": 1,
+        "track_id": 151
+      }
+    ]
+  },
+  {
+    "track_id": 152,
+    "last_center": [
+      509.44736842105266,
+      47.99473684210526
+    ],
+    "last_frame": 2500,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 190,
+        "cx": 509.44736842105266,
+        "cy": 47.99473684210526,
+        "score": 190.0,
+        "frame": 2500,
+        "time_sec": 100.0,
+        "ir_overlap_current": 0.250735,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.250735,
+        "ir_motion_pixels_best": 341,
+        "ir_validated": 1,
+        "track_id": 152
+      }
+    ]
+  },
+  {
+    "track_id": 153,
+    "last_center": [
+      512.4041095890411,
+      45.476027397260275
+    ],
+    "last_frame": 2600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 292,
+        "cx": 512.4041095890411,
+        "cy": 45.476027397260275,
+        "score": 292.0,
+        "frame": 2600,
+        "time_sec": 104.0,
+        "ir_overlap_current": 0.295858,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.295858,
+        "ir_motion_pixels_best": 450,
+        "ir_validated": 1,
+        "track_id": 153
+      }
+    ]
+  },
+  {
+    "track_id": 154,
+    "last_center": [
+      510.6456692913386,
+      32.645669291338585
+    ],
+    "last_frame": 2680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 127,
+        "cx": 510.6456692913386,
+        "cy": 32.645669291338585,
+        "score": 127.0,
+        "frame": 2680,
+        "time_sec": 107.2,
+        "ir_overlap_current": 0.212,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.212,
+        "ir_motion_pixels_best": 212,
+        "ir_validated": 1,
+        "track_id": 154
+      }
+    ]
+  },
+  {
+    "track_id": 155,
+    "last_center": [
+      505.8484848484849,
+      45.484848484848484
+    ],
+    "last_frame": 2680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 99,
+        "cx": 505.8484848484849,
+        "cy": 45.484848484848484,
+        "score": 99.0,
+        "frame": 2680,
+        "time_sec": 107.2,
+        "ir_overlap_current": 0.241379,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.241379,
+        "ir_motion_pixels_best": 182,
+        "ir_validated": 1,
+        "track_id": 155
+      }
+    ]
+  },
+  {
+    "track_id": 156,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 2750,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 2730,
+        "time_sec": 109.2,
+        "ir_overlap_current": 0.128099,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.128099,
+        "ir_motion_pixels_best": 62,
+        "ir_validated": 1,
+        "track_id": 156
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 2750,
+        "time_sec": 110.0,
+        "ir_overlap_current": 0.136364,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.136364,
+        "ir_motion_pixels_best": 66,
+        "ir_validated": 1,
+        "track_id": 156
+      }
+    ]
+  },
+  {
+    "track_id": 157,
+    "last_center": [
+      509.6290322580645,
+      48.06989247311828
+    ],
+    "last_frame": 2750,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 186,
+        "cx": 509.6290322580645,
+        "cy": 48.06989247311828,
+        "score": 186.0,
+        "frame": 2750,
+        "time_sec": 110.0,
+        "ir_overlap_current": 0.242647,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.242647,
+        "ir_motion_pixels_best": 330,
+        "ir_validated": 1,
+        "track_id": 157
+      }
+    ]
+  },
+  {
+    "track_id": 158,
+    "last_center": [
+      512.4041095890411,
+      45.476027397260275
+    ],
+    "last_frame": 2850,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 292,
+        "cx": 512.4041095890411,
+        "cy": 45.476027397260275,
+        "score": 292.0,
+        "frame": 2850,
+        "time_sec": 114.0,
+        "ir_overlap_current": 0.292571,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.292571,
+        "ir_motion_pixels_best": 445,
+        "ir_validated": 1,
+        "track_id": 158
+      }
+    ]
+  },
+  {
+    "track_id": 159,
+    "last_center": [
+      510.72222222222223,
+      32.63492063492063
+    ],
+    "last_frame": 2930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 126,
+        "cx": 510.72222222222223,
+        "cy": 32.63492063492063,
+        "score": 126.0,
+        "frame": 2930,
+        "time_sec": 117.2,
+        "ir_overlap_current": 0.205,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.205,
+        "ir_motion_pixels_best": 205,
+        "ir_validated": 1,
+        "track_id": 159
+      }
+    ]
+  },
+  {
+    "track_id": 160,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 2930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 2930,
+        "time_sec": 117.2,
+        "ir_overlap_current": 0.236074,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.236074,
+        "ir_motion_pixels_best": 178,
+        "ir_validated": 1,
+        "track_id": 160
+      }
+    ]
+  },
+  {
+    "track_id": 161,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 3000,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 2980,
+        "time_sec": 119.2,
+        "ir_overlap_current": 0.126033,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.126033,
+        "ir_motion_pixels_best": 61,
+        "ir_validated": 1,
+        "track_id": 161
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 3000,
+        "time_sec": 120.0,
+        "ir_overlap_current": 0.17562,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.17562,
+        "ir_motion_pixels_best": 85,
+        "ir_validated": 1,
+        "track_id": 161
+      }
+    ]
+  },
+  {
+    "track_id": 162,
+    "last_center": [
+      510.01063829787233,
+      48.22872340425532
+    ],
+    "last_frame": 3000,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 40,
+        "w": 20,
+        "h": 17,
+        "area": 188,
+        "cx": 510.01063829787233,
+        "cy": 48.22872340425532,
+        "score": 188.0,
+        "frame": 3000,
+        "time_sec": 120.0,
+        "ir_overlap_current": 0.251282,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.251282,
+        "ir_motion_pixels_best": 343,
+        "ir_validated": 1,
+        "track_id": 162
+      }
+    ]
+  },
+  {
+    "track_id": 163,
+    "last_center": [
+      512.3888888888889,
+      45.583333333333336
+    ],
+    "last_frame": 3100,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 288,
+        "cx": 512.3888888888889,
+        "cy": 45.583333333333336,
+        "score": 288.0,
+        "frame": 3100,
+        "time_sec": 124.0,
+        "ir_overlap_current": 0.293228,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.293228,
+        "ir_motion_pixels_best": 446,
+        "ir_validated": 1,
+        "track_id": 163
+      }
+    ]
+  },
+  {
+    "track_id": 164,
+    "last_center": [
+      510.6456692913386,
+      32.645669291338585
+    ],
+    "last_frame": 3180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 127,
+        "cx": 510.6456692913386,
+        "cy": 32.645669291338585,
+        "score": 127.0,
+        "frame": 3180,
+        "time_sec": 127.2,
+        "ir_overlap_current": 0.201,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.201,
+        "ir_motion_pixels_best": 201,
+        "ir_validated": 1,
+        "track_id": 164
+      }
+    ]
+  },
+  {
+    "track_id": 165,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 3180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 3180,
+        "time_sec": 127.2,
+        "ir_overlap_current": 0.225464,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.225464,
+        "ir_motion_pixels_best": 170,
+        "ir_validated": 1,
+        "track_id": 165
+      }
+    ]
+  },
+  {
+    "track_id": 166,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 3250,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 3230,
+        "time_sec": 129.2,
+        "ir_overlap_current": 0.121901,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.121901,
+        "ir_motion_pixels_best": 59,
+        "ir_validated": 1,
+        "track_id": 166
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 3250,
+        "time_sec": 130.0,
+        "ir_overlap_current": 0.150826,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.150826,
+        "ir_motion_pixels_best": 73,
+        "ir_validated": 1,
+        "track_id": 166
+      }
+    ]
+  },
+  {
+    "track_id": 167,
+    "last_center": [
+      509.4920634920635,
+      47.98941798941799
+    ],
+    "last_frame": 3250,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 189,
+        "cx": 509.4920634920635,
+        "cy": 47.98941798941799,
+        "score": 189.0,
+        "frame": 3250,
+        "time_sec": 130.0,
+        "ir_overlap_current": 0.239706,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.239706,
+        "ir_motion_pixels_best": 326,
+        "ir_validated": 1,
+        "track_id": 167
+      }
+    ]
+  },
+  {
+    "track_id": 168,
+    "last_center": [
+      512.4742268041238,
+      45.597938144329895
+    ],
+    "last_frame": 3350,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 21,
+        "h": 20,
+        "area": 291,
+        "cx": 512.4742268041238,
+        "cy": 45.597938144329895,
+        "score": 291.0,
+        "frame": 3350,
+        "time_sec": 134.0,
+        "ir_overlap_current": 0.277674,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.277674,
+        "ir_motion_pixels_best": 444,
+        "ir_validated": 1,
+        "track_id": 168
+      }
+    ]
+  },
+  {
+    "track_id": 169,
+    "last_center": [
+      510.8,
+      32.632
+    ],
+    "last_frame": 3430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 29,
+        "w": 20,
+        "h": 9,
+        "area": 125,
+        "cx": 510.8,
+        "cy": 32.632,
+        "score": 125.0,
+        "frame": 3430,
+        "time_sec": 137.2,
+        "ir_overlap_current": 0.213333,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.213333,
+        "ir_motion_pixels_best": 208,
+        "ir_validated": 1,
+        "track_id": 169
+      }
+    ]
+  },
+  {
+    "track_id": 170,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 3430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 3430,
+        "time_sec": 137.2,
+        "ir_overlap_current": 0.236074,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.236074,
+        "ir_motion_pixels_best": 178,
+        "ir_validated": 1,
+        "track_id": 170
+      }
+    ]
+  },
+  {
+    "track_id": 171,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 3500,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 3480,
+        "time_sec": 139.2,
+        "ir_overlap_current": 0.126033,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.126033,
+        "ir_motion_pixels_best": 61,
+        "ir_validated": 1,
+        "track_id": 171
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 3500,
+        "time_sec": 140.0,
+        "ir_overlap_current": 0.146694,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.146694,
+        "ir_motion_pixels_best": 71,
+        "ir_validated": 1,
+        "track_id": 171
+      }
+    ]
+  },
+  {
+    "track_id": 172,
+    "last_center": [
+      509.58288770053474,
+      48.05882352941177
+    ],
+    "last_frame": 3500,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 187,
+        "cx": 509.58288770053474,
+        "cy": 48.05882352941177,
+        "score": 187.0,
+        "frame": 3500,
+        "time_sec": 140.0,
+        "ir_overlap_current": 0.243382,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.243382,
+        "ir_motion_pixels_best": 331,
+        "ir_validated": 1,
+        "track_id": 172
+      }
+    ]
+  },
+  {
+    "track_id": 173,
+    "last_center": [
+      512.3494809688582,
+      45.5916955017301
+    ],
+    "last_frame": 3600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 36,
+        "w": 21,
+        "h": 20,
+        "area": 289,
+        "cx": 512.3494809688582,
+        "cy": 45.5916955017301,
+        "score": 289.0,
+        "frame": 3600,
+        "time_sec": 144.0,
+        "ir_overlap_current": 0.284615,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.284615,
+        "ir_motion_pixels_best": 444,
+        "ir_validated": 1,
+        "track_id": 173
+      }
+    ]
+  },
+  {
+    "track_id": 174,
+    "last_center": [
+      510.8,
+      32.632
+    ],
+    "last_frame": 3680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 29,
+        "w": 20,
+        "h": 9,
+        "area": 125,
+        "cx": 510.8,
+        "cy": 32.632,
+        "score": 125.0,
+        "frame": 3680,
+        "time_sec": 147.2,
+        "ir_overlap_current": 0.204103,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.204103,
+        "ir_motion_pixels_best": 199,
+        "ir_validated": 1,
+        "track_id": 174
+      }
+    ]
+  },
+  {
+    "track_id": 175,
+    "last_center": [
+      505.8484848484849,
+      45.515151515151516
+    ],
+    "last_frame": 3680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 99,
+        "cx": 505.8484848484849,
+        "cy": 45.515151515151516,
+        "score": 99.0,
+        "frame": 3680,
+        "time_sec": 147.2,
+        "ir_overlap_current": 0.230769,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.230769,
+        "ir_motion_pixels_best": 174,
+        "ir_validated": 1,
+        "track_id": 175
+      }
+    ]
+  },
+  {
+    "track_id": 176,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 3750,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 3730,
+        "time_sec": 149.2,
+        "ir_overlap_current": 0.126033,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.126033,
+        "ir_motion_pixels_best": 61,
+        "ir_validated": 1,
+        "track_id": 176
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 3750,
+        "time_sec": 150.0,
+        "ir_overlap_current": 0.150826,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.150826,
+        "ir_motion_pixels_best": 73,
+        "ir_validated": 1,
+        "track_id": 176
+      }
+    ]
+  },
+  {
+    "track_id": 177,
+    "last_center": [
+      509.7704918032787,
+      48.07103825136612
+    ],
+    "last_frame": 3750,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 40,
+        "w": 20,
+        "h": 16,
+        "area": 183,
+        "cx": 509.7704918032787,
+        "cy": 48.07103825136612,
+        "score": 183.0,
+        "frame": 3750,
+        "time_sec": 150.0,
+        "ir_overlap_current": 0.24736,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.24736,
+        "ir_motion_pixels_best": 328,
+        "ir_validated": 1,
+        "track_id": 177
+      }
+    ]
+  },
+  {
+    "track_id": 178,
+    "last_center": [
+      512.5140845070423,
+      45.598591549295776
+    ],
+    "last_frame": 3850,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 284,
+        "cx": 512.5140845070423,
+        "cy": 45.598591549295776,
+        "score": 284.0,
+        "frame": 3850,
+        "time_sec": 154.0,
+        "ir_overlap_current": 0.297173,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.297173,
+        "ir_motion_pixels_best": 452,
+        "ir_validated": 1,
+        "track_id": 178
+      }
+    ]
+  },
+  {
+    "track_id": 179,
+    "last_center": [
+      510.72222222222223,
+      32.63492063492063
+    ],
+    "last_frame": 3930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 126,
+        "cx": 510.72222222222223,
+        "cy": 32.63492063492063,
+        "score": 126.0,
+        "frame": 3930,
+        "time_sec": 157.2,
+        "ir_overlap_current": 0.209,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.209,
+        "ir_motion_pixels_best": 209,
+        "ir_validated": 1,
+        "track_id": 179
+      }
+    ]
+  },
+  {
+    "track_id": 180,
+    "last_center": [
+      505.8484848484849,
+      45.515151515151516
+    ],
+    "last_frame": 3930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 99,
+        "cx": 505.8484848484849,
+        "cy": 45.515151515151516,
+        "score": 99.0,
+        "frame": 3930,
+        "time_sec": 157.2,
+        "ir_overlap_current": 0.230769,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.230769,
+        "ir_motion_pixels_best": 174,
+        "ir_validated": 1,
+        "track_id": 180
+      }
+    ]
+  },
+  {
+    "track_id": 181,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 4000,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 3980,
+        "time_sec": 159.2,
+        "ir_overlap_current": 0.113636,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.113636,
+        "ir_motion_pixels_best": 55,
+        "ir_validated": 1,
+        "track_id": 181
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 4000,
+        "time_sec": 160.0,
+        "ir_overlap_current": 0.171488,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.171488,
+        "ir_motion_pixels_best": 83,
+        "ir_validated": 1,
+        "track_id": 181
+      }
+    ]
+  },
+  {
+    "track_id": 182,
+    "last_center": [
+      509.44736842105266,
+      48.03157894736842
+    ],
+    "last_frame": 4000,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 190,
+        "cx": 509.44736842105266,
+        "cy": 48.03157894736842,
+        "score": 190.0,
+        "frame": 4000,
+        "time_sec": 160.0,
+        "ir_overlap_current": 0.250735,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.250735,
+        "ir_motion_pixels_best": 341,
+        "ir_validated": 1,
+        "track_id": 182
+      }
+    ]
+  },
+  {
+    "track_id": 183,
+    "last_center": [
+      512.4041095890411,
+      45.47260273972603
+    ],
+    "last_frame": 4100,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 292,
+        "cx": 512.4041095890411,
+        "cy": 45.47260273972603,
+        "score": 292.0,
+        "frame": 4100,
+        "time_sec": 164.0,
+        "ir_overlap_current": 0.299145,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.299145,
+        "ir_motion_pixels_best": 455,
+        "ir_validated": 1,
+        "track_id": 183
+      }
+    ]
+  },
+  {
+    "track_id": 184,
+    "last_center": [
+      510.6456692913386,
+      32.645669291338585
+    ],
+    "last_frame": 4180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 127,
+        "cx": 510.6456692913386,
+        "cy": 32.645669291338585,
+        "score": 127.0,
+        "frame": 4180,
+        "time_sec": 167.2,
+        "ir_overlap_current": 0.206,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.206,
+        "ir_motion_pixels_best": 206,
+        "ir_validated": 1,
+        "track_id": 184
+      }
+    ]
+  },
+  {
+    "track_id": 185,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 4180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 4180,
+        "time_sec": 167.2,
+        "ir_overlap_current": 0.230769,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.230769,
+        "ir_motion_pixels_best": 174,
+        "ir_validated": 1,
+        "track_id": 185
+      }
+    ]
+  },
+  {
+    "track_id": 186,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 4250,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 4230,
+        "time_sec": 169.2,
+        "ir_overlap_current": 0.128099,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.128099,
+        "ir_motion_pixels_best": 62,
+        "ir_validated": 1,
+        "track_id": 186
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 4250,
+        "time_sec": 170.0,
+        "ir_overlap_current": 0.144628,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.144628,
+        "ir_motion_pixels_best": 70,
+        "ir_validated": 1,
+        "track_id": 186
+      }
+    ]
+  },
+  {
+    "track_id": 187,
+    "last_center": [
+      509.44736842105266,
+      48.03157894736842
+    ],
+    "last_frame": 4250,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 190,
+        "cx": 509.44736842105266,
+        "cy": 48.03157894736842,
+        "score": 190.0,
+        "frame": 4250,
+        "time_sec": 170.0,
+        "ir_overlap_current": 0.236765,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.236765,
+        "ir_motion_pixels_best": 322,
+        "ir_validated": 1,
+        "track_id": 187
+      }
+    ]
+  },
+  {
+    "track_id": 188,
+    "last_center": [
+      512.213058419244,
+      45.707903780068726
+    ],
+    "last_frame": 4350,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 36,
+        "w": 21,
+        "h": 20,
+        "area": 291,
+        "cx": 512.213058419244,
+        "cy": 45.707903780068726,
+        "score": 291.0,
+        "frame": 4350,
+        "time_sec": 174.0,
+        "ir_overlap_current": 0.289103,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.289103,
+        "ir_motion_pixels_best": 451,
+        "ir_validated": 1,
+        "track_id": 188
+      }
+    ]
+  },
+  {
+    "track_id": 189,
+    "last_center": [
+      510.8,
+      32.632
+    ],
+    "last_frame": 4430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 29,
+        "w": 20,
+        "h": 9,
+        "area": 125,
+        "cx": 510.8,
+        "cy": 32.632,
+        "score": 125.0,
+        "frame": 4430,
+        "time_sec": 177.2,
+        "ir_overlap_current": 0.21641,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.21641,
+        "ir_motion_pixels_best": 211,
+        "ir_validated": 1,
+        "track_id": 189
+      }
+    ]
+  },
+  {
+    "track_id": 190,
+    "last_center": [
+      505.8484848484849,
+      45.515151515151516
+    ],
+    "last_frame": 4430,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 99,
+        "cx": 505.8484848484849,
+        "cy": 45.515151515151516,
+        "score": 99.0,
+        "frame": 4430,
+        "time_sec": 177.2,
+        "ir_overlap_current": 0.232095,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.232095,
+        "ir_motion_pixels_best": 175,
+        "ir_validated": 1,
+        "track_id": 190
+      }
+    ]
+  },
+  {
+    "track_id": 191,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 4500,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 4480,
+        "time_sec": 179.2,
+        "ir_overlap_current": 0.126033,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.126033,
+        "ir_motion_pixels_best": 61,
+        "ir_validated": 1,
+        "track_id": 191
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 4500,
+        "time_sec": 180.0,
+        "ir_overlap_current": 0.152893,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.152893,
+        "ir_motion_pixels_best": 74,
+        "ir_validated": 1,
+        "track_id": 191
+      }
+    ]
+  },
+  {
+    "track_id": 192,
+    "last_center": [
+      509.7704918032787,
+      48.07103825136612
+    ],
+    "last_frame": 4500,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 40,
+        "w": 20,
+        "h": 16,
+        "area": 183,
+        "cx": 509.7704918032787,
+        "cy": 48.07103825136612,
+        "score": 183.0,
+        "frame": 4500,
+        "time_sec": 180.0,
+        "ir_overlap_current": 0.248115,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.248115,
+        "ir_motion_pixels_best": 329,
+        "ir_validated": 1,
+        "track_id": 192
+      }
+    ]
+  },
+  {
+    "track_id": 193,
+    "last_center": [
+      512.4261168384879,
+      45.487972508591064
+    ],
+    "last_frame": 4600,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 291,
+        "cx": 512.4261168384879,
+        "cy": 45.487972508591064,
+        "score": 291.0,
+        "frame": 4600,
+        "time_sec": 184.0,
+        "ir_overlap_current": 0.294543,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.294543,
+        "ir_motion_pixels_best": 448,
+        "ir_validated": 1,
+        "track_id": 193
+      }
+    ]
+  },
+  {
+    "track_id": 194,
+    "last_center": [
+      510.8,
+      32.632
+    ],
+    "last_frame": 4680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 29,
+        "w": 20,
+        "h": 9,
+        "area": 125,
+        "cx": 510.8,
+        "cy": 32.632,
+        "score": 125.0,
+        "frame": 4680,
+        "time_sec": 187.2,
+        "ir_overlap_current": 0.210256,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.210256,
+        "ir_motion_pixels_best": 205,
+        "ir_validated": 1,
+        "track_id": 194
+      }
+    ]
+  },
+  {
+    "track_id": 195,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 4680,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 4680,
+        "time_sec": 187.2,
+        "ir_overlap_current": 0.230769,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.230769,
+        "ir_motion_pixels_best": 174,
+        "ir_validated": 1,
+        "track_id": 195
+      }
+    ]
+  },
+  {
+    "track_id": 196,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 4750,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 4730,
+        "time_sec": 189.2,
+        "ir_overlap_current": 0.119835,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.119835,
+        "ir_motion_pixels_best": 58,
+        "ir_validated": 1,
+        "track_id": 196
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 4750,
+        "time_sec": 190.0,
+        "ir_overlap_current": 0.163223,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.163223,
+        "ir_motion_pixels_best": 79,
+        "ir_validated": 1,
+        "track_id": 196
+      }
+    ]
+  },
+  {
+    "track_id": 197,
+    "last_center": [
+      509.78333333333336,
+      48.18888888888889
+    ],
+    "last_frame": 4750,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 40,
+        "w": 20,
+        "h": 16,
+        "area": 180,
+        "cx": 509.78333333333336,
+        "cy": 48.18888888888889,
+        "score": 180.0,
+        "frame": 4750,
+        "time_sec": 190.0,
+        "ir_overlap_current": 0.248869,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.248869,
+        "ir_motion_pixels_best": 330,
+        "ir_validated": 1,
+        "track_id": 197
+      }
+    ]
+  },
+  {
+    "track_id": 198,
+    "last_center": [
+      512.3667820069204,
+      45.57093425605537
+    ],
+    "last_frame": 4850,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 289,
+        "cx": 512.3667820069204,
+        "cy": 45.57093425605537,
+        "score": 289.0,
+        "frame": 4850,
+        "time_sec": 194.0,
+        "ir_overlap_current": 0.295201,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.295201,
+        "ir_motion_pixels_best": 449,
+        "ir_validated": 1,
+        "track_id": 198
+      }
+    ]
+  },
+  {
+    "track_id": 199,
+    "last_center": [
+      510.6456692913386,
+      32.645669291338585
+    ],
+    "last_frame": 4930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 29,
+        "w": 21,
+        "h": 9,
+        "area": 127,
+        "cx": 510.6456692913386,
+        "cy": 32.645669291338585,
+        "score": 127.0,
+        "frame": 4930,
+        "time_sec": 197.2,
+        "ir_overlap_current": 0.216,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.216,
+        "ir_motion_pixels_best": 216,
+        "ir_validated": 1,
+        "track_id": 199
+      }
+    ]
+  },
+  {
+    "track_id": 200,
+    "last_center": [
+      505.8484848484849,
+      45.515151515151516
+    ],
+    "last_frame": 4930,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 99,
+        "cx": 505.8484848484849,
+        "cy": 45.515151515151516,
+        "score": 99.0,
+        "frame": 4930,
+        "time_sec": 197.2,
+        "ir_overlap_current": 0.245358,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.245358,
+        "ir_motion_pixels_best": 185,
+        "ir_validated": 1,
+        "track_id": 200
+      }
+    ]
+  },
+  {
+    "track_id": 201,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 5000,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 4980,
+        "time_sec": 199.2,
+        "ir_overlap_current": 0.126033,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.126033,
+        "ir_motion_pixels_best": 61,
+        "ir_validated": 1,
+        "track_id": 201
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 5000,
+        "time_sec": 200.0,
+        "ir_overlap_current": 0.157025,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.157025,
+        "ir_motion_pixels_best": 76,
+        "ir_validated": 1,
+        "track_id": 201
+      }
+    ]
+  },
+  {
+    "track_id": 202,
+    "last_center": [
+      509.44736842105266,
+      47.99473684210526
+    ],
+    "last_frame": 5000,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 190,
+        "cx": 509.44736842105266,
+        "cy": 47.99473684210526,
+        "score": 190.0,
+        "frame": 5000,
+        "time_sec": 200.0,
+        "ir_overlap_current": 0.241176,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.241176,
+        "ir_motion_pixels_best": 328,
+        "ir_validated": 1,
+        "track_id": 202
+      }
+    ]
+  },
+  {
+    "track_id": 203,
+    "last_center": [
+      512.4041095890411,
+      45.47260273972603
+    ],
+    "last_frame": 5100,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 292,
+        "cx": 512.4041095890411,
+        "cy": 45.47260273972603,
+        "score": 292.0,
+        "frame": 5100,
+        "time_sec": 204.0,
+        "ir_overlap_current": 0.29783,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.29783,
+        "ir_motion_pixels_best": 453,
+        "ir_validated": 1,
+        "track_id": 203
+      }
+    ]
+  },
+  {
+    "track_id": 204,
+    "last_center": [
+      510.8,
+      32.632
+    ],
+    "last_frame": 5180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 29,
+        "w": 20,
+        "h": 9,
+        "area": 125,
+        "cx": 510.8,
+        "cy": 32.632,
+        "score": 125.0,
+        "frame": 5180,
+        "time_sec": 207.2,
+        "ir_overlap_current": 0.22359,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.22359,
+        "ir_motion_pixels_best": 218,
+        "ir_validated": 1,
+        "track_id": 204
+      }
+    ]
+  },
+  {
+    "track_id": 205,
+    "last_center": [
+      505.8,
+      45.5
+    ],
+    "last_frame": 5180,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 10,
+        "h": 12,
+        "area": 100,
+        "cx": 505.8,
+        "cy": 45.5,
+        "score": 100.0,
+        "frame": 5180,
+        "time_sec": 207.2,
+        "ir_overlap_current": 0.240053,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.240053,
+        "ir_motion_pixels_best": 181,
+        "ir_validated": 1,
+        "track_id": 205
+      }
+    ]
+  },
+  {
+    "track_id": 206,
+    "last_center": [
+      518.0,
+      41.0
+    ],
+    "last_frame": 5250,
+    "hits": 2,
+    "boxes": [
+      {
+        "x": 515,
+        "y": 29,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 32.0,
+        "score": 37.0,
+        "frame": 5230,
+        "time_sec": 209.2,
+        "ir_overlap_current": 0.134298,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.134298,
+        "ir_motion_pixels_best": 65,
+        "ir_validated": 1,
+        "track_id": 206
+      },
+      {
+        "x": 515,
+        "y": 38,
+        "w": 7,
+        "h": 7,
+        "area": 37,
+        "cx": 518.0,
+        "cy": 41.0,
+        "score": 37.0,
+        "frame": 5250,
+        "time_sec": 210.0,
+        "ir_overlap_current": 0.157025,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.157025,
+        "ir_motion_pixels_best": 76,
+        "ir_validated": 1,
+        "track_id": 206
+      }
+    ]
+  },
+  {
+    "track_id": 207,
+    "last_center": [
+      509.6756756756757,
+      48.02162162162162
+    ],
+    "last_frame": 5250,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 501,
+        "y": 40,
+        "w": 21,
+        "h": 16,
+        "area": 185,
+        "cx": 509.6756756756757,
+        "cy": 48.02162162162162,
+        "score": 185.0,
+        "frame": 5250,
+        "time_sec": 210.0,
+        "ir_overlap_current": 0.245588,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.245588,
+        "ir_motion_pixels_best": 334,
+        "ir_validated": 1,
+        "track_id": 207
+      }
+    ]
+  },
+  {
+    "track_id": 208,
+    "last_center": [
+      512.4261168384879,
+      45.487972508591064
+    ],
+    "last_frame": 5350,
+    "hits": 1,
+    "boxes": [
+      {
+        "x": 502,
+        "y": 36,
+        "w": 20,
+        "h": 20,
+        "area": 291,
+        "cx": 512.4261168384879,
+        "cy": 45.487972508591064,
+        "score": 291.0,
+        "frame": 5350,
+        "time_sec": 214.0,
+        "ir_overlap_current": 0.293886,
+        "ir_overlap_previous": 0.0,
+        "ir_overlap_best": 0.293886,
+        "ir_motion_pixels_best": 447,
+        "ir_validated": 1,
+        "track_id": 208
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "dataset_dir": "/home/jasongao/Study/drone_detect_v3/experiments/exp-20260419-r003-yolo-dataset-v3",
+  "weights": "experiments/exp-20260419-yolo-train-v2-g17/weights/best.pt",
+  "epochs": 10,
+  "imgsz": 896,
+  "batch": 8,
+  "device": "0",
+  "best": "/home/jasongao/Study/drone_detect_v3/experiments/exp-20260419-r004-yolo-train-v3-g17/weights/best.pt",
+  "last": "/home/jasongao/Study/drone_detect_v3/experiments/exp-20260419-r004-yolo-train-v3-g17/weights/last.pt",
+  "results": "/home/jasongao/Study/drone_detect_v3/experiments/exp-20260419-r004-yolo-train-v3-g17"
+}

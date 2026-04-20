@@ -1,0 +1,6 @@
+path: /home/jasongao/Study/drone_detect_v3/experiments/exp-20260419-yolo-dataset-smoke
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: drone

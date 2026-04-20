@@ -1,0 +1,56 @@
+{
+  "groups": [
+    "01",
+    "17",
+    "21"
+  ],
+  "modality": "rgb",
+  "frame_stride": 10,
+  "tile_size": 640,
+  "tile_overlap": 0.25,
+  "split_mode": "temporal",
+  "01": {
+    "video": "raw/videos/01/192.168.1.64_01_20251211164226672.mp4",
+    "annotated_frames": 4413,
+    "ignored_frames": 38,
+    "generated_tiles": 886,
+    "positive_tiles": 443,
+    "background_tiles": 443,
+    "image_width": 2688,
+    "image_height": 1520
+  },
+  "17": {
+    "video": "raw/videos/17/192.168.1.64_01_20260106074624921.mp4",
+    "annotated_frames": 4269,
+    "ignored_frames": 1,
+    "generated_tiles": 951,
+    "positive_tiles": 427,
+    "background_tiles": 524,
+    "image_width": 1280,
+    "image_height": 720
+  },
+  "21": {
+    "video": "raw/videos/21/192.168.1.64_01_20260106081611954.mp4",
+    "annotated_frames": 2449,
+    "ignored_frames": 32,
+    "generated_tiles": 443,
+    "positive_tiles": 245,
+    "background_tiles": 198,
+    "image_width": 1280,
+    "image_height": 720
+  },
+  "splits": {
+    "train": {
+      "tiles": 1562,
+      "positive_tiles": 747
+    },
+    "val": {
+      "tiles": 364,
+      "positive_tiles": 183
+    },
+    "test": {
+      "tiles": 354,
+      "positive_tiles": 185
+    }
+  }
+}

@@ -10,7 +10,17 @@ __pycache__/
 *.jpg
 *.jpeg
 *.png
+!paper/figures/*.png
+!experiments/exp-20260419-r013-qualitative-packaging/*.png
+!experiments/exp-20260423-report-final-qualitative-packaging-zh/*.png
 *.webp
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.xdv
 
 # Generated experiment artifacts can be large. Keep source scripts and logs tracked.
 experiments/*/samples/

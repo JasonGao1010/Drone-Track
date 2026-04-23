@@ -1,87 +1,98 @@
 # Research Review
 
-> Task: end-to-end review of the full drone detection and tracking workspace  
-> Mode: `/research-review` local execution using the project-local ARIS skill. No delegated reviewer was used because this turn did not explicitly authorize subagents.  
-> Timestamp: 2026-04-20 11:44 CST  
-> Full timestamped artifact: `review-stage/RESEARCH_REVIEW_20260420_114439.md`
+> Task: `/research-review` final readiness review for the current report, evidence chain, and supervisor-facing presentation risk  
+> Mode: local execution using the project-local ARIS `research-review` skill. No delegated reviewer was used because this turn did not explicitly authorize subagents.  
+> Timestamp: 2026-04-20 22:09 CST  
+> Full timestamped artifact: `review-stage/RESEARCH_REVIEW_20260420_220952.md`
 
 ## Executive Verdict
 
-The workspace is in strong shape for the original undergraduate research mini-project. It shows a real research loop: classical baseline, metric construction, negative RGB-IR and MOG2 ablations, supervised tiled detector, low-resolution failure diagnosis, resolution-adaptive redesign, score-aware filtering, deployment calibration, box de-expansion, dense audit, and final claim-to-evidence audit.
+The project is ready for supervisor-facing submission and is now in a true wrap-up phase rather than an algorithm-search phase.
 
-The final report mostly preserves the necessary three-way distinction:
+The current workspace already has the key properties that matter for this task:
 
-1. **Clean research mainline**: R009/R010, about `0.899-0.902` persistent center F1.
-2. **Detector-level deployment route**: R020-R017, `0.972` center F1 and `0.794` IoU@0.5 F1 with zero labeled no-target FPR.
-3. **Postprocessed demo route**: R023b, selected dense hard clips reaching center/presence F1 `1.000` under a one-drone motion bridge.
+1. a complete research loop from baseline to diagnosis to targeted improvement;
+2. a strong but honest metric ladder from B1 to tiled YOLO to clean R033/R034 to deployment/demo refinements;
+3. explicit claim boundaries separating clean mainline, detector-level deployment route, and postprocessed demo route;
+4. a completed review state with final verdict `READY`.
 
-I would rate the project as `9.0 / 10` for the supervisor's stated goal. It is not a top-venue method paper, but it is a strong demonstration of research potential if the final report keeps the claim boundaries visible.
+For the intended undergraduate research-potential evaluation, I would still rate the project around `9.0-9.1 / 10`. The strongest remaining risk is no longer technical performance. It is presentation drift: if the oral report or exported PDF blurs the distinction between clean algorithmic evidence and exact-video postprocessed demo numbers, the work will look less careful than it actually is.
 
-## Critical Findings
+## Current Strengths
 
-### 1. R023b is a strong demo postprocess, not detector proof
+### 1. The main research story is coherent and closed
 
-R023b reaches selected dense center/presence continuity by adding synthetic interpolated detections and assuming one drone per video. This is acceptable because the report frames it as a deployment postprocess, but the wording must stay that way.
+The report now supports a stable narrative:
 
-In the full sampled R023b sanity route, most written rows are non-sampled bridge outputs:
+- classical RGB motion baseline saturates early;
+- IR late validation and MOG2 are honest negative ablations;
+- tiled YOLO is the first clearly stronger detector route;
+- resolution-adaptive RGB branching fixes the low-resolution tiny-target failure mode;
+- R033 and R034 are genuine clean-route algorithmic improvements driven by failure diagnosis, not threshold fiddling;
+- R020, R023b, and R030 are deployment/demo layers with clearly narrower scope.
 
-| Group | Frame step | Detections | Non-sampled detections | Interpolated detections |
-|---|---:|---:|---:|---:|
-| `01` | `10` | `4342` | `3906` | `3910` |
-| `17` | `10` | `4092` | `3681` | `3703` |
-| `21` | `10` | `2472` | `2223` | `2229` |
+### 2. The claim hierarchy is now strong enough
 
-Recommendation: add one sentence near the R023b section that interpolated boxes are synthetic tracking/postprocess outputs, not direct detector emissions.
+The current report already contains the right distinctions:
 
-### 2. The abstract slightly under-specifies the group 21 selected-scale qualifier
+- `R034` is the strongest clean center/presence and hard-case recall route;
+- `R033` remains the slightly better clean strict-IoU@0.5 route;
+- `R020-R017` is the strongest detector-level exact-video route;
+- `R023b + R030` is the strongest final demo route under single-target postprocess assumptions.
 
-The body correctly says that the group `21 difficult` strict-IoU dense success uses selected scale `21:0.55/0.45` plus R023b. The abstract's "selected dense hard clips" sentence is true at center/presence level, but could be read too broadly.
+### 3. IR is not a weakness if framed correctly
 
-Recommendation: either keep the abstract to center/presence continuity only, or mention that the strict group-21 IoU result uses a selected clip scale diagnostic.
+Not using IR as the final mainline is acceptable here because the project did not ignore IR. It tested IR late validation directly and found that it hurts the main objective on this dataset.
 
-### 3. The clean mainline remains the defensible research result
+Safe framing:
 
-R020/R023b are exact-video deployment routes. They use all available labels for calibration and one-target assumptions. They should support the demo, not replace the clean temporal-split mainline in the research claim.
+> The paired IR stream was evaluated as an auxiliary validation cue, but in the current videos its contrast/alignment properties made late validation suppress true positives. Therefore the final system is RGB-first, with IR retained as a negative ablation rather than forced into the mainline.
 
-Safe:
+## Remaining Risks
 
-- R009/R010 as clean mainline.
-- R020-R017 as detector-level deployment route.
-- R023b as selected-clip deployment postprocess.
+### 1. Oral presentation can still over-anchor on the final demo numbers
 
-Unsafe:
+Recommended presentation order:
 
-- detector-only every-frame claims;
-- broad RGB-over-IR generalization;
-- state-of-the-art anti-UAV claims.
+1. B1 `0.410`: task is genuinely hard.
+2. YOLO v1 `0.812`: learned detector clearly beats classical motion.
+3. R009/R010 to R033/R034: clean research value and failure-driven improvement.
+4. R020: detector-level exact-video deployment route.
+5. R023b/R030: final demo layer, explicitly postprocessed.
 
-### 4. Small implementation hygiene issues remain
+### 2. Clean-route continuity is still not the strongest axis
 
-`scripts/infer_yolo_tiled.py` writes summary counters using pre-score-filter totals after `min_track_mean_score` filtering. Existing metrics are safe because evaluators read `detections.csv` and `tracks.json`, but future readers may be confused by `summary.json`.
+This is already handled honestly in the report, but it remains the main technical caveat:
 
-`scripts/bridge_single_target_gaps.py` hardcodes `persistent_tracks` as `hits >= 4`; current use matches this, but a reusable version should expose `--min-track-hits`.
+- under the patched continuity metric, both R033 and R034 reduce corrected fragments relative to R010;
+- R034 still does not improve fragment count over R033;
+- R034 increases ID switches relative to both R010 and R033.
 
-`refine-logs/EXPERIMENT_TRACKER.md` still lists `R011` heavy single-model check as `MUST / TODO`, although it is no longer required for the final report after the completed bigger-backbone check and final audit.
+Therefore the strongest clean claim must stay:
 
-## Results-To-Claims Matrix
+> best clean center/presence and hard-case recall
 
-| Claim | Verdict | Safe wording |
-|---|---|---|
-| Classical RGB motion is a useful baseline but weak | Supported | Tuned RGB motion reaches only about `0.410` center F1 and remains fragmented. |
-| IR late validation helps | Not supported | IR late validation sharply reduces recall in this dataset. |
-| MOG2/background modeling is better than tuned RGB motion | Not supported | MOG2 increases recall but produces too many false positives. |
-| Tiled YOLO is a clear improvement | Supported | Tiled YOLO v1 raises persistent center F1 to about `0.812`. |
-| Resolution-adaptive RGB branch improves local tiny-target performance | Supported locally | The clean mainline reaches about `0.899-0.902` center F1. |
-| R020-R017 is the robust exact-video detector-level route | Supported with qualifier | It reaches `0.972` center F1, `0.794` IoU@0.5 F1, and zero labeled no-target FPR. |
-| R023b reaches continuous selected dense hard-clip tracking | Supported with qualifier | It reaches selected dense center/presence F1 `1.000` using a one-drone motion bridge. |
-| Detector-only every-frame perfection | Not supported | Avoid this wording. |
-| General anti-UAV or top-venue novelty | Not supported | Position as a diagnosis-driven system project on local videos. |
+and not drift into:
 
-## Minimum Remaining Actions
+> best overall clean tracking quality
 
-1. Tighten the abstract's R023b sentence.
-2. Add a short note that R023b interpolated boxes are postprocess outputs.
-3. Optionally mark stale `R011` tracker TODO as deferred.
-4. Export/format the report to PDF only after preserving the same claim boundaries.
+### 3. External validity remains intentionally narrow
 
-Full details are in `review-stage/RESEARCH_REVIEW_20260420_114439.md`.
+This is acceptable for the task, but the report and presentation should keep the scope anchored to:
+
+- the three local video groups;
+- dataset-specific RGB-first evidence;
+- exact-video deployment refinement for the strongest demo route.
+
+## Final Recommendations
+
+1. Treat the project as finished from a research-loop perspective unless new detector evidence or new data are added.
+2. Do not reopen IR fusion just to "use the IR data more." The current negative ablation is already the more convincing scientific result.
+3. Preserve the existing claim-boundary block, route matrix, and provenance wording in any exported PDF.
+4. In oral presentation, lead with `R034` for research value and use `R023b + R030` only as the final demo layer.
+5. If one sentence is added anywhere, add it near the strongest final metric:
+   "This result is best interpreted as exact-video postprocessed final-system quality, not detector-native generalization."
+
+## Conclusion
+
+This workspace is ready to close out. The strongest next move is not another experiment; it is disciplined presentation. If the current honesty around IR, clean-vs-demo boundaries, and postprocess provenance is preserved, the project should present as a notably strong undergraduate research submission.

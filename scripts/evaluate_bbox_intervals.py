@@ -10,6 +10,15 @@ from collections import defaultdict
 from pathlib import Path
 
 
+DERIVED_INTERVAL_SPECS = {
+    ("17", "difficult", "1"): {
+        "parts": 3,
+        "name_prefix": "hard",
+        "note": "subdivided from difficult interval",
+    }
+}
+
+
 def safe_div(num: float, den: float) -> float:
     return num / den if den else 0.0
 
@@ -89,27 +98,28 @@ def build_intervals(
                 "source": "labels",
             }
         )
-        if (
-            subdivide_group17_hard
-            and row["group"] == "17"
-            and row["target_present"] == "1"
-            and row["start_sec"] == 69.0
-            and row["end_sec"] == 199.0
-        ):
+        derive_spec = DERIVED_INTERVAL_SPECS.get(
+            (row["group"], row["subset"], row["target_present"])
+        )
+        if subdivide_group17_hard and derive_spec:
             start = row["start_sec"]
             end = row["end_sec"]
-            span = (end - start) / 3.0
-            for idx in range(3):
+            span = (end - start) / derive_spec["parts"]
+            for idx in range(derive_spec["parts"]):
                 sub_start = start + idx * span
-                sub_end = end if idx == 2 else start + (idx + 1) * span
+                sub_end = (
+                    end
+                    if idx == derive_spec["parts"] - 1
+                    else start + (idx + 1) * span
+                )
                 intervals.append(
                     {
-                        "group": "17",
-                        "name": f"hard_{idx + 1}",
+                        "group": row["group"],
+                        "name": f"{derive_spec['name_prefix']}_{idx + 1}",
                         "start_sec": sub_start,
                         "end_sec": sub_end,
                         "target_present": "1",
-                        "note": "subdivided from difficult interval",
+                        "note": derive_spec["note"],
                         "source": "derived",
                     }
                 )

@@ -2,6 +2,830 @@
 
 > Complete record of all experiments run in this project. Every experiment gets an entry, successful or not.
 
+## Experiment: Conservative Workspace Governance And Push Freeze
+
+**Date**: 2026-04-23  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Run a focused `/auto-review-loop` on repo hygiene itself, conservatively clean the workspace, keep only the active paper layer in `paper/`, preserve timestamped ARIS artifacts, and verify that the repo is genuinely safe to commit and push.
+
+### Setup
+
+- **Reviewer mode**:
+  - delegated external reviewer via `gpt-5.4`
+  - `reasoning_effort=xhigh`
+  - focus: repo hygiene / artifact governance / conservative cleanup
+- **Governance target**:
+  - keep the active paper pair:
+    - `paper/IEEE_JOURNAL_ENGLISH.tex/.pdf`
+    - `paper/REPORT_XELATEX.tex/.pdf`
+  - keep timestamped `review-stage/*` and `refine-logs/PIPELINE_SUMMARY_*.md` artifacts
+  - delete retired `paper/REPORT_DRAFT.md` and `paper/CLAIM_AUDIT_20260420.md`
+  - remove root LaTeX temp trash
+- **Known pre-fix risks supplied to reviewer**:
+  - canonical paper pair and figure assets existed locally but had not all been versioned
+  - `paper/REPORT_XELATEX.tex` still referenced deleted `paper/CLAIM_AUDIT_20260420.md`
+  - `refine-logs/PIPELINE_SUMMARY.md` still advertised retired paper files
+  - `MANIFEST.md` was missing the `20260423_193939` review/state backfill
+  - `.gitignore` ignored all `.png`, including manuscript-critical figures, while not ignoring LaTeX aux files
+
+### External Review Progression
+
+- **Round 1**: score `4.0/10`, verdict `NOT READY`
+  - main blockers:
+    - the replacement source-of-truth set was still not fully versioned
+    - the live Chinese manuscript still pointed at a deleted claim-audit file
+    - the fixed pipeline summary still advertised retired paper artifacts
+    - manifest backfill was incomplete
+    - LaTeX temp outputs were still unmanaged
+- **Round 2**: score `9.0/10`, verdict `ALMOST`
+  - only remaining nit: after verification compiles, the two canonical PDFs had to be re-staged so the staged bytes matched the final worktree output
+- **Final closeout**: after re-staging the two PDFs and confirming `git diff --name-only` was empty, the reviewer considered the workspace ready for commit/push
+
+### Changes Made
+
+- Updated `.gitignore`:
+  - added LaTeX aux ignores (`*.aux`, `*.fdb_latexmk`, `*.fls`, `*.log`, `*.out`, `*.synctex.gz`, `*.xdv`)
+  - added precise unignore rules for:
+    - `paper/figures/*.png`
+    - `experiments/exp-20260419-r013-qualitative-packaging/*.png`
+    - `experiments/exp-20260423-report-final-qualitative-packaging-zh/*.png`
+- Removed root temporary build files:
+  - `IEEE_JOURNAL_ENGLISH.aux`
+  - `IEEE_JOURNAL_ENGLISH.fdb_latexmk`
+  - `IEEE_JOURNAL_ENGLISH.fls`
+  - `IEEE_JOURNAL_ENGLISH.log`
+- Replaced the retired claim-audit pointer in `paper/REPORT_XELATEX.tex` with `MANIFEST.md` as the live artifact ledger.
+- Synced `refine-logs/PIPELINE_SUMMARY.md` so it now advertises only the active English/Chinese manuscript pair and explicitly labels earlier report/export lineage as legacy rather than live `paper/` content.
+- Backfilled `MANIFEST.md` with the missing `review-stage/AUTO_REVIEW_20260423_193939.md` and `review-stage/REVIEW_STATE_20260423_193939.json` rows, plus the current governance-fix rows.
+- Added governance guardrails in `tests/test_claim_consistency.py`:
+  - active manuscripts do not reference `paper/CLAIM_AUDIT_20260420.md`
+  - active manuscripts reference existing graphic assets
+  - fixed pipeline summary does not advertise retired paper files
+- Ran `git add -A` so the canonical manuscript pair, figure assets, timestamped ARIS artifacts, scripts, tests, and selected experiment directories are all versioned together rather than leaving only deletions.
+- Re-ran both paper compiles and then re-staged the two generated PDFs so the staged tree matches the verified outputs exactly.
+
+### Verification
+
+- `python -m unittest discover -s tests -v` -> `13` tests OK
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error IEEE_JOURNAL_ENGLISH.tex` -> success
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_XELATEX.tex` -> success
+- `git diff --name-only` -> empty after final PDF restage
+
+### Verdict
+
+- **Supports request?** Yes. The workspace now reflects a conservative cleanup rather than an over-aggressive prune:
+  - current canonical papers and their required figures are versioned
+  - preserved timestamped ARIS review artifacts are kept
+  - retired paper-layer files are removed
+  - temp build trash is ignored and deleted
+  - guardrail tests now protect the cleanup boundary
+- **Push readiness**: yes, after the final PDF restage and verification the repo is governance-safe for commit and push.
+
+## Experiment: Focused Clean-Route Versus Postprocess Review And Video Rendering
+
+**Date**: 2026-04-23  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Run a focused nightmare-rigor `/auto-review-loop` on whether the pure detector-tracker is strong enough on its own, determine the safest clean/deployment/postprocess wording, and generate auditable clean-route overlay videos so the pure route can be shown separately from the polished demo.
+
+### Setup
+
+- **Reviewer mode**:
+  - delegated external reviewer via `gpt-5.4`
+  - `reasoning_effort=xhigh`
+  - `REVIEWER_DIFFICULTY=nightmare`
+  - `HUMAN_CHECKPOINT=false`
+- **Focused routes under review**:
+  - clean route: `R033`, `R034`
+  - exact-video detector route: `R020-R017`
+  - final polished demo route: `R023b + R030`
+- **Key route metrics supplied to reviewer**:
+  - `R033`: center F1 `0.9098`, IoU@0.5 F1 `0.8799`, presence F1 `0.9285`, no-target FPR `0.0093`, corrected fragments `5.67`, ID switches `8`, `group 17 hard_3 F1=0.3101`
+  - `R034`: center F1 `0.9185`, IoU@0.5 F1 `0.8778`, presence F1 `0.9396`, no-target FPR `0.0093`, corrected fragments `5.67`, ID switches `10`, `group 17 hard_3 F1=0.5600`
+  - `R020-R017`: center F1 `0.9724`, IoU@0.5 F1 `0.7937`, presence F1 `0.9778`, no-target FPR `0.0000`, `group 17 hard_3 F1=0.9200`
+  - `R023b + R030`: center F1 `0.9873`, IoU@0.5 F1 `0.9383`, presence F1 `0.9918`, no-target FPR `0.0000`
+- **Important provenance context supplied to reviewer**:
+  - `R023b` adds `9842 / 10906` final boxes (`90.2%`) through the bridge-added support route, so the polished final demo is not detector-native output.
+
+### External Review Result
+
+- **Score**: `7.0/10`
+- **Verdict**: `ALMOST`
+- **Plain reviewer conclusion**:
+  - the pure detector-tracker is good enough to stand as the research result on this bounded three-video case study;
+  - it is not good enough to silently stand in for the polished postprocessed demo.
+- **Most important reviewer objections**:
+  - the strongest-looking `R023b + R030` result is not the pure algorithm and must stay isolated as a post-hoc demo branch;
+  - the clean route improves the hard case but does not justify a "solved practical system" reading;
+  - the evidence ladder has two assumption jumps and must be visually separated;
+  - "without postprocess = online / with postprocess = offline" is too sloppy and should be replaced with route-specific causal/calibrated/non-causal wording;
+  - showing the polished video before the pure route would look like laundering post-hoc reconstruction as detector performance.
+
+### Changes Made
+
+- Updated `scripts/render_tracking_video.py` with a configurable `--output-prefix` so clean-route renders are no longer mislabeled as `r023b`.
+- Rendered full clean overlay videos for `R034`:
+  - `experiments/exp-20260423-r034-clean-overlay-videos/group_01_r034_clean_detection_tracking.mp4`
+  - `experiments/exp-20260423-r034-clean-overlay-videos/group_17_r034_clean_detection_tracking.mp4`
+  - `experiments/exp-20260423-r034-clean-overlay-videos/group_21_r034_clean_detection_tracking.mp4`
+- Rendered a focused `R033` hard-case comparison video:
+  - `experiments/exp-20260423-r033-group17-clean-overlay-video/group_17_r033_clean_detection_tracking.mp4`
+- Saved the focused review artifacts:
+  - `review-stage/AUTO_REVIEW_20260423_200022.md`
+  - `review-stage/REVIEW_STATE_20260423_200022.json`
+  - updated `review-stage/AUTO_REVIEW.md`
+  - updated `review-stage/REVIEW_STATE.json`
+
+### Verification
+
+- `.venv/bin/python scripts/render_tracking_video.py ... --run-dir experiments/exp-20260420-r034-history-gated-motion-redetect-full ...` completed successfully and wrote `render_summary.json`.
+- `.venv/bin/python scripts/render_tracking_video.py ... --run-dir experiments/exp-20260420-r033-history-motion-redetect-tracksize-full --groups 17 ...` completed successfully and wrote `render_summary.json`.
+- OpenCV decode sanity check passed for all four rendered MP4s:
+  - each file opens successfully;
+  - first / middle / last checked frames decode correctly.
+
+### Verdict
+
+- **Supports request?** Yes. The repo now contains both the focused nightmare-level algorithm-versus-postprocess review and auditable clean-route videos that can be shown before the polished demo.
+- **Claim boundary**: sharpened. This pass strengthens the conclusion that `R034` is the clean temporally causal research result, `R020-R017` is the exact-video calibrated detector-level route, and `R023b + R030` is a post-hoc non-causal refinement route rather than detector-native generalization.
+
+## Experiment: IEEE English PDFTeX Freeze Hardening Recheck
+
+**Date**: 2026-04-23  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Run another nightmare-rigor `/auto-review-loop` on the current repo state, close the remaining code-paper integrity gap, harden the `hard_1/2/3` interval logic and regression tests, and convert the final English IEEE artifact from the earlier XeLaTeX+CJK intermediate form into a lower-risk PDFTeX English-only paper.
+
+### Setup
+
+- **Target artifacts**:
+  - `paper/IEEE_JOURNAL_ENGLISH.tex`
+  - `paper/IEEE_JOURNAL_ENGLISH.pdf`
+  - `paper/CLAIM_AUDIT_20260420.md`
+  - `scripts/infer_yolo_tiled.py`
+  - `scripts/evaluate_bbox_intervals.py`
+  - `tests/test_evaluation_regressions.py`
+  - `scripts/generate_ieee_journal_figures.py`
+- **Reviewer mode**:
+  - delegated external reviewer via `gpt-5.4`
+  - `reasoning_effort=xhigh`
+  - `REVIEWER_DIFFICULTY=nightmare`
+  - `HUMAN_CHECKPOINT=false`
+- **Supersession note**:
+  - the earlier 2026-04-23 English-paper pass recorded below should now be read as a historical intermediate state;
+  - the current preferred English artifact is the later PDFTeX English-only paper, not the earlier XeLaTeX+CJK mixed-font version with Chinese glosses.
+
+### External Review Progression
+
+- **Round 1**: broader score `4.0/10`, intended target `8.6/10`, verdict `strong but not fully frozen`
+  - main gaps: `track_hint_id` did not fully enforce the paper's same-track recovery claim; `hard_1/2/3` subdivision still depended on exact float sentinels; the claim audit still foregrounded old markdown artifacts; the figure ladder still contained hard-coded numbers; the English paper still looked non-standard under real IEEE expectations
+- **Round 2**: broader score `4.8/10`, intended target `9.2/10`, verdict `READY` for the intended supervisor-facing case-study target
+  - remaining issues: mostly documentation supersession, artifact-freeze hygiene, and optional package cleanup only
+
+### Changes Made
+
+- Updated `scripts/infer_yolo_tiled.py` so any detection with `track_hint_id` can attach only to the hinted track during association.
+- Added a regression test that verifies hinted local recoveries still bind to the correct track under both greedy association modes even when track order is reversed.
+- Reworked `scripts/evaluate_bbox_intervals.py` so `group 17 hard_1/2/3` are derived from label identity (`group=17`, `subset=difficult`, `target_present=1`) instead of exact float boundaries.
+- Added a direct regression test for the `hard_1/2/3` subdivision logic.
+- Updated `scripts/generate_ieee_journal_figures.py` so the performance ladder loads actual experiment JSON metrics instead of hard-coded values, and switched the figure typography to a consistent sans-serif style.
+- Rebuilt `paper/IEEE_JOURNAL_ENGLISH.tex` as a PDFTeX English-only artifact:
+  - removed the English-paper Chinese glosses and the mixed XeLaTeX/CJK font stack;
+  - switched the English artifact to a Times-like `mathptmx` setup;
+  - kept `paper/REPORT_XELATEX.tex` as the separate XeLaTeX/CJK advisor-facing manuscript.
+- Updated `paper/CLAIM_AUDIT_20260420.md` so the current canonical audited artifacts are the two LaTeX papers, while markdown exports are explicitly labeled synchronized legacy copies.
+
+### Verification
+
+- `python -m unittest discover -s tests -v` completed successfully with `8` passing tests.
+- `.venv/bin/python scripts/generate_ieee_journal_figures.py` completed successfully.
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error IEEE_JOURNAL_ENGLISH.tex` completed successfully in `paper/`.
+- `pdfinfo paper/IEEE_JOURNAL_ENGLISH.pdf` reports:
+  - valid PDF
+  - `11` letter pages
+  - `4387745` bytes
+- `pdffonts paper/IEEE_JOURNAL_ENGLISH.pdf` shows embedded `NimbusRomNo9L` / `NimbusMonL` and math fonts, with no Type 3 fonts and no CJK font stack in the English artifact.
+
+### Verdict
+
+- **Supports request?** Yes. This pass closed the remaining code-paper integrity issue, hardened the interval evaluator, reduced IEEE-style font risk in the English paper, and moved the intended supervisor-facing case-study package to `READY`.
+- **Claim boundary**: preserved. No audited experiment claims changed; this pass hardened implementation semantics, artifact provenance, figure sourcing, and manuscript typography/presentation.
+
+## Experiment: Focused IEEE Course-Paper Readability And Packaging Pass
+
+**Date**: 2026-04-23  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Run a focused paper-only `/auto-review-loop` on `paper/IEEE_JOURNAL_ENGLISH.tex`, then optimize the final English manuscript for the intended supervisor-facing course-paper target without changing any audited experiment claims.
+
+### Setup
+
+- **Target artifact**:
+  - `paper/IEEE_JOURNAL_ENGLISH.tex`
+  - `paper/IEEE_JOURNAL_ENGLISH.pdf`
+- **Focused user priorities**:
+  - tighten the abstract and academic wording
+  - foreground the three main ideas: resolution-adaptive dual branch, history-gated motion re-detection, layered evaluation
+  - add Chinese glosses for route codes such as `R033` / `R034`
+  - strengthen negative ablations and the `hard_3` gain story (`0.310 -> 0.560`)
+  - add a clearer process figure, a dedicated `hard_3` comparison chart, and a dedicated failure-case analysis block
+  - keep IEEE single-column layout, but make the paper read more like a polished course mini-paper
+- **Reviewer mode**:
+  - delegated external reviewer via `gpt-5.4`
+  - `reasoning_effort=xhigh`
+  - `HUMAN_CHECKPOINT=false`
+
+### External Review Progression
+
+- **Round 1**: score `8.5/10`, verdict `ALMOST`
+  - main gaps: abstract still too dense, three-idea thesis not crisp enough, Chinese route glosses missing, failure analysis not separated enough, `hard_3` story still under-visualized
+- **Round 2**: score `9.3/10`, verdict `READY`
+  - remaining issues: mostly optional polish only, especially trimming the exact-video emphasis and adding one more preserved failure visual
+
+### Changes Made
+
+- Rewrote `paper/IEEE_JOURNAL_ENGLISH.tex` so the opening now leads with exactly three ideas:
+  - resolution-adaptive RGB dual branch
+  - history-gated motion re-detection
+  - layered evaluation plus failure analysis
+- Tightened the abstract and removed the long exact-video provenance detail from the abstract, leaving the clean `hard_3` gain and negative-ablation takeaway up front.
+- Added Chinese glosses for route codes and key shorthand directly into the English manuscript:
+  - `R033 = 历史引导局部重检`
+  - `R034 = 历史门控运动重检`
+  - `hard_3 = 最难低分辨率片段`
+- Updated `scripts/generate_ieee_journal_figures.py` and regenerated:
+  - `paper/figures/method_overview.pdf`
+  - `paper/figures/method_overview.png`
+  - `paper/figures/hard3_gain.pdf`
+  - `paper/figures/hard3_gain.png`
+- Inserted the new `hard3_gain` figure into the clean-results section and reworked the process figure so it now shows the end-to-end flow plus layered evaluation more clearly.
+- Reframed the clean ablation table around negative evidence, explicitly including IR late validation, MOG2, and score-hysteresis tracking.
+- Added a dedicated `Failure-case analysis` subsection with:
+  - a compact failure-summary table
+  - the preserved `group 01` remaining-miss panel moved into that subsection
+- Added a practical deployment-note subsection and sharpened the discussion of why infrared fusion was ineffective here.
+- Switched the final English artifact to XeLaTeX while preserving `IEEEtran` single-column layout so the Chinese glosses render cleanly.
+- Updated `review-stage/AUTO_REVIEW.md` and `review-stage/REVIEW_STATE.json` to record the focused paper-only loop.
+
+### Verification
+
+- `.venv/bin/python scripts/generate_ieee_journal_figures.py` completed successfully.
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error IEEE_JOURNAL_ENGLISH.tex` completed successfully.
+- `pdfinfo paper/IEEE_JOURNAL_ENGLISH.pdf` reports:
+  - valid PDF
+  - `12` letter pages
+  - `1579911` bytes
+- `pdffonts paper/IEEE_JOURNAL_ENGLISH.pdf` shows embedded Charter / Noto CJK fonts.
+- `pdftotext paper/IEEE_JOURNAL_ENGLISH.pdf` confirms the new route glosses, `Failure-case analysis`, `Practical deployment note`, and the stronger IR-negative wording appear in the final PDF.
+
+### Verdict
+
+- **Supports request?** Yes. The focused paper-only pass closed the remaining presentation gaps for the intended course-paper target and raised the external review outcome to `9.3/10`, `READY`.
+- **Claim boundary**: preserved. This pass changed writing, figure packaging, notation readability, and layout only; no audited metrics or evidence boundaries were altered.
+
+## Experiment: IEEE Journal English Formatting Hardening
+
+**Date**: 2026-04-22  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Improve the final `paper/IEEE_JOURNAL_ENGLISH.tex` submission artifact for IEEE-style formatting quality, focusing on front-matter polish and PDF/font compliance rather than any new scientific content.
+
+### Setup
+
+- **Target artifact**:
+  - `paper/IEEE_JOURNAL_ENGLISH.tex`
+  - `paper/IEEE_JOURNAL_ENGLISH.pdf`
+- **Primary formatting issues identified before edits**:
+  - manual title line break in the `\title{...}` field
+  - bare single-line author block with no manuscript-note footnotes
+  - Type 3 fonts carried into the compiled paper through `method_overview`, `performance_ladder`, and `route_tradeoffs`
+  - one especially dense clean-frontier table
+
+### Changes Made
+
+- Updated `scripts/generate_ieee_journal_figures.py` so matplotlib exports the quantitative/method figures with TrueType-friendly font settings:
+  - `pdf.fonttype = 42`
+  - `ps.fonttype = 42`
+  - `svg.fonttype = none`
+- Regenerated:
+  - `paper/figures/method_overview.pdf`
+  - `paper/figures/method_overview.png`
+  - `paper/figures/performance_ladder.pdf`
+  - `paper/figures/performance_ladder.png`
+  - `paper/figures/route_tradeoffs.pdf`
+  - `paper/figures/route_tradeoffs.png`
+- Updated `paper/IEEE_JOURNAL_ENGLISH.tex`:
+  - removed the manual title line break
+  - replaced the bare author line with a more formal manuscript-note footnote structure
+  - reduced the clean-frontier table to `\scriptsize`
+  - embedded the regenerated PNG versions of the three quantitative/method figures to avoid Type 3 font carry-through in the final combined PDF
+
+### Verification
+
+- `.venv/bin/python scripts/generate_ieee_journal_figures.py` completed successfully.
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error IEEE_JOURNAL_ENGLISH.tex` completed successfully.
+- `pdffonts paper/figures/method_overview.pdf` and the other regenerated standalone figure PDFs now report `CID TrueType` instead of `Type 3`.
+- `pdffonts paper/IEEE_JOURNAL_ENGLISH.pdf` confirms the compiled manuscript no longer contains Type 3 figure fonts.
+- Remaining compile warnings are minor only:
+  - one float-only text-page warning
+  - one underfull alignment warning on the widest clean-frontier table
+
+### Verdict
+
+- **Supports request?** Yes. The current English IEEE manuscript is materially cleaner as a final submission artifact and avoids the earlier PDF-font compliance risk.
+- **Claim boundary**: preserved. This pass changed formatting, front matter, and figure embedding only; no experimental numbers or scientific claims were altered.
+
+## Experiment: Nightmare Auto-Review Integrity Sync And Packaging Freeze
+
+**Date**: 2026-04-22  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Run a fresh nightmare-rigor `/auto-review-loop`, automatically apply every feasible repo-local integrity/package fix, and stop only when the intended supervisor-facing case-study target is no longer blocked by substantive local flaws.
+
+### Setup
+
+- **Reviewer mode**:
+  - delegated external reviewer via `gpt-5.4`
+  - `reasoning_effort=xhigh`
+  - `REVIEWER_DIFFICULTY=nightmare`
+  - `HUMAN_CHECKPOINT=false`
+- **Starting state**:
+  - current LaTeX manuscripts already reflected the novelty/related-work polish from `2026-04-21`
+  - live markdown/export artifacts and current review state still reflected older continuity/package assumptions
+- **Previous completed loop preserved at**:
+  - `review-stage/AUTO_REVIEW_20260421_170539.md`
+  - `review-stage/REVIEW_STATE_20260421_170539.json`
+
+### External Review Progression
+
+- **Round 1**: overall `5.2/10`, verdict `NOT READY`; intended submission `8.4/10`, verdict `ALMOST`
+  - main issue: corrected continuity source-of-truth was still inconsistent across current artifacts
+- **Round 2**: overall `6.8/10`, verdict `NOT READY`; intended submission `8.9/10`, verdict `ALMOST`
+  - main issue: live markdown/export artifacts and pipeline summary still lagged behind the fixed LaTeX papers
+- **Round 3**: overall `7.4/10`, verdict `NOT READY`; intended submission `9.2/10`, verdict `READY`
+  - main conclusion: remaining blockers are mostly irreducible scope/novelty limits; further repo-local work is optional polish only
+
+### Changes Made
+
+- Synchronized corrected continuity claims across:
+  - `paper/IEEE_JOURNAL_ENGLISH.tex`
+  - `paper/REPORT_XELATEX.tex`
+  - `paper/REPORT_DRAFT.md`
+  - `paper/REPORT_FINAL.md`
+  - `paper/CLAIM_AUDIT_20260420.md`
+  - `idea-stage/docs/research_contract.md`
+  - `review-stage/RESEARCH_REVIEW.md`
+  - `refine-logs/PIPELINE_SUMMARY.md`
+  - `findings.md`
+- Created official corrected-continuity eval dirs for the history-based clean routes:
+  - `experiments/exp-20260422-r033-contfix-eval/`
+  - `experiments/exp-20260422-r034-contfix-eval/`
+- Added compact R034 component-ablation rows to the papers and audited them in `paper/CLAIM_AUDIT_20260420.md`.
+- Strengthened exact-video provenance wording so the early `R023b + R030` story explicitly states that `9842 / 10906` final boxes are bridge-added support, not detector-native generalization.
+- Added integrity guardrails:
+  - `tests/test_evaluation_regressions.py` for persistence semantics, contiguous-fragment counting, and provenance buckets
+  - `tests/test_claim_consistency.py` for stale-claim regression in current preferred/live artifacts
+- Refactored `scripts/infer_yolo_tiled.py` so provenance/source summaries are generated through shared helpers rather than duplicated ad hoc counters.
+- Regenerated `paper/REPORT_FINAL.html` and `paper/REPORT_FINAL.pdf` from the synced markdown source.
+- Updated `review-stage/AUTO_REVIEW.md` and `review-stage/REVIEW_STATE.json` to record this fresh three-round loop.
+
+### Verification
+
+- `python -m unittest discover -s tests -v` completed successfully with `6` passing tests.
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_XELATEX.tex` completed successfully.
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error IEEE_JOURNAL_ENGLISH.tex` completed successfully.
+- `.venv/bin/python scripts/export_report_pdf.py --input paper/REPORT_FINAL.md --html paper/REPORT_FINAL.html --pdf paper/REPORT_FINAL.pdf` completed successfully:
+  - `14` pages
+  - `1415687` bytes
+
+### Verdict
+
+- **Supports request?** Yes. The fresh nightmare-rigor auto-review loop found and closed the remaining substantive repo-local integrity/package mismatches, and the workspace is now effectively ready for the intended supervisor-facing undergraduate case-study submission target.
+- **Claim boundary**: preserved. No new experimental claims were introduced; this pass synchronized existing source-of-truth metrics, tightened packaging, and hardened regression coverage.
+
+## Experiment: English IEEE Journal Manuscript Completion Pass
+
+**Date**: 2026-04-21  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Resume the interrupted English IEEE journal manuscript run and complete a full `auto-paper-improvement-loop` on `paper/IEEE_JOURNAL_ENGLISH.tex`, bringing it from a strong internal-style draft to a more submission-like English IEEE case-study paper without changing any audited experimental claims.
+
+### Setup
+
+- **Base artifact at resume time**:
+  - `paper/IEEE_JOURNAL_ENGLISH.tex`
+  - `paper/IEEE_JOURNAL_ENGLISH.pdf`
+- **Preserved resume snapshot**:
+  - `paper/IEEE_JOURNAL_ENGLISH_resume_round0_20260421_143942.tex`
+  - `paper/IEEE_JOURNAL_ENGLISH_resume_round0_20260421_143942.pdf`
+- **Round-1 archive**:
+  - `paper/IEEE_JOURNAL_ENGLISH_round1_20260421_1453.tex`
+  - `paper/IEEE_JOURNAL_ENGLISH_round1_20260421_1453.pdf`
+- **Final round-2 archive**:
+  - `paper/IEEE_JOURNAL_ENGLISH_round2_20260421_1459.tex`
+  - `paper/IEEE_JOURNAL_ENGLISH_round2_20260421_1459.pdf`
+- **Evidence used to preserve claim fidelity**:
+  - `paper/CLAIM_AUDIT_20260420.md`
+  - `idea-stage/docs/research_contract.md`
+  - `findings.md`
+  - `review-stage/RESEARCH_REVIEW.md`
+
+### External Review Progression
+
+- **Round 1**: `6/10`, verdict `Almost`
+  - main issues: manuscript still sounded too much like an internal route log; method details were under-specified; clean split and application results were mixed too tightly.
+- **Round 2 re-review**: `7/10`, verdict `Almost`
+  - remaining issues: association / NMS / local motion search still needed more explicit archival-paper specification; availability statement needed to be phrased more formally for an external reader.
+
+### Changes Made
+
+- Rewrote the abstract, introduction, discussion, and conclusion so the clean temporal-split contribution leads the paper and the exact-video study is clearly secondary.
+- Reduced project-history phrasing by replacing much of the route-centric tone with neutral paper-language while keeping repository identifiers as shorthand rather than as the primary subject of sentences.
+- Added a key-terms / shorthand table covering `R010`, `R033`, `R034`, `R020-R017`, `R023b+R030`, `hard_3`, clean temporal split, and exact-video calibration.
+- Added an implementation-details / availability table covering:
+  - temporal split policy,
+  - detector training settings,
+  - inference tiling and track-filter settings,
+  - history-based recovery settings,
+  - formal data/code availability wording.
+- Split the experiments into cleaner blocks:
+  - clean split progression,
+  - clean frontier comparison,
+  - targeted clean-split ablations,
+  - application-oriented exact-video study.
+- Replaced the previous mixed ladder table with separate clean-progression, clean-frontier, and application-summary tables.
+- Added explicit archival-paper algorithm details:
+  - NMS at IoU `0.45`,
+  - score-aware greedy association cost,
+  - 70-pixel match radius and `1.15` motion-distance bonus,
+  - `35`-pixel motion-gate rejection after `3` stable hits,
+  - local motion search operator: 256x256 ROI, 25-pixel skip radius, threshold `8`, morphological cleanup, connected-component selection, area range `2` to `500`, and detector-backed track-size reuse.
+- Added seed information (`7`) to the implementation table.
+
+### Verification
+
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error IEEE_JOURNAL_ENGLISH.tex` completed successfully.
+- `pdfinfo` reports:
+  - valid PDF,
+  - `9` letter pages,
+  - unencrypted,
+  - `3962038` bytes.
+- `pdftotext` confirms the rewritten abstract, clean temporal-split framing, and implementation-details additions are present in the final PDF.
+- `pdffonts` shows embedded Times/Courier-style body fonts and math fonts.
+- `pdfimages -list` confirms all `5` qualitative panels remain embedded.
+- Remaining warnings are minor only:
+  - max overfull `hbox` `6.21146 pt`,
+  - small float-placement / float-only-page warnings,
+  - no undefined references or compile-stopping errors.
+
+### Verdict
+
+- **Supports request?** Yes. The repository now contains a substantially more complete English IEEE-style paper artifact:
+  - `paper/IEEE_JOURNAL_ENGLISH.tex`
+  - `paper/IEEE_JOURNAL_ENGLISH.pdf`
+- **Claim boundary**: preserved. This pass changed writing quality, structure, self-containedness, and reproducibility wording only; it did not change any audited metrics or collapse the clean / exact-video / postprocessed evidence hierarchy.
+
+## Experiment: Chinese-Only IEEE Manuscript Pass
+
+**Date**: 2026-04-21  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Remove the remaining Chinese-English mixed writing from the IEEE-style XeLaTeX paper and convert the manuscript into predominantly Chinese academic prose, while preserving all audited metrics and route boundaries.
+
+### Setup
+
+- **Base artifact**:
+  - `paper/REPORT_XELATEX.tex`
+  - `paper/REPORT_XELATEX.pdf`
+- **Preserved round-0 snapshot**:
+  - `paper/REPORT_XELATEX_round0_before_chinese_unify_20260421_133258.tex`
+  - `paper/REPORT_XELATEX_round0_before_chinese_unify_20260421_133258.pdf`
+- **New timestamped archive**:
+  - `paper/REPORT_XELATEX_20260421_133920.tex`
+  - `paper/REPORT_XELATEX_20260421_133920.pdf`
+- **Constraint**:
+  - use Chinese throughout except necessary proper nouns, route names, metric abbreviations, model names, and bibliography titles.
+
+### Changes Made
+
+- Converted section titles from English into Chinese.
+- Converted `Abstract`, `Index Terms`, table labels, figure labels, and references label into Chinese-facing IEEE output.
+- Rewrote mixed Chinese-English sentences in the abstract, introduction, methods, results, discussion, conclusion, tables, and figure captions into mostly Chinese academic phrasing.
+- Retained only necessary technical names such as `RGB`, `IR`, `YOLO`, `ByteTrack`, `IoU`, `F1`, `CVAT`, `R033`, and `R034`.
+- Kept all route boundaries and audited headline metrics unchanged.
+
+### Verification
+
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_XELATEX.tex` completed successfully.
+- `pdfinfo` reports:
+  - valid PDF,
+  - `5` letter pages,
+  - unencrypted,
+  - `1068277` bytes.
+- `pdftotext` confirms:
+  - `摘要`,
+  - `关键词`,
+  - Chinese section titles,
+  - Chinese table captions,
+  - Chinese figure captions.
+- Remaining warnings are minor XeLaTeX font fallback warnings only; there are no broken references, missing citations, or compile-stopping layout issues.
+
+### Verdict
+
+- **Supports request?** Yes. The current paper is now predominantly Chinese in wording and presentation, while still preserving necessary technical proper nouns.
+- **Claim boundary**: preserved. This pass changed language and presentation only; no experimental evidence or conclusion scope changed.
+
+## Experiment: IEEE Manuscript Fine-Polish Pass
+
+**Date**: 2026-04-21  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Polish the existing IEEE-style XeLaTeX paper into a more advisor-ready short manuscript by tightening wording, reducing report-like / AI-like phrasing, and smoothing the late-paper layout without changing any audited claims.
+
+### Setup
+
+- **Base artifact**:
+  - `paper/REPORT_XELATEX.tex`
+  - `paper/REPORT_XELATEX.pdf`
+- **Preserved round-0 snapshot**:
+  - `paper/REPORT_XELATEX_round0_before_auto_polish_20260421_124931.tex`
+  - `paper/REPORT_XELATEX_round0_before_auto_polish_20260421_124931.pdf`
+- **New timestamped archive**:
+  - `paper/REPORT_XELATEX_20260421_125315.tex`
+  - `paper/REPORT_XELATEX_20260421_125315.pdf`
+- **Evidence used to keep claim fidelity unchanged**:
+  - `paper/CLAIM_AUDIT_20260420.md`
+  - `idea-stage/docs/research_contract.md`
+  - `findings.md`
+  - `review-stage/RESEARCH_REVIEW.md`
+
+### Changes Made
+
+- Shortened the title so the main methodological contribution stays in the title, while deployment/demo scope remains in the abstract and route-boundary table.
+- Rewrote the abstract, introduction, discussion, and conclusion in a more formal academic register.
+- Replaced several conversational or report-like phrases with tighter manuscript wording, especially around claim boundaries, limitations, and project value.
+- Kept all headline metrics and route distinctions unchanged:
+  - `R034` remains the strongest clean center/presence and `group 17 hard_3` recall route;
+  - `R033` remains the slightly best clean strict-IoU@0.5 route;
+  - `R020/R023b/R030` remain scoped as exact-video deployment/demo layers.
+- Switched the monospaced font to `Noto Sans Mono CJK SC` and shortened the longest limitation label to remove the previous underfull-hbox hotspot.
+- Converted the preserved failure-case panel to a single-column figure so the late-paper visual rhythm is less float-heavy.
+
+### Verification
+
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_XELATEX.tex` completed successfully.
+- `pdfinfo` reports:
+  - valid PDF,
+  - `6` letter pages,
+  - unencrypted,
+  - `1062474` bytes.
+- `pdftotext` confirms the updated title, revised abstract, and tightened concluding wording are present in the generated PDF.
+- No missing references, missing citations, or broken figures remain.
+- Remaining warnings are minor IEEE/XeLaTeX font fallback and float-placement warnings only; they do not affect correctness or claim fidelity.
+
+### Verdict
+
+- **Supports request?** Yes. The paper now reads more like a short IEEE-style manuscript that can be handed directly to the advisor.
+- **Claim boundary**: preserved. This pass tightened writing and layout only; no experimental evidence or result scope changed.
+
+## Experiment: IEEE-Style XeLaTeX Conference Pass
+
+**Date**: 2026-04-21  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Convert the existing XeLaTeX advisor report into a true IEEE-style two-column paper while preserving all audited experimental claims and the clean / deployment / demo boundary.
+
+### Setup
+
+- **Base artifact**:
+  - `paper/REPORT_XELATEX.tex`
+  - `paper/REPORT_XELATEX.pdf`
+- **Evidence used to preserve claim fidelity**:
+  - `paper/CLAIM_AUDIT_20260420.md`
+  - `idea-stage/docs/research_contract.md`
+  - `refine-logs/EXPERIMENT_LOG.md`
+  - `findings.md`
+  - `review-stage/RESEARCH_REVIEW.md`
+  - `review-stage/METHOD_SCAN_R033_20260420.md`
+- **New class asset**:
+  - `paper/IEEEtran.cls`
+- **Timestamped archive**:
+  - `paper/REPORT_XELATEX_20260421_112538.tex`
+  - `paper/REPORT_XELATEX_20260421_112538.pdf`
+
+### Changes Made
+
+- Replaced the earlier `ctexart`-style cover-page report with an `IEEEtran` two-column XeLaTeX paper.
+- Removed the title page, table of contents, and decorative report boxes that looked more like a lab hand-in than a conference-style manuscript.
+- Added paper-style structure:
+  - `Abstract` and `Index Terms`;
+  - `Introduction`;
+  - `Related Work and Positioning`;
+  - `Dataset and Evaluation Protocol`;
+  - `Method`;
+  - `Results`;
+  - `Discussion and Limitations`;
+  - `Reproducibility and Evidence Map`;
+  - `Conclusion`;
+  - formal numeric references.
+- Added explicit citations for SAHI, ByteTrack, detection-history-aware bird tracking, Tracktor, MOG2 background modeling, ESM-YOLO, and YOLOMG so the survey section now reads like a real paper rather than uncited notes.
+- Kept all headline numbers unchanged from the claim audit.
+
+### Verification
+
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_XELATEX.tex` completed successfully on the local `IEEEtran.cls`.
+- `pdfinfo` reports:
+  - valid PDF,
+  - `6` pages,
+  - letter size,
+  - unencrypted,
+  - size about `1.07 MB`.
+- `pdftotext` finds:
+  - `R034`, `R033`, `R020`, `R023b`, `R030`,
+  - `hard_3`,
+  - `continuity`,
+  - `Reproducibility`.
+- `pdfimages -list` confirms all `5` qualitative panels remain embedded.
+- Remaining compile issues are minor typography warnings only; there are no fatal errors, missing references, or broken figures.
+
+### Verdict
+
+- **Supports request?** Yes. The main report is now a true IEEE-style XeLaTeX paper suitable for advisor submission.
+- **Claim boundary**: preserved. This pass changed presentation, structure, and citation rigor, but not experimental evidence or route scope.
+
+## Experiment: XeLaTeX Advisor Report Polish
+
+**Date**: 2026-04-20  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Satisfy the explicit request for an XeLaTeX-written, visually polished, detailed, rigorous, advisor-ready report while preserving the existing audited claim boundaries.
+
+### Setup
+
+- **Input evidence**:
+  - `paper/REPORT_FINAL.md`
+  - `paper/CLAIM_AUDIT_20260420.md`
+  - `review-stage/RESEARCH_REVIEW.md`
+  - `idea-stage/docs/research_contract.md`
+  - `refine-logs/EXPERIMENT_LOG.md`
+  - `experiments/exp-20260419-r013-qualitative-packaging/`
+- **Installed TeX toolchain**:
+  - `texlive-xetex`
+  - `texlive-lang-chinese`
+  - `latexmk`
+  - `texlive-fonts-recommended`
+- **Main source**: `paper/REPORT_XELATEX.tex`
+- **Main PDF**: `paper/REPORT_XELATEX.pdf`
+- **Timestamped archive**:
+  - `paper/REPORT_XELATEX_20260420_230942.tex`
+  - `paper/REPORT_XELATEX_20260420_230942.pdf`
+- **State marker**: `paper/PAPER_IMPROVEMENT_STATE.json`
+
+### Changes Made
+
+- Rewrote the final Markdown report into a true XeLaTeX submission artifact rather than a direct Markdown conversion.
+- Added a formal cover page with advisor-facing one-page summary.
+- Preserved the clean / detector-level deployment / postprocessed demo claim boundary in a highlighted `Claim Boundary` box.
+- Reorganized method and results into LaTeX tables, colored summary boxes, equations for precision/recall/F1, and a reproducibility evidence table.
+- Embedded all five qualitative comparison panels from `experiments/exp-20260419-r013-qualitative-packaging/`.
+- Kept headline claims unchanged from the audited report:
+  - R034 clean center/presence/hard-case recall highlight.
+  - R033 as the slightly better clean strict-IoU@0.5 route.
+  - R020/R023b/R030 only as exact-video deployment/demo refinements.
+
+### Verification
+
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_XELATEX.tex` completed successfully.
+- `pdfinfo` reports A4, `17` pages, unencrypted PDF, about `1.1 MB`.
+- `pdftotext` finds the title, `给导师的一页结论`, `Claim Boundary`, `R034`, `R030`, `局限性`, `参考方法`, and headline metrics `0.919 / 0.560 / 0.938`.
+- `pdfimages -list` finds all `5` qualitative panel images embedded.
+- Compile log has no fatal errors or undefined references; the only remaining overfull box is `0.82458 pt`, below the fix threshold.
+
+### Verdict
+
+- **Supports request?** Yes. The current advisor-facing artifact is now the XeLaTeX version: `paper/REPORT_XELATEX.pdf`.
+- **Claim boundary**: preserved. No experimental number was changed; the XeLaTeX pass is a presentation and rigor polish over already-audited metrics.
+
+## Experiment: Auto Paper Improvement Polish
+
+**Date**: 2026-04-20  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Apply the project-local `/auto-paper-improvement-loop` workflow to the already frozen Markdown supervisor report, making it more self-contained, polished, and submission-ready without changing experimental claims.
+
+### Setup
+
+- **Pre-polish Markdown snapshot**: `paper/REPORT_FINAL_round0_before_auto_polish_20260420_225102.md`
+- **Pre-polish PDF snapshot**: `paper/REPORT_FINAL_round0_before_auto_polish_20260420_225102.pdf`
+- **Updated source report**: `paper/REPORT_FINAL.md`
+- **Updated HTML export**: `paper/REPORT_FINAL.html`
+- **Updated PDF export**: `paper/REPORT_FINAL.pdf`
+- **Timestamped polished archive**:
+  - `paper/REPORT_FINAL_20260420_225433.md`
+  - `paper/REPORT_FINAL_20260420_225433.html`
+  - `paper/REPORT_FINAL_20260420_225433.pdf`
+- **Improvement log**: `paper/PAPER_IMPROVEMENT_LOG.md`
+- **Export script**: `scripts/export_report_pdf.py`
+
+### Changes Made
+
+- Added a front-page `提交摘要` for supervisor-facing readability.
+- Added a four-point contribution summary aligned with the original `TASK.txt`.
+- Expanded the evaluation protocol with explicit definitions for center match, IoU match, precision/recall/F1, presence FPR, and corrected fragments.
+- Added a reproducibility/evidence-entry table linking the report to the contract, experiment log, claim audit, R034 evidence, R030 evidence, qualitative panels, and export script.
+- Added a limitations section that records the clean `hard_3` remaining gap, exact-video deployment assumptions, IR limitations, and the negative R035/R036/R037 closure probes.
+- Added a compact reference-method table for SAHI, YOLO, ByteTrack, detection-history-aware association, Tracktor, classical background modeling, and RGB-IR fusion.
+- Hardened the PDF export CSS so long paths and method names wrap inside A4 tables.
+
+### Result
+
+- Re-exported `paper/REPORT_FINAL.pdf`.
+- PDF validation:
+  - `pdfinfo`: valid A4 PDF, `14` pages, unencrypted.
+  - `pdftotext`: title, `提交摘要`, `R034`, `R030`, `局限性`, and `参考方法` are present.
+  - `pdfimages -list`: all 5 qualitative panel images are embedded.
+- File size: `1414532` bytes.
+
+### Verdict
+
+- **Supports request?** Yes. The report is now more polished, self-contained, and directly supervisor-facing.
+- **Claim boundary**: preserved. No experimental number was changed; the clean / deployment / postprocessed distinction remains explicit.
+
+## Experiment: Final Report Artifact Freeze
+
+**Date**: 2026-04-20
+**Idea**: RGB-first drone detection and tracking
+**Goal**: Enter the final report-writing stage requested by `TASK.txt` and freeze the audited Chinese report into a clear submission entry.
+
+### Setup
+
+- **Source report**: `paper/REPORT_DRAFT.md`
+- **Claim audit**: `paper/CLAIM_AUDIT_20260420.md`
+- **Fixed final report**: `paper/REPORT_FINAL.md`
+- **Timestamped archive**: `paper/REPORT_FINAL_20260420_223348.md`
+- **HTML export**: `paper/REPORT_FINAL.html`
+- **PDF export**: `paper/REPORT_FINAL.pdf`
+- **Timestamped HTML export**: `paper/REPORT_FINAL_20260420_224002.html`
+- **Timestamped PDF export**: `paper/REPORT_FINAL_20260420_224002.pdf`
+- **System-font HTML export**: `paper/REPORT_FINAL_20260420_224347.html`
+- **System-font PDF export**: `paper/REPORT_FINAL_20260420_224347.pdf`
+- **Export script**: `scripts/export_report_pdf.py`
+- **Pipeline summary**: `refine-logs/PIPELINE_SUMMARY.md`
+- **Timestamped pipeline summary**: `refine-logs/PIPELINE_SUMMARY_20260420_223348.md`
+
+### Result
+
+- The final report includes the required complex-background small-target survey, method description, experimental result tables, qualitative panels, and analysis.
+- Initially, before sudo access was available, the missing export stack was installed into `.venv`: `markdown`, `weasyprint`, and `pypdf`.
+- After sudo access was available, installed system export helpers with `apt`: `pandoc`, `fonts-noto-cjk`, and `poppler-utils`.
+- Added a reusable WeasyPrint export script that uses available Windows-side Chinese fonts, then exported both HTML and PDF.
+- The exported PDF has `11` pages, size about `1.4 MB`; a text-extraction sanity check found the Chinese title and `R034`.
+- The pipeline summary now marks final report freezing and PDF export as complete.
+- The final report leads with `R034` as the clean research highlight while preserving the metric-specific boundary that `R033` is slightly better on clean strict IoU@0.5.
+- The deployment/demo route is still explicitly scoped: `R020-R017` for detector-level exact-video behavior, `R023b` for one-drone motion-bridged selected dense continuity, and `R030` for final visual box calibration.
+
+### Verdict
+
+- **Supports request?** Yes. The report-writing phase now has final Markdown, HTML, and PDF artifacts ready for review/submission.
+- **Recommended action**: preserve the claim-boundary wording during oral presentation or any future formatting changes.
+
+## Experiment: R037 Motion-Center Detector-Size Borrow Probe
+
+**Date**: 2026-04-20
+**Idea**: RGB-first drone detection and tracking
+**Goal**: Test one final narrow clean-mainline hypothesis after R036: if local detector refinement cannot fully replace motion rows, maybe it can still donate a better width/height prior while keeping the motion-derived center fixed.
+
+### Motivation
+
+- `R034`/`R036` showed the same remaining pattern on `group 17`: motion rows help center recall, but matched `track_motion` rows have much weaker box quality than detector rows.
+- `R036` failed because no `track_motion_detector` rows survived into the final matched outputs, suggesting the full-box replacement criterion was too strict.
+- A final bounded hypothesis was therefore: borrow only detector-estimated `w/h` near the motion center, without asking detector ROI refinement to also win the center decision.
+
+### Setup
+
+- **Patched script temporarily tested then reverted**: `scripts/infer_yolo_tiled.py`
+- **Targeted probe**: `experiments/exp-20260420-r037-g17-motion-sizeborrow/`
+- **Evaluation artifact**: `experiments/exp-20260420-r037-g17-motion-sizeborrow-eval/`
+- **Comparator**: `R034` and `R036` on the same targeted `group 17` clean probe
+
+### Changes Tested
+
+- Added a temporary `track_motion` fallback path that tried to borrow detector-estimated width/height around the selected motion center while keeping the motion center fixed.
+- Ran the same targeted `group 17` probe settings as `R036`, only adding the size-borrow behavior.
+- Reverted the code change after evaluation because it produced no real gain.
+
+### Results
+
+Targeted `group 17` metrics stayed exactly unchanged versus `R036`:
+
+| Route | Center F1 @30 px | IoU@0.5 F1 | Presence F1 / FPR | hard_3 F1 | Verdict |
+|-------|-----------------:|-----------:|------------------:|----------:|---------|
+| R034 clean reference | `0.8378` | `0.7484` | `0.8525 / 0.0093` | `0.5600` | keep |
+| R036 motion-guided detector refine | `0.8378` | `0.7484` | `0.8525 / 0.0093` | `0.5600` | tie / negative |
+| R037 detector-size borrow | `0.8378` | `0.7484` | `0.8525 / 0.0093` | `0.5600` | tie / negative |
+
+Additional audit:
+
+- final source breakdown was `detector=348`, `track_motion=25`, `track_motion_size_borrow=1`
+- only one borrowed-size row survived into the final outputs
+- interval audit on full-video `group 17 hard_3` stayed fixed at precision `1.0000`, recall `0.3889`, F1 `0.5600`
+- the targeted clean probe still matched `R036` exactly at `tp=328`, `fp=28`, `fn=99`
+
+### Verdict
+
+- **Supports request?** No. The last plausible motion-row box-quality tweak was tested and produced no measurable gain.
+- **Key takeaway**: under the current detector evidence, even detector-assisted size borrowing does not move the clean frontier. This further supports the existing stop condition: without new detector evidence, the repo is locally saturated for honest clean-mainline metric chasing.
+- **Recommended action**: keep `R034`/`R033` as the clean method ladder, keep `R020/R023b/R030` as qualified deployment/demo routes, and do not promise honest `100%` clean detection+tracking from the current weights.
+
 ## Experiment: R036 Motion-Guided Detector Refinement Closure Probe
 
 **Date**: 2026-04-20
@@ -1113,6 +1937,39 @@ The biggest win is `hard_3`, where the hardest tiny-target interval more than do
   --device 0
 ```
 
+## Experiment: IEEE Font-and-Style Cleanup Pass
+
+**Date**: 2026-04-21  
+**Goal**: Improve the visual consistency and advisor-facing polish of the IEEE two-column XeLaTeX paper without changing any experimental claims.
+
+### Changes
+
+- Replaced the Latin main font in `paper/REPORT_XELATEX.tex` with `Bitstream Charter`.
+- Kept `Noto Serif CJK SC` and `Noto Sans CJK SC` for Chinese serif/sans text.
+- Removed the late `\balance` call and the `balance` package from the paper source.
+- Rewrote the abstract, introduction, related-work positioning, and conclusion to read more like an IEEE short paper and less like a project report.
+- Standardized several Chinese punctuation and phrasing details to reduce mixed-language writing artifacts.
+
+### Verification
+
+```bash
+cd paper
+latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_XELATEX.tex
+pdfinfo REPORT_XELATEX.pdf
+pdffonts REPORT_XELATEX.pdf
+```
+
+### Result
+
+- Output PDF: `paper/REPORT_XELATEX.pdf`
+- Archived artifacts:
+  - `paper/REPORT_XELATEX_round0_before_font_polish_20260421_134955.tex`
+  - `paper/REPORT_XELATEX_round0_before_font_polish_20260421_134955.pdf`
+  - `paper/REPORT_XELATEX_20260421_135506.tex`
+  - `paper/REPORT_XELATEX_20260421_135506.pdf`
+- Final PDF status: `5` letter pages, `1047144` bytes, valid embedded fonts, no broken references or figures
+- Remaining warnings: minor XeLaTeX font-shape fallback warnings only
+
 ---
 
 ## Experiment: Tiled YOLO Detector v1
@@ -1751,3 +2608,143 @@ python3 -m venv .venv
 ```
 
 ---
+
+---
+
+## Experiment: Chinese IEEE Single-Column REPORT_FINAL Translation Sync
+
+**Date**: 2026-04-23  
+**Goal**: Translate the final English IEEE single-column manuscript `paper/IEEE_JOURNAL_ENGLISH.tex` into a Chinese IEEE single-column final artifact `paper/REPORT_FINAL.tex`, keeping the English source's content boundaries, tables, figures, metrics, and overall single-column packaging while localizing ordinary prose into natural Chinese.
+
+### Inputs / Source-of-Truth
+
+- `paper/IEEE_JOURNAL_ENGLISH.tex`
+- `paper/IEEE_JOURNAL_ENGLISH.pdf`
+- `scripts/generate_ieee_journal_figures.py`
+- `scripts/make_qualitative_panels.py`
+
+### Changes Made
+
+- Added a canonical Chinese LaTeX paper source: `paper/REPORT_FINAL.tex`
+- Reframed `paper/REPORT_FINAL.md` as a legacy reading/export note instead of the canonical paper source
+- Extended `scripts/generate_ieee_journal_figures.py` with Chinese output support and stricter Chinese localization for figure text
+- Extended `scripts/make_qualitative_panels.py` with Chinese panel labels/captions and PIL-based Chinese text rendering
+- Localized the Chinese paper's ordinary prose, captions, table headers, and failure-analysis wording while intentionally retaining only natural technical English (`RGB`, `IR`, `IoU`, `F1`, route IDs, filenames, bibliography titles, etc.)
+- Regenerated Chinese quantitative figures under `paper/report_final_figures/`
+- Regenerated Chinese qualitative packaging under `experiments/exp-20260423-report-final-qualitative-packaging-zh/`
+- Rebuilt `paper/REPORT_FINAL.pdf`
+
+### Review / Verification
+
+- External reviewer round 1 returned `8.5/10`, verdict `Almost`
+- Reviewer's main criticisms were:
+  - too much mixed-language prose remained
+  - several phrases still felt calqued
+  - figure/table localization was incomplete
+  - font warnings remained
+- After implementing those fixes, two concise external re-review requests were sent, but both timed out before returning a result
+- Local verification completed successfully:
+  - `.venv/bin/python -m py_compile scripts/generate_ieee_journal_figures.py scripts/make_qualitative_panels.py`
+  - `.venv/bin/python scripts/generate_ieee_journal_figures.py --language zh --output-dir paper/report_final_figures`
+  - `.venv/bin/python scripts/make_qualitative_panels.py --language zh --output-dir experiments/exp-20260423-report-final-qualitative-packaging-zh`
+  - `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_FINAL.tex`
+  - `pdfinfo paper/REPORT_FINAL.pdf` -> 10 pages, letter, valid PDF
+  - `pdftotext` spot checks on the title/abstract, results, and discussion pages
+
+### Outputs
+
+- `paper/REPORT_FINAL.tex`
+- `paper/REPORT_FINAL.pdf`
+- `paper/report_final_figures/`
+- `experiments/exp-20260423-report-final-qualitative-packaging-zh/`
+- `review-stage/AUTO_REVIEW_20260423_131208.md`
+- `review-stage/REVIEW_STATE_20260423_131208.json`
+
+### Final Note
+
+- This pass was a packaging/translation synchronization loop, not a new scientific experiment.
+- The last externally confirmed score on record for this Chinese paper package is still `8.5/10` (`Almost`), but the concrete issues raised in that review were addressed locally before final delivery.
+
+### Final Re-review Update
+
+- After one last packaging polish pass (cleaner first page, less mixed-language terminology in tables/details, and more fully localized chart labels), a concise external re-review returned `9.4/10`, verdict `READY`.
+- No further scientific or packaging blockers were identified; only minor non-blocking LaTeX box warnings remain in `paper/REPORT_FINAL.log`.
+
+## Experiment: Focused Experiment-Section Nightmare Review Hardening
+
+**Date**: 2026-04-23  
+**Idea**: RGB-first drone detection and tracking  
+**Goal**: Run a focused `/auto-review-loop` on the experiment package only, stress-test the experiment narrative under nightmare-rigor review, fix all feasible repo-local integrity/claim-boundary weaknesses, and separate those from the remaining issues that would require genuinely new experiments.
+
+### Setup
+
+- **Primary review targets**:
+  - `paper/IEEE_JOURNAL_ENGLISH.tex`
+  - `paper/REPORT_XELATEX.tex`
+  - `paper/REPORT_FINAL.tex`
+  - `paper/CLAIM_AUDIT_20260420.md`
+  - `findings.md`
+  - `refine-logs/EXPERIMENT_LOG.md`
+- **Reviewer mode**:
+  - delegated external reviewer via `gpt-5.4`
+  - `reasoning_effort=xhigh`
+  - `REVIEWER_DIFFICULTY=nightmare`
+  - `HUMAN_CHECKPOINT=false`
+- **Review scope**:
+  - experiment design
+  - evaluation protocol
+  - negative ablations
+  - claim-evidence synchronization
+  - clean-vs-exact-video boundary wording
+
+### External Review Progression
+
+- **Primary reviewer**: `8.0/10`, verdict `ALMOST`
+  - main repo-local issues:
+    - no-target / `FPR=0.000` wording was broader than the actually audited negative scope
+    - the performance ladder still allowed some clean-versus-exact-video halo risk
+    - the larger-backbone negative control (`R011`) existed in logs but not in the live paper tables
+- **Independent shadow reviewer**: `7.5/10`, verdict `ALMOST`
+  - deeper remaining issues:
+    - single-split / single-seed robustness envelope is still thin
+    - the `YOLO v1 -> adaptive -> R009` progression is not fully factorized
+    - the `R034` component ablation is still a targeted `group 17` probe, not a full clean-split ablation matrix
+- **Primary reviewer after hardening**: `9.1/10`, verdict `READY`
+  - updated reading:
+    - no remaining repo-local critical weakness blocks submission of the current bounded case-study experiment package
+    - remaining concerns are scope risks that require new experiments, not integrity risks that can be fixed by further wording edits
+
+### Changes Made
+
+- Tightened the audited scope of every no-target claim:
+  - all three live papers now state that sampled negatives come only from `group 17` under the standard protocol (`108` sampled negatives plus dense audited prefix `0--1086`)
+  - application-study captions, tables, claim-boundary rows, and deployment-note wording now say that `FPR=0.000` is restricted to the audited `group 17` no-target prefix
+- Reduced clean-vs-exact-video halo risk:
+  - updated `scripts/generate_ieee_journal_figures.py` so the `performance_ladder` figure now visually separates the exact-video branch with a shaded region, dashed divider, and explicit “not directly comparable” annotation
+  - synchronized the corresponding figure captions in `paper/IEEE_JOURNAL_ENGLISH.tex`, `paper/REPORT_XELATEX.tex`, and `paper/REPORT_FINAL.tex`
+- Surfaced the larger-backbone negative control:
+  - added `R011` (`yolov8s` low-resolution specialist reality check) into the live experiment narrative so the paper now explicitly records that more detector capacity alone did not explain the later clean gain
+- Hardened artifact governance:
+  - updated `paper/CLAIM_AUDIT_20260420.md` so `paper/REPORT_FINAL.tex` / `.pdf` are now listed as current canonical artifacts alongside the other live LaTeX papers
+  - extended the claim audit to cover live-paper numbers that were previously present in the manuscripts but not explicitly audited (`B2`, `B3`, adaptive detector, `R011`)
+  - renamed the `R023b/R030` full-sampled audit rows so the `FPR=0.000` cell explicitly inherits the audited `group 17` no-target-prefix scope
+- Added a claim-consistency regression:
+  - `tests/test_claim_consistency.py` now blocks reintroduction of over-broad no-target wording
+- Converted non-fixable nightmare-review criticisms into explicit scope boundaries instead of leaving them implicit:
+  - the papers now explicitly say that the current artifact is a single-split, fixed-seed case study
+  - the clean progression is described as a converged systems path rather than a fully factorized causal attribution
+  - the `R034` ablation is explicitly labeled as a targeted `group 17` mechanism probe rather than a full clean-split factorization
+
+### Verification
+
+- `python -m unittest discover -s tests -v` completed successfully with `9` passing tests.
+- `.venv/bin/python scripts/generate_ieee_journal_figures.py` completed successfully.
+- `.venv/bin/python scripts/generate_ieee_journal_figures.py --language zh --output-dir paper/report_final_figures` completed successfully.
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error IEEE_JOURNAL_ENGLISH.tex` completed successfully.
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_XELATEX.tex` completed successfully.
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_FINAL.tex` completed successfully.
+
+### Verdict
+
+- **Supports request?** Yes. The experiment package received a focused nightmare-level review, the repo-local integrity/wording risks were tightened, and the final external re-review upgraded the package to `9.1/10`, `READY`.
+- **Claim boundary**: strengthened. No headline metrics changed; this pass narrowed no-target scope wording, reduced clean-versus-exact-video halo risk, surfaced a missing negative control, synchronized the current canonical artifact list, and made the remaining risks explicitly scope-limited rather than integrity-limited.

@@ -7,7 +7,7 @@ detect and track drones in complex-background RGB / RGB-IR videos.
 
 - Stage: clean research mainline now includes the rescued v3 resolution-adaptive hybrid RGB detector with score-aware track filtering, R033 history-guided local motion redetection as the slightly best clean strict-IoU variant, and R034 history-gated motion redetection as the strongest clean center/presence and `group 17 hard_3` recall variant; a separate deployment-calibrated upper-bound route reaches near-hard-target performance on videos 01/17/21, with R020 box de-expansion correcting inflated boxes, R021 dense audit exposing the remaining long-gap failure, R023b single-target motion bridging reaching literal selected-clip center/presence continuity under a deployment-postprocess qualifier, a later continuity audit fixing the global sampled-route fragment metric, R030 feature-aware box calibration lifting the full sampled strict-IoU route to near-perfect visual quality, and R032 score-hysteresis tracking tested as a negative algorithm-side follow-up.
 - Active contract: `idea-stage/docs/research_contract.md`.
-- Next action: update/export `paper/REPORT_DRAFT.md` as needed to include R034 as the history-gated clean hard-case variant; if further algorithm improvement is requested, target box quality for R034 motion-redetection rows or detector-side `hard_3` recall beyond `0.560`, not another simple threshold sweep.
+- Next action: update/export `paper/IEEE_JOURNAL_ENGLISH.tex` and `paper/REPORT_XELATEX.tex` as needed to keep the English IEEE manuscript and its Chinese translation aligned around R034 and the current clean-versus-deployment claim boundary; if further algorithm improvement is requested, target box quality for R034 motion-redetection rows or detector-side `hard_3` recall beyond `0.560`, not another simple threshold sweep.
 - ARIS upstream: `.aris/upstream/Auto-claude-code-research-in-sleep`.
 - Project-local ARIS skills: `.agents/skills/aris`.
 - Research wiki: `research-wiki/`.
@@ -40,7 +40,7 @@ Current strategy:
 - Treat the unfiltered v3 branch as a useful negative result showing that stronger low-res recall must be paired with stricter persistence / confidence filtering.
 - Keep every experiment tied to report claims.
 - Register experiments and artifacts in `refine-logs/EXPERIMENT_LOG.md`, `MANIFEST.md`, and `findings.md`.
-- Qualitative panels for final report are under `experiments/exp-20260419-r013-qualitative-packaging/`; current polished report draft is `paper/REPORT_DRAFT.md`.
+- Qualitative panels for the final paper pair are under `experiments/exp-20260419-r013-qualitative-packaging/`; the current canonical paper sources are `paper/IEEE_JOURNAL_ENGLISH.tex` and `paper/REPORT_XELATEX.tex`.
 
 
 <!-- ARIS:BEGIN -->

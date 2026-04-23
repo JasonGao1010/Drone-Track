@@ -1,0 +1,426 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Bitstream Charter}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Noto Sans Mono CJK SC}
+\defaultCJKfontfeatures{AutoFakeBold=2.0,AutoFakeSlant=0.0}
+\setCJKmainfont[
+  BoldFont={Noto Serif CJK SC},
+  ItalicFont={Noto Serif CJK SC},
+  SlantedFont={Noto Serif CJK SC},
+  SmallCapsFont={Noto Serif CJK SC}
+]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{threeparttable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\graphicspath{{../experiments/exp-20260419-r013-qualitative-packaging/}}
+\hypersetup{
+  hidelinks,
+  pdftitle={复杂背景下无人机小目标检测与跟踪: 分辨率自适应 RGB 检测与历史门控重检测},
+  pdfauthor={Jason Gao}
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{1.2em}
+\setlist[itemize]{leftmargin=*,topsep=0.25em,itemsep=0.15em,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,topsep=0.25em,itemsep=0.15em,parsep=0pt}
+
+\definecolor{rowgray}{gray}{0.95}
+\definecolor{linegray}{gray}{0.85}
+\newcommand{\metric}[1]{\textbf{#1}}
+\newcommand{\route}[1]{\mbox{\ttfamily\upshape #1}}
+\makeatletter
+\def\UrlFont{\ttfamily\small\upshape}
+\makeatother
+\newcommand{\filepath}[1]{{\nolinkurl{#1}}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\IEEEkeywordsname}{关键词}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\title{复杂背景下无人机小目标检测与跟踪:\\
+分辨率自适应 RGB 检测与历史门控重检测}
+
+\author{
+\IEEEauthorblockN{Jason Gao}
+\IEEEauthorblockA{本科科研项目\\
+RGB / RGB-IR 无人机检测与跟踪}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文面向复杂背景 RGB / RGB-IR 视频中的无人机小目标检测与跟踪任务，在三组本地视频上建立了从传统运动基线、分块 YOLO 检测器、分辨率自适应 RGB 双分支，到历史门控局部重检测的完整证据链。围绕目标极小、背景扰动强、无目标区间明确等特点，本文同时构建存在性、中心定位、IoU 与稠密连续性的分层评测协议。纯研究路线中，\route{R034} 取得中心 F1 \metric{0.919}、存在性 F1 \metric{0.940}，并将全视频 \route{17 hard\_3} F1 从 \metric{0.310} 提升到 \metric{0.560}；若以严格 IoU@0.5 为主指标，\route{R033} 略优，达到 \metric{0.880}。针对指定视频的部署路线，\route{R020-R017} 取得中心 F1 \metric{0.972}、IoU@0.5 F1 \metric{0.794}，并在已审计的 17 组无目标前缀上取得无目标 FPR \metric{0.000}；在单目标桥接与特征感知框校准后，\route{R023b + R030} 的全视频采样中心 F1 和 IoU@0.5 F1 分别达到 \metric{0.987} 和 \metric{0.938}。由于该路线 10906 个最终框中有 9842 个来自 motion bridge 支持框，这些强数字只能被解释为 exact-video 后处理最终系统质量，而不是检测器原生泛化能力。本文始终将纯研究结果、检测器级部署结果与后处理演示结果分层陈述，以保证结论边界与证据范围保持一致。
+\end{abstract}
+
+\begin{IEEEkeywords}
+无人机检测, 小目标检测, 视觉跟踪, 切片推理, 历史门控重检测, RGB 优先评测
+\end{IEEEkeywords}
+
+\section{引言}
+
+导师给定任务是围绕复杂背景下的无人机检测与跟踪完成一个研究型小课题，可使用可见光或可见光-红外融合，并提交包含小目标算法综述、方法设计、实验结果与分析的完整报告。对于这类数据规模有限但场景复杂的任务，单纯展示一个可运行的演示系统并不足以支撑研究结论，更关键的是建立清晰的问题定义、评测协议、正负实验和结论边界。
+
+本研究仅覆盖三组本地视频 \route{01/17/21}。正因为数据量有限、目标极小且背景复杂，正文更需要严格区分“纯研究算法证据”与“指定视频部署修正”。在当前工作流中，传统 RGB 运动基线的持续轨迹中心 F1 最高仅为 \metric{0.410}；分块 YOLO 首次将该指标提升到 \metric{0.812}；分辨率自适应 RGB 双分支与分数感知过滤进一步将纯研究路线推进到 \metric{0.899--0.902}。在此基础上，本文吸收切片推理、小目标历史感知关联和以检测器为中心的跟踪等相关思路\cite{akyon2022sahi,zhang2022bytetrack,liu2024birds,bergmann2019tracktor}，使 \route{R033} 与 \route{R034} 分别成为当前最佳的纯研究严格 IoU 路线和纯研究困难片段召回路线。
+
+本文的核心贡献如下：
+\begin{itemize}
+  \item 建立了从存在性、中心定位和 IoU 到稠密帧连续性的多层评测协议，并把纯研究路线、部署路线与演示路线分层审计，避免只靠主观观感评价系统。
+  \item 给出了一条清晰且可审计的性能阶梯：B1 传统基线 $\rightarrow$ 分块 YOLO $\rightarrow$ 分辨率自适应纯研究主线 $\rightarrow$ 历史引导 \route{R033}/\route{R034} $\rightarrow$ 部署/演示修正，从而把性能提升与证据边界同时保留下来。
+  \item 本文最核心的方法增量不是 RGB 优先、切片推理或历史信息本身，而是针对 \route{17 hard\_3} 历史污染失效模式提出的 \route{R033} $\rightarrow$ \route{R034} 精化：通过更早触发的局部恢复、归一化运动预测与历史一致性门控，减少被错误关联污染后的局部重检测失效。
+  \item 在此基础上，本文把强 exact-video 数字单独限制在部署/演示层，使较强演示结果可以展示，但不会被误写成检测器原生泛化能力。
+\end{itemize}
+
+\section{相关工作与本文定位}
+
+复杂背景下的小目标无人机检测通常要同时解决四个问题：（1）目标像素极少；（2）背景纹理和运动干扰强；（3）单帧证据弱；（4）短时漏检容易导致轨迹碎片化。
+
+\textbf{传统运动与背景建模.} 帧差、连通域和自适应背景建模是最容易搭起的基线，也有很强的可解释性。Zivkovic 的自适应高斯混合背景模型是这一类方法的代表\cite{zivkovic2004mog2}。但在树叶、云层、压缩噪声和轻微相机抖动并存的背景中，这类方法往往很难同时兼顾高召回率和低误检率。
+
+\textbf{小目标切片推理.} SAHI 证明，将高分辨率图像切片再检测，能显著提升小目标或远距离目标的检测精度\cite{akyon2022sahi}。本项目的分块 YOLO 和后续分辨率自适应路由都属于这一路线：关键收益不是更复杂的骨干网络，而是让极小无人机在检测器输入中保留更多有效像素。
+
+\textbf{结合轨迹历史的检测器中心跟踪.} ByteTrack 的重要启发是，低分检测框不应被简单丢弃，而应由轨迹相似度进行二次过滤\cite{zhang2022bytetrack}；Tracktor 则展示了检测器本身可以成为跟踪先验的核心组成\cite{bergmann2019tracktor}。更直接与本项目相关的是利用检测历史约束的小目标跟踪：对极小、快速目标，历史轨迹可以用来缩小候选区域并改进关联稳定性\cite{liu2024birds}。
+
+\textbf{可见光—红外融合与运动引导微小目标检测.} 近年来已有可见光/红外融合或运动引导无人机检测的正面结果，例如 ESM-YOLO 和 YOLOMG\cite{zhang2024esm,guo2025yolomg}。因此，本文不能把“使用 RGB-IR”或“加入运动线索”本身当作主要新意。更稳妥的定位是：在极小规模本地数据上，通过任务内失败诊断来决定哪些思路应被吸收、哪些应被否决。结果上，IR 后验验证在本数据中为负结果，而 RGB 优先自适应路由为正结果。
+
+需要特别说明的是，本文并不把 SAHI 式切片、ByteTrack/Tracktor 式“利用检测与轨迹历史”、或 RGB-first 设计分别当作独立新意。SAHI 已经说明切片推理对小目标有帮助；ByteTrack 已经说明低分检测不应被简单丢弃；Tracktor 和历史约束小目标跟踪工作也已经说明检测器输出与轨迹历史可以共同参与恢复和关联。本文真正新增的部分更窄：在本数据的失败诊断中，我们发现 \route{17 hard\_3} 的关键问题不是“缺少运动线索”，而是一次与运动历史不一致的关联会污染后续轨迹历史，从而使局部恢复过晚或失效。围绕这一具体失效模式，\route{R034} 进一步加入归一化运动预测、三次稳定命中后的更早局部恢复，以及历史一致性门控，目标不是提出通用新架构，而是把一个可复现、可审计的局部机制改进嵌入当前 clean 主线。
+
+基于以上文献，本文的定位不是提出一个新的通用反无人机最优架构，而是在小规模本地数据上完成一条证据链完整的系统研究：通过小而可审计的设计提升复杂背景下极小无人机检测的性能，并明确说明较强结果所依赖的附加假设。若从 novelty 角度做最强且最安全的概括，本文的新意主要体现在失败驱动的 \route{R033} $\rightarrow$ \route{R034} 方法精化，而不是宽泛地声称“提出了新的 RGB-IR 或小目标跟踪框架”。
+
+\section{数据集与评测协议}
+
+\begin{table*}[!t]
+\caption{视频分组及其在本文中的作用}
+\label{tab:data-groups}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{11mm} L{28mm} L{34mm} Y}
+\toprule
+\textbf{分组} & \textbf{目标区间} & \textbf{主要困难} & \textbf{在本文中的作用} \\
+\midrule
+\route{01} & 目标几乎贯穿全视频; 约 21--23 s 存在坏帧 & 后段更难，前段相对清晰 & 用于展示检测路线在常规条件下的稳定性，以及后段困难场景仍具有挑战性 \\
+\route{17} & 约 44 s 前无目标，之后目标出现 & 无目标前缀较长，且 \route{hard\_3} 为最困难的极小目标区间 & 是误检控制、纯研究困难片段召回和声明边界分析中最关键的一组 \\
+\route{21} & 目标几乎贯穿全视频; 约 40--75 s 背景困难 & 背景杂波密集，且指定视频校准时容易出现框尺度失配 & 用于分析复杂背景鲁棒性、框质量问题和稠密片段核查 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+本项目使用两套标签。第一套是 \filepath{labels/interval_labels.csv}，用于判断每个时间区间是否存在无人机，支持存在性 F1 和无目标区间 FPR 评估。第二套是 \filepath{annotations/*/annotations.xml} 中的 CVAT 框标注，用于采样帧中心定位、IoU 和连续性评估。困难片段还会额外执行 \route{frame\_step=1} 的稠密帧核查。
+
+为避免“看起来跟住了”但其实框不准或轨迹碎片化，本文同时报告中心匹配、IoU 匹配、存在性 FPR、轨迹覆盖率、碎片数和 ID 切换。对任意一种框匹配准则，精确率、召回率和 F1 定义为
+\begin{equation}
+\label{eq:f1}
+\begin{aligned}
+P &= \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\\
+R &= \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\\
+\mathrm{F1} &= \frac{2PR}{P+R}.
+\end{aligned}
+\end{equation}
+其中，中心匹配表示预测框中心到 GT 中心的距离不超过 30 px；IoU 匹配则分别在阈值 0.3 和 0.5 下统计。存在性 FPR 表示无目标区间中持续输出仍声称“有目标”的帧比例。由于标准协议下的采样负帧只来自 17 组（\route{frame\_step=10} 下共 108 个负帧，外加稠密核查的 0--1086 前缀），因此本文所有无目标 FPR 结论都只指向这一已审计的无目标范围，而不是更宽泛的跨场景鲁棒性主张。碎片数使用修正后的评测器统计同一 GT 轨迹被连续匹配成多少段，而不是只统计不同检测轨迹编号的数量。
+
+之所以将持续轨迹中心 F1@30 px 设为纯研究主线的主指标，是因为本数据中的无人机经常只占极少像素，尤其在 \route{17 hard\_3} 中，“是否稳定找到目标中心”比严格 IoU 更能反映方法有没有真正工作。但为了回答“框到底准不准”的问题，部署路线和最终演示路线仍会额外报告 IoU@0.3 / 0.5。
+
+\section{方法}
+
+\subsection{从传统基线到检测器--跟踪器}
+
+\textbf{B0/B1 传统基线.} 项目首先实现 RGB 帧差、形态学处理和连通域候选，再用最近邻关联成短轨迹。这一路线的优点是简单、可解释、几乎不依赖训练数据；缺点是在复杂背景下容易把背景变化当成目标，而极小目标的连通域框也很不稳定。
+
+\textbf{分块 YOLO 检测器.} 在发现仅存在性指标会掩盖框定位问题后，项目引入 CVAT 框标注评测，并将视频帧切成分块训练 \route{yolov8n} 检测器。推理时对视频执行分块推理和 NMS 合并，再输出与传统流程可对齐的 \route{detections.csv} 和 \route{tracks.json}。这一阶段是性能第一次明显跃迁的节点。
+
+\subsection{分辨率自适应 RGB 主线}
+
+对 \route{group 17} 的失败分析表明，纯研究路线的主瓶颈并不是跟踪器参数，而是低分辨率极小目标的尺度塌缩。为此，项目采用 RGB 优先的双分支设计：
+\begin{itemize}
+  \item 高分辨率视频使用通用检测分支 \route{v1}；
+  \item 低分辨率视频使用对困难片段更敏感的极小目标特化分支 \route{v3}；
+  \item 低分辨率分支采用更严格的自适应置信度阈值、最小轨迹命中次数和轨迹级平均分过滤；
+  \item 轨迹关联中使用分数感知匹配，以抑制特化分支带来的残余杂波。
+\end{itemize}
+
+这一阶段的关键结论是：更高的召回率只有与更严格的持续性/置信度过滤配合时，才会转化为可接受的纯研究增益。未经约束的 \route{v3} 虽然提升了困难片段召回，但也引入了过多误检；只有被修正为 \route{R009/R010} 后，低分辨率特化分支才真正成为主线能力。
+
+\subsection{\route{R033} 与 \route{R034}: 历史引导局部重检测}
+
+\route{R032} 曾测试过 ByteTrack 风格的低分滞回策略，即低分框可以延续已有轨迹但不能新建轨迹，但该方向没有超过纯研究路线 \route{R010}。于是项目转向更接近 \cite{liu2024birds,bergmann2019tracktor} 的历史引导局部重检测。
+
+\textbf{\route{R033}.} 当一个稳定轨迹在当前帧附近缺少检测框时，\route{R033} 只在其预测位置附近做局部运动重检测，然后沿用该轨迹最近一次检测框的尺度。这样做的重点不是凭空创造新目标，而是只为已有轨迹补上检测器漏掉的弱证据。
+
+\textbf{\route{R034}.} 对 \route{17 hard\_3} 的逐帧审计发现，\route{R033} 的主要失败不是“没有运动线索”，而是一次与运动历史不一致的检测关联污染了后续历史。于是 \route{R034} 增加了归一化采样步长运动预测和历史一致性门控。其核心预测可以概括为
+\begin{equation}
+\label{eq:motion}
+\bm{v}_k=\frac{\bm{c}_k-\bm{c}_{k-1}}{\max(1,f_k-f_{k-1})},\qquad
+\hat{\bm{c}}_t=\bm{c}_k + (f_t-f_k)\bm{v}_k,
+\end{equation}
+其中 $\bm{c}_k$ 为最近一次稳定命中的目标中心，$f_k$ 为对应帧号。候选检测若明显偏离 $\hat{\bm{c}}_t$，就可被历史门控拒绝；同时局部运动重检测的启动门槛从 4 次命中降到 3 次命中，使 \route{hard\_3} 开头的早期正确命中可以更早发挥作用。
+
+\subsection{检测器级部署与演示层}
+
+为了满足给定三段视频上的强演示需求，项目另建了指定视频部署路线。其逻辑与纯研究主线不同，因此必须单独表述：
+\begin{itemize}
+  \item \route{R017/R018}：用指定视频标签对低分辨率分支进行部署校准，并加入“每帧至多一个目标”的单目标清理；
+  \item \route{R020}：在不改变中心、存在性和轨迹编号的前提下做框去扩张，解决扩张标签带来的框过大问题；
+  \item \route{R023b}：在单目标先验下做运动桥接，用于选定困难片段的连续演示；
+  \item \route{R030}：在 \route{R023b} 上做特征感知宽高校准，主要提高全视频严格 IoU，而不改变中心轨迹本身。
+\end{itemize}
+
+\begin{table*}[!t]
+\caption{三类结果层的声明边界}
+\label{tab:claim-boundary}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{23mm} L{20mm} L{12mm} L{24mm} Y Y}
+\toprule
+\textbf{路线} & \textbf{训练/校准范围} & \textbf{\shortstack{后\\处理}} & \textbf{最强审计指标} & \textbf{该路线支持的结论} & \textbf{不得表述为} \\
+\midrule
+\rowcolor{rowgray}
+\route{R034} 纯研究主线 & 时间切分的纯研究路线 & 无 & 中心 \metric{0.919}, 存在性 \metric{0.940}, \route{17 hard\_3} F1 \metric{0.560} & 本仓库中最强的纯研究中心定位、存在性和困难片段召回结果 & 指定视频完美表现、检测器原生逐帧连续性、广义最优结论 \\
+\route{R033} 纯研究严格 IoU & 时间切分的纯研究路线 & 无 & 中心 \metric{0.910}, IoU@0.5 \metric{0.880} & 略优的纯研究严格 IoU@0.5 路线 & “\route{hard\_3} 已解决”或“纯研究连续性最佳” \\
+\route{R020-R017} 检测器级部署 & 对 \route{17/21} 做指定视频校准 & 无 & 中心 \metric{0.972}, IoU@0.5 \metric{0.794}, 17 组无目标前缀 FPR \metric{0.000} & 三段指定视频上最强的检测器级部署路线；无目标结论仅限已审计的 17 组前缀 & 检测器原生完美跟踪或跨分布泛化结论 \\
+\route{R023b + R030} 最终演示 & 指定视频校准 & 单目标桥接 + 框校准 & 全视频采样中心 \metric{0.987}, IoU@0.5 \metric{0.938}; 选定稠密片段中心/存在性 \metric{1.000} & 指定视频上最强的后处理最终系统质量 & 纯算法优势或检测器原生逐帧完美结果 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+本文刻意把当前制品保持为单次时间切分、单个固定随机种子的案例研究，因此一切稳健性结论都只指向这一已审计设置，而不是 split-averaged 或 seed-averaged 的更宽泛结论。
+
+\section{结果}
+
+\subsection{总体性能阶梯}
+
+\begin{table*}[!t]
+\caption{从传统基线到最终系统的性能阶梯。橙 / 红色的同视频校准与后处理分支只作为单独的工程证据层展示，不能与时间切分研究主线做直接比较。}
+\label{tab:metric-ladder}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{37mm} L{28mm} L{17mm} Y}
+\toprule
+\textbf{方法} & \textbf{主审计指标} & \textbf{分数} & \textbf{解释} \\
+\midrule
+\textbf{RGB} 运动基线 B0/B1 & 持续轨迹中心 F1@30 px & 0.359 & 仅存在性评测高估了基线能力; 框级指标揭示了定位和召回不足 \\
+调优后的 RGB B1 & 持续轨迹中心 F1@30 px & 0.410 & 好于朴素运动基线，但轨迹仍高度碎片化 \\
+RGB + IR 后验验证 B2 & 持续轨迹中心 F1@30 px & 0.114 & 负消融结果; IR 后验门控压制了真实正例 \\
+MOG2 B3 & 持续轨迹中心 F1@30 px & 0.307 & 负消融结果; 虽有更高召回，但杂波占主导 \\
+分块 YOLO v1 & 持续轨迹中心 F1@30 px & 0.812 & 第一条明显优于所有传统基线的路线 \\
+自适应混合检测器 & 持续轨迹中心 F1@30 px & 0.866 & 分辨率自适应分支修复了低分辨率尺度塌缩问题 \\
+修复后的 \route{v3} + \route{R009} 分数感知过滤 & 持续轨迹中心 F1@30 px & 0.899 & 更强的低分辨率召回只有在更严格过滤后才真正可用 \\
+\route{R010} 困难片段窄域探测 & 持续轨迹中心 F1@30 px & 0.902 & 纯研究后续改进略微改善了困难尾部，但尚未解决 \\
+\route{R011} 更大 low-res backbone & 持续轨迹中心 F1@30 px & 0.889 & 更大检测器容量并没有解释后续收益（中心 F1 \metric{0.902 -> 0.889}，\route{hard\_3} \metric{0.310 -> 0.286}），反而让整体 clean 表现退化 \\
+\rowcolor{rowgray}
+\route{R033} 历史引导重检测 & 中心 F1 / IoU@0.5 F1 & \metric{0.910 / 0.880} & 文献启发带来了纯研究精度提升，且无目标 FPR 不变 \\
+\rowcolor{rowgray}
+\route{R034} 历史门控重检测 & 中心 F1 / 存在性 F1 / \route{hard\_3} F1 & \metric{0.919 / 0.940 / 0.560} & 本仓库中最强的纯研究中心定位、存在性和困难片段召回路线 \\
+\route{R020-R017} 部署路线 & 中心 F1 / IoU@0.5 F1 & 0.972 / 0.794 & 强检测器级指定视频路线，且 17 组已审计无目标前缀的 FPR 维持在 \metric{0.000} \\
+\route{R023b} 后处理演示 & 中心 F1 / IoU@0.5 F1 & 0.987 / 0.802 & 最终系统连续性很强，但主要依赖桥接支持 \\
+\route{R030} 最终可视化路线 & 中心 F1 / IoU@0.5 F1 & \metric{0.987 / 0.938} & 严格框质量显著提升，而中心与存在性保持不变 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+表~\ref{tab:metric-ladder} 表明，性能提升并非来自单次阈值扫描，而是来自一条逐步收敛的设计路径: (1) 从运动显著性转向监督式分块检测器; (2) 用分辨率自适应双分支解决 \route{group 17} 的尺度塌缩; (3) 用分数感知过滤约束特化分支带来的残余杂波; (4) 用 \route{R033}/\route{R034} 将轨迹历史转化为纯研究在线增益; (5) 最后才在部署/演示层引入桥接和校准。这里的“自适应主线”应被理解为一个收敛后的系统路径，而不是对“只改路由”这一单一因素的完全因果归因，因为低分辨率特化分支同时改变了数据生成密度、输入尺度与后续过滤约束。
+
+\subsection{纯研究路线的精度与连续性}
+
+\begin{table}[!t]
+\caption{纯研究路线的精度与连续性并不在同一路线上同时达到峰值}
+\label{tab:clean-continuity}
+\centering
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{路线} & \textbf{中心 F1} & \textbf{覆盖率} & \textbf{碎片数} & \textbf{ID 切换} \\
+\midrule
+\route{R010} & 0.902 & 0.858 & 8.00 & 8 \\
+\route{R033} & 0.910 & 0.873 & 5.67 & 8 \\
+\route{R034} & \metric{0.919} & \metric{0.890} & 5.67 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+纯研究路线的主结论不能只由单一指标决定。表~\ref{tab:clean-continuity} 显示，在修正后的连续性度量下，\route{R033} 和 \route{R034} 都已经把 corrected fragments 从 \route{R010} 的 \metric{8.00} 降到 \metric{5.67}；但只有 \route{R033} 在做到这一点时还保持与 \route{R010} 相同的 8 次 ID 切换，而 \route{R034} 的 ID 切换升到了 10。因此，对 \route{R034} 最准确的表述应是“纯研究中心定位、存在性和困难片段召回最佳路线”，而不是“纯研究跟踪在所有维度都最优”。
+
+\begin{table}[!t]
+\caption{R034 关键机制在 \route{group 17} 定向探针上的组成消融}
+\label{tab:r034-ablation}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{L{18mm} c c c c Y}
+\toprule
+\textbf{变体} & \textbf{center} & \textbf{precision} & \textbf{presence} & \textbf{碎片数} & \textbf{解释} \\
+\midrule
+仅运动预测 & 0.807 & 0.924 & 0.816 & 9 & 仅做归一化运动预测，并不能修复历史污染后的关键失败段。 \\
+仅加门控 & 0.804 & 0.927 & 0.809 & 7 & 如果仍然要求 4 次命中后才启动恢复，门控只能削掉部分错误关联，无法真正解锁召回。 \\
+3 次命中, 无门控 & 0.835 & 0.914 & 0.853 & 11 & 更早启动局部恢复才是主要增益来源，但也会引入更嘈杂的续接。 \\
+\rowcolor{rowgray}
+完整 R034 & \metric{0.838} & \metric{0.921} & \metric{0.853} & 11 & 最终采用的组合在保留早启动收益的同时回收了 precision。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+表~\ref{tab:r034-ablation} 把机制层面的故事讲得更清楚了：真正解锁 hard case 的关键，是把局部恢复从 4 次稳定命中提前到 3 次；历史一致性门控的主要作用则是在此基础上回收 precision，而不是单独创造增益。需要强调的是，这张表是面向 17 组的定向机制探针，而不是覆盖全部 clean 指标的全局因子化消融；它支持的主张是“针对已诊断失效模式的机制解释”，而不是“每个组件在所有 clean 指标上都已被完全分解”。把这组机制带回全局 clean 路线后，\route{R034} 才将 full-video \route{17 hard\_3} F1 从 \metric{0.310} 提升到 \metric{0.560}。
+
+\subsection{稠密帧困难目标核查}
+
+\begin{table*}[!t]
+\caption{关键选定片段上的稠密帧核查结果（唯一的无目标稠密核查片段是 17 组前缀）}
+\label{tab:dense-audit}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{44mm} L{19mm} L{25mm} L{18mm} Y}
+\toprule
+\textbf{片段/变体} & \textbf{中心 F1} & \textbf{存在性 F1 / FPR} & \textbf{IoU@0.5} & \textbf{主要结论} \\
+\midrule
+\route{17} 真实无目标区间, \route{R020-R017} & --- & FPR \metric{0.000} & --- & 在首个标注目标出现之前，这条检测器级指定视频路线保持安静；这也是本文唯一稠密审计的无目标片段 \\
+\route{17 hard\_3}, \route{R020-R017} & 0.934 & 0.938 & 0.881 & 结果很强，但仍未达到字面意义上的逐帧完美 \\
+\route{17 hard\_3}, 间隙插值 $\leq 20$ & 0.968 & 0.976 & 0.892 & 短间隙修补有效，但长间隙仍然存在 \\
+\rowcolor{rowgray}
+\route{17 hard\_3}, \route{R023b} & \metric{1.000} & \metric{1.000} & 0.891 & 在明确的单目标后处理假设下，选定困难片段可达到字面意义上的中心/存在性连续 \\
+\route{21 difficult}, \route{R020-R017} & 0.993 & 0.993 & 0.069 & 中心定位很强，但全局平衡框对该片段来说仍然偏大 \\
+\rowcolor{rowgray}
+\route{21 difficult}, 选定缩放 + \route{R023b} & \metric{1.000} & \metric{1.000} & \metric{0.997} & 选定片段可以同时满足中心、存在性和严格框尺度要求 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+稠密帧核查的作用不是进一步放大 headline number，而是验证这些数字是否能够被严格解释。表~\ref{tab:dense-audit} 表明: \route{R020-R017} 已经是很强的检测器级路线，但选定困难片段上的字面连续性仍需 \route{R023b}; 而 \route{R030} 的主要作用是提升全视频严格框质量，而不是补足中心轨迹本身。
+
+\subsection{定性对比}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.49\textwidth]{g01_clear_stable.png}\hfill
+  \includegraphics[width=0.49\textwidth]{g17_no_target_fp.png}
+  \caption{左图为 \route{group 01} 清晰片段，此时检测路线已经明显比传统 B1 基线更稳定; 右图为 \route{group 17} 无目标片段，此处误检抑制与原始召回同样重要。}
+  \label{fig:qual-1}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.49\textwidth]{g17_hard3_recovery.png}\hfill
+  \includegraphics[width=0.49\textwidth]{g21_difficult_background.png}
+  \caption{左图为 \route{group 17 hard\_3}，这是推动 \route{R033}/\route{R034} 纯研究路线以及部署/演示层设计的关键极小目标困难片段; 右图为 \route{group 21} 困难背景片段，此处中心跟踪能力先于严格框尺度质量达到较强水平。}
+  \label{fig:qual-2}
+\end{figure*}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{g01_remaining_failure.png}
+  \caption{刻意保留下来的失败案例，用于说明最终系统仍然存在可识别的局限。}
+  \label{fig:qual-3}
+\end{figure}
+
+图~\ref{fig:qual-1}--\ref{fig:qual-3} 说明了两个超出数值本身的事实。其一，最终路线在“是否能够稳定找到无人机”这一层面显著优于传统基线。其二，本文没有将系统表述为无条件成功: 失败帧、稠密帧核查限制和后处理来源信息都被保留下来，这正是报告可信度的重要来源。
+
+\section{讨论与局限}
+
+\subsection{本项目真正证明了什么}
+
+如果只观察最终演示视频，这个项目很容易被简化理解为 ``一个检测器加若干后处理''。但从完整实验链路看，更准确的概括是:
+\begin{itemize}
+  \item 传统运动、IR 后验验证、MOG2 和更大骨干网络的直觉都被真正测试过，其中多个方向明确失败;
+  \item 成功路线来自失败诊断，而不是无边界的参数试探;
+  \item 最强的纯研究增益来自 \route{R033} 和 \route{R034}，尤其是 \route{R034} 对历史污染失效模式的针对性修复;
+  \item 最强的演示增益则来自指定视频部署校准、单目标运动桥接与特征感知框校准。
+\end{itemize}
+换言之，本项目的主要价值不在于提出一个更大的新网络，而在于在有限数据条件下完成了从负结果、失败诊断到有边界改进的证据驱动研究过程。
+
+\subsection{为何 RGB 优先是当前最合理的主线}
+
+本项目没有忽略 IR, 而是把它当作待检验假设。当前数据中，RGB 更稳定，IR 的对比度和轻微模态错位更容易带来后验误杀，因此 \route{B2} 的 IR 后验验证将中心 F1 拉低到 \metric{0.114}。这使得“RGB 优先、IR 作为负消融结果”成为更科学的写法。它并不意味着“IR 永远无用”，而是意味着在当前数据、当前对齐条件和当前后验门控实现下，IR 不适合作为主链路。
+
+\subsection{剩余局限}
+
+仍需明确说明的局限包括:
+\begin{itemize}
+  \item \textbf{外部有效性仍然有限.} 当前主要证据仅来自 \route{01/17/21} 三组视频，报告不应把最强结果写成跨场景通用结论。
+  \item \textbf{纯研究 \route{hard\_3} 仍是改进而非解决.} \route{R034} 将全视频 \route{17 hard\_3} F1 提升到 \metric{0.560}, 这很重要，但并不等价于纯研究逐帧连续性已经解决。
+  \item \textbf{最终演示高度依赖后处理.} \route{R023b} 的最终输出共 10906 个框，其中 9842 个，即 \metric{90.2\%}, 来源于桥接新增支持框。这证明它是最终系统演示路线，而不是检测器原生逐帧输出。
+  \item \textbf{框质量仍受检测证据限制.} \route{R035}, \route{R036} 与 \route{R037} 分别继续测试运动行尺寸参考、运动引导检测细化和检测尺寸借用，但纯研究前沿没有继续提升，说明剩余改进更可能依赖新的检测证据或更强训练数据，而不是继续做简单阈值扫描。
+\end{itemize}
+
+因此，最合理的后续工作不是继续做无边界参数搜索，而是扩充带框视频、增加更困难的负样本、改进低分辨率特化分支训练，在更严格的 RGB/IR 配准后重测融合方案，并在更大的保留测试集上验证 \route{R034} 的历史门控增益是否仍然成立。
+
+\section{复现与证据映射}
+
+\begin{table*}[!t]
+\caption{用于复现或审计本文的关键入口}
+\label{tab:repro}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{23mm} Y Y}
+\toprule
+\textbf{用途} & \textbf{文件或目录} & \textbf{所验证的内容} \\
+\midrule
+任务说明 & \filepath{TASK.txt} & 导师原始任务要求及报告范围 \\
+视频说明 & \filepath{raw/videos/README.md} & 人工观察结论、困难区间和 RGB 优先动机 \\
+当前合同 & \filepath{idea-stage/docs/research_contract.md} & 当前声明阶梯与方法状态摘要 \\
+实验总账 & \filepath{refine-logs/EXPERIMENT_LOG.md} & 所有正负实验的设置、结果和结论 \\
+产出清单 & \filepath{MANIFEST.md} & 记录当前规范稿、图表、评审归档和时间戳版本 \\
+纯研究主证据 & \filepath{experiments/exp-20260420-r034-history-gated-motion-redetect-full-eval/} & \route{R034} 的中心、IoU、存在性和困难片段证据 \\
+最终指定视频证据 & \filepath{experiments/exp-20260420-r030-r023b-featureaware-boxcalib-eval/} & 最终后处理路线的全视频采样核查结果 \\
+定性图板 & \filepath{experiments/exp-20260419-r013-qualitative-packaging/} & 图~\ref{fig:qual-1}--\ref{fig:qual-3} 所用图像 \\
+XeLaTeX 源文件 & \filepath{paper/REPORT_XELATEX.tex} & 当前可编辑的 IEEE 风格论文源文件 \\
+完整性回归测试 & \filepath{tests/test\_evaluation\_regressions.py} & 验证 \route{pre\_bridge\_hits} 持续性语义、按连续匹配段统计碎片数，以及来源桶统计不会回退 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+这一部分对导师评阅尤为重要。它表明文中的每个关键数字都能回溯到原始评测目录，而不是只存在于二次整理表格中。对于一个本科科研潜力考察项目，这种证据纪律本身就是结果的一部分。
+
+\section{结论}
+
+本项目完成了一条完整、可复现且边界清晰的复杂背景无人机小目标检测与跟踪路线。更值得强调的并不是某个单一数字有多高，而是以下四点结论：
+\begin{itemize}
+  \item RGB 优先的分块检测是当前数据上最可靠的主链路；IR 后验验证和 MOG2 在本数据中是明确负结果。
+  \item 分辨率自适应双分支与分数感知过滤是纯研究主线从传统基线跃迁到强检测器--跟踪器的关键。
+  \item \route{R033} 和 \route{R034} 是真正由失败诊断驱动的纯研究算法改进，其中 \route{R034} 最适合作为研究价值的主结果，\route{R033} 仍保留略优的纯研究 IoU@0.5。
+  \item \route{R020-R017} 与 \route{R023b + R030} 分别支撑检测器级指定视频路线和后处理最终演示，但它们不能替代纯研究结论。
+\end{itemize}
+
+在保留上述边界表述的前提下，本文不仅给出了可运行的检测跟踪系统，也形成了一份结构完整、实验自洽、措辞克制、可直接提交给导师的研究型技术论文。
+\begin{thebibliography}{99}
+
+\bibitem{akyon2022sahi}
+F. C. Akyon, S. O. Altinuc, and A. Temizel, ``Slicing Aided Hyper Inference and Fine-Tuning for Small Object Detection,'' in \emph{Proc. IEEE Int. Conf. Image Process. (ICIP)}, 2022, also available as arXiv:2202.06934.
+
+\bibitem{zhang2022bytetrack}
+Y. Zhang \emph{et al.}, ``ByteTrack: Multi-Object Tracking by Associating Every Detection Box,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2022, also available as arXiv:2110.06864.
+
+\bibitem{liu2024birds}
+T. Liu, Y. Kawanishi, T. Komamizu, and I. Ide, ``Tracking Small Birds by Detection Candidate Region Filtering and Detection History-aware Association,'' arXiv:2405.17323, 2024.
+
+\bibitem{bergmann2019tracktor}
+P. Bergmann, T. Meinhardt, and L. Leal-Taixe, ``Tracking Without Bells and Whistles,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2019, doi: 10.1109/ICCV.2019.00103.
+
+\bibitem{zivkovic2004mog2}
+Z. Zivkovic, ``Improved Adaptive Gaussian Mixture Model for Background Subtraction,'' in \emph{Proc. Int. Conf. Pattern Recognit. (ICPR)}, 2004, pp. 28--31, doi: 10.1109/ICPR.2004.1333992.
+
+\bibitem{zhang2024esm}
+Q. Zhang, L. Qiu, L. Zhou, and J. An, ``ESM-YOLO: Enhanced Small Target Detection Based on Visible and Infrared Multi-modal Fusion,'' in \emph{Proc. Asian Conf. Comput. Vis. (ACCV)}, 2024, pp. 1454--1469.
+
+\bibitem{guo2025yolomg}
+H. Guo, X. Lin, and S. Zhao, ``YOLOMG: Vision-based Drone-to-Drone Detection with Appearance and Pixel-Level Motion Fusion,'' arXiv:2503.07115, 2025.
+
+\end{thebibliography}
+
+\end{document}

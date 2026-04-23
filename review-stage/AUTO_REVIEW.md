@@ -1,440 +1,282 @@
-# 自动评审记录
+# Auto Review Loop
 
-> 任务: 冲 `group 17` 的难段，并找出现有方案的不足并改进
-> 模式: `/auto-review-loop` 本地执行版（未启用外部子代理）
-> 开始时间: 2026-04-19 18:24
+> 任务：只对“实验部分”做 nightmare 级严格检查，而不是整篇论文语言润色。
+> 模式：委托 reviewer（`gpt-5.4`，`reasoning_effort: xhigh`），`REVIEWER_DIFFICULTY=nightmare`，`HUMAN_CHECKPOINT=false`
+> 时间：2026-04-23 19:39 CST
+> 当前循环说明：本轮是 focused experiment-only review。上一份当前 `AUTO_REVIEW.md` 已先归档到 `review-stage/AUTO_REVIEW_20260423_193939.md`；对应旧 state 已归档到 `review-stage/REVIEW_STATE_20260423_193939.json`。
 
-## Round 1 (2026-04-19 18:24)
+## Round 1 (2026-04-23, 实验部分 nightmare 复核)
 
 ### Assessment (Summary)
 
-- Score: `6.8 / 10`
-- Verdict: `almost`
-- Key criticisms:
-  - `group 17` 的难段在 `69s` 之后出现明显的小目标尺度坍缩，v1 单模型在 `hard_2` / `hard_3` 区间召回不足。
-  - 仅靠统一的 `640 / 0.25 / 640` tiled inference，无法同时兼顾 `group 01` 的高分辨率场景和 `group 17/21` 的低分辨率 tiny target。
-  - v1 数据集构建时每个 GT 只保留一个最佳正样本 tile，导致 hardest small-target placement 暴露不足。
-  - 直接把小目标特化模型全局替换成主模型会打崩 `group 01`，因此需要显式的分辨率感知路由，而不是单一模型硬吃所有视频。
+- Primary reviewer score: `8.0 / 10`
+- Primary reviewer verdict: `ALMOST`
+- Independent shadow reviewer score: `7.5 / 10`
+- Independent shadow reviewer verdict: `ALMOST`
+
+### Key Criticisms (Merged)
+
+- `zero FPR` 的证据范围过窄，容易被误读得比实际更宽：当前标准协议里的 sampled negatives 只来自 `group 17`，而不是多组场景。
+- clean 主线与 exact-video / postprocessed 分支虽已文字分层，但原图和“final system”式表述仍有 halo risk，容易让 hostile reviewer 做 apples-to-apples 比较。
+- 一个很重要的公平性负对照已经存在于仓库里，但正文没有显式摆出来：更大 low-res backbone (`R011`) 并没有解释最终收益。
+- 当前制品仍然是 single-split / fixed-seed / three-video case study；对 nightmare reviewer 来说，这天然留下 split robustness、factorized control、full clean-split component ablation 的残余问题。
+- `CLAIM_AUDIT_20260420.md` 的 canonical artifact 口径一度落后于 `REPORT_FINAL.tex` 的新增状态，存在轻微 artifact governance sync risk。
 
 ### Reviewer Raw Response
 
 <details>
-<summary>点击展开本轮原始评审结论</summary>
+<summary>Primary reviewer raw response</summary>
 
-Score: 6.8/10
+**1. Experimental Package Score**
 
-Verdict: almost
+`8.0 / 10`
 
-Remaining critical weaknesses:
-1. The current main detector is already strong overall, but `group 17` still fails in the post-69s tiny-target regime because the object scale collapses relative to the global tile design.
-2. The first refinement idea, namely a global switch to denser `512 / 0.5 / 800` inference with the group-17-specialized weights, improves low-resolution groups but catastrophically harms the high-resolution group `01`.
-3. The training data pipeline underexposes hard positive placements by keeping only one best tile per GT and by sampling group 17 too sparsely.
+**2. Verdict**
 
-Minimum fixes:
-1. Audit the failure intervals and verify whether the issue is truly tiny-target scale rather than tracking alone.
-2. Densify the low-resolution training branch: sample group 17 more often and keep all center-containing positive tiles.
-3. Keep the strong high-resolution branch, but add resolution-aware routing so low-resolution clips can use the small-target specialist without sacrificing group 01.
-
-Submission readiness:
-Almost. This is good enough for a small project report once the final method is reframed as a resolution-adaptive detector instead of a single global model.
-
-</details>
-
-### Actions Taken
-
-- 审计 `group 17` 失败帧，按时间段统计 `v1` 的 TP / FP / FN，确认主要退化集中在 `69s` 之后。
-- 对 `annotations/17/annotations.xml` 做了 GT 尺度检查，确认 easy 段中位框约为 `62.23 x 31.04` px，而 hard 段中位框约为 `11.91 x 8.00` px。
-- 扩展 [scripts/prepare_yolo_dataset.py](/home/jasongao/Study/drone_detect_v3/scripts/prepare_yolo_dataset.py):
-  - 增加 `--frame-stride-overrides`
-  - 增加 `--positive-tile-policy all_center`
-  - 允许对 `group 17` 使用更密的采样和更丰富的正样本 tile 暴露
-- 扩展 [scripts/infer_yolo_tiled.py](/home/jasongao/Study/drone_detect_v3/scripts/infer_yolo_tiled.py):
-  - 增加自适应 tiling / imgsz
-  - 增加自适应权重切换
-  - 增加自适应置信度阈值
-- 构建 `v2` 小目标特化数据集并微调 `v2` 检测器。
-- 跑了三类关键对比：
-  - `v1` 单模型 + adaptive tiling
-  - `v2` 单模型 + 小 tile 全局替换
-  - `v1(base)` + `v2(adaptive)` 的分辨率自适应 hybrid
-
-### Results
-
-#### 1. 现有方案的不足被明确定位
-
-- `group 17` 在 `69s` 之后不是单纯 tracking 断裂，而是目标尺度降到全局 tile 设计不再舒服的区间。
-- `v1` 的 `group 17` 分段 persistent bbox F1 为:
-  - `clear`: `0.857`
-  - `hard_1`: `0.760`
-  - `hard_2`: `0.507`
-  - `hard_3`: `0.268`
-
-#### 2. 仅做 inference 自适应已经能稳步增益
-
-- `v1` 固定配置: overall persistent bbox F1 `0.812`
-- `v1 + adaptive tiling + conf 0.20`: overall persistent bbox F1 `0.847`
-- 同时 presence persistent F1 从 `0.832` 提高到 `0.867`，no-target FPR 从 `0.083` 降到 `0.000`
-
-#### 3. 小目标特化模型单独看确实有效，但不能直接全局替换
-
-- `v2` 在 `group 17` 上的 best targeted 结果:
-  - persistent bbox precision / recall / F1 = `0.941 / 0.602 / 0.734`
-  - persistent presence F1 = `0.722`
-  - no-target FPR = `0.000`
-- 但 `v2` 直接全局替换后，`group 01` persistent bbox F1 从 `0.960` 掉到 `0.615`，overall F1 只有 `0.699`。
-
-#### 4. 分辨率自适应 hybrid 成为新的主结果
-
-- 最终 hybrid 配置:
-  - 高分辨率视频 (`width > 1600`): `v1` 权重 + `640 / 0.25 / 640` + `conf 0.20`
-  - 低分辨率视频 (`width <= 1600`): `v2` 权重 + `512 / 0.5 / 800` + `conf 0.30`
-- 最终 global persistent bbox:
-  - precision `0.964`
-  - recall `0.787`
-  - F1 `0.866`
-- 最终 global persistent presence:
-  - precision `1.000`
-  - recall `0.784`
-  - F1 `0.879`
-  - no-target FPR `0.000`
-- 分组 persistent bbox F1:
-  - `group 01`: `0.966`
-  - `group 17`: `0.734`
-  - `group 21`: `0.880`
-
-#### 5. `group 17` 难段被实质性抬起来了
-
-`group 17` 分段 persistent bbox F1 从 `v1` 到 hybrid 的变化:
-
-| Interval | v1 fixed | hybrid adaptive |
-|----------|---------:|----------------:|
-| clear | 0.857 | 0.992 |
-| hard_1 | 0.760 | 0.871 |
-| hard_2 | 0.507 | 0.540 |
-| hard_3 | 0.268 | 0.556 |
-
-最值钱的是 `hard_3`，它从 `0.268` 翻到 `0.556`，说明这次不是只在 easy 段抹脂粉，而是真的把 hardest tiny-target interval 往上推了一截。
-
-### Status
-
-- 结论: 本轮停止于 Round 1。
-- 原因: 已达到 `score >= 6` 且 verdict 为 `almost`，并且已经得到一个明显强于 `v1` 的新主方法。
-- 后续不再优先继续盲目试参；下一步更值得做的是围绕 hybrid 主结果补充图表、失败案例和写作叙事。
-
-## Final Summary
-
-这轮 auto review 的关键不是“再训一个模型碰碰运气”，而是先找出 `group 17` 真正的物理原因，再决定该把改动放在训练还是推理层。审计结果表明，问题核心是 post-69s 的 tiny target 尺度坍缩，而不是单纯的 tracker 参数失配。因此，最有效的路线不是把单个全局模型越调越怪，而是把高分辨率通用检测器和低分辨率小目标特化检测器做成一个分辨率自适应的统一推理器。
-
-最终得到的 hybrid adaptive detector 把 persistent bbox F1 从 `0.812` 提高到 `0.866`，同时把 persistent presence F1 从 `0.832` 提高到 `0.879`，并把 no-target FPR 压到 `0.000`。对当前这个小项目目标来说，这已经足够支撑“结果看起来足够强”的主结论，而且叙事上也比硬凹 RGB-IR 融合或继续打磨 classical baseline 更自然。
-
-## Method Description
-
-最终方法是一个分辨率自适应的 RGB tiled detector-tracker。输入视频先按分辨率被路由到两个分支之一: 高分辨率分支使用 `v1` 通用检测器，在 `640` tile、`0.25` overlap、`imgsz 640` 和 `conf 0.20` 下执行；低分辨率分支使用 `v2` 小目标特化检测器，在 `512` tile、`0.5` overlap、`imgsz 800` 和 `conf 0.30` 下执行。每帧的 tile 级框经过全局坐标恢复与 NMS 合并，随后用同一套 sampled-frame nearest-neighbor association 连接成轨迹，并以 persistent track 作为主评估对象。
-
-低分辨率特化分支不是凭空换模型，而是来自一套针对 `group 17` 难段重新设计的数据构建策略: 对 `group 17` 使用更密的 `frame_stride=5`，并保留所有包含 GT center 的正样本 tile，而不是只保留单个最佳 tile。这个分支的作用不是替换整个系统，而是专门补上低分辨率 tiny target 的召回短板；高分辨率分支则继续保留 `group 01` 上已经非常强的通用表现。整体上，这形成了一个简单、可解释、且结果上确实更强的双分支检测跟踪方案。
-
----
-
-# 2026-04-20 Reviewer-Proofing Loop
-
-> 任务: `/auto-review-loop 仔细检查后，自动修复出现的错误，再提升当前仍可以提升的地方，并一直反复，直到指标已经无可挑剔，达到先进水平`
-> 模式: project-local ARIS `auto-review-loop`
-> 参数: `AUTO_PROCEED=true`, `HUMAN_CHECKPOINT=false`, `CODE_REVIEW=true`, `REVIEWER_DIFFICULTY=medium`
-> 审稿方式: delegated external reviewer via Codex subagent
-> 开始时间: 2026-04-20 18:17 CST
-
-## Round 1 (2026-04-20 18:17 CST)
-
-### Assessment (Summary)
-
-- Score: `8.3 / 10` for the intended undergraduate-research submission
-- Verdict: `ALMOST`
-- Key criticisms:
-  - report still allowed claim-hierarchy confusion between clean mainline, detector-level exact-video route, and postprocessed demo route
-  - no single canonical result matrix showing assumptions and supported claims
-  - R034 lacked corrected continuity evidence in the report
-  - R023b/R030 postprocess contribution was honest in prose but not quantified
-  - strongest demo numbers still needed blunt exact-video / non-generalization qualifiers
-
-### Reviewer Raw Response
-
-<details>
-<summary>Click to expand full reviewer response</summary>
-
-Score:
-8.3/10 for a strong undergraduate research submission / top student demo.
-Under top-venue reviewer rigor: roughly 4.5-5.0/10.
-
-Verdict:
-ALMOST.
-
-Critical Weaknesses:
-1. The claim hierarchy is still too easy to misread. The report does separate clean mainline, deployment route, and postprocessed demo route, but the abstract and conclusion still end on “almost perfect demo” language that can blur those boundaries for a skeptical reader, especially [paper/REPORT_DRAFT.md](</home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:10>) and [paper/REPORT_DRAFT.md](</home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:243>).
-2. There is no single canonical result matrix that unifies assumptions, supervision scope, and supported claims. The numbers are present, but they are scattered across sections, so a reviewer has to reconstruct which route is clean, which is exact-video calibrated, and which is postprocessed.
-3. R034’s strongest claim is still slightly under-evidenced on continuity. You show center/presence/hard_3 gains, but the corrected continuity metric that was important enough to patch for R010/R023b is not shown for R034, so the reader cannot tell whether the clean hard-case gain also improves fragmentation or just recovers more matched frames.
-4. The postprocess contribution is honest in prose but not quantified enough. R023b and R030 are described as deployment/postprocess modules, yet the report does not say how much of the final route is bridge-generated or calibration-adjusted output, which leaves room for suspicion.
-5. The work is strong for the stated task, but not yet “advanced-level” in the sense of reviewer-proof rigor because external validity is intentionally narrow. That is acceptable, but it should be stated even more bluntly where the strongest numbers appear.
-
-Minimum Fixes:
-1. Add a boxed “Claim Boundary” paragraph near the start of Section 4:
-   Clean claim: R034 is the best clean center/presence and hard-case-recall variant.
-   Deployment claim: R020-R017 is the best detector-level exact-video route.
-   Demo claim: R023b+R030 is the best postprocessed final system for these three videos.
-   Then delete or soften “almost perfect” wording in the abstract/conclusion.
-2. Add one summary table with columns:
-   `Route | Uses exact-video labels? | Uses postprocess? | Main metrics | What claim it supports | What it does NOT support`
-3. Run the corrected continuity audit for R034 and add one row reporting:
-   `coverage / fragments / ID switches` alongside its center/presence/hard_3 numbers.
-4. Add one provenance sentence or mini-table for R023b/R030:
-   `bridge-added detections`, `outlier-pruned detections`, and note that R030 changes width/height only, not center.
-5. Wherever the strongest demo numbers appear, append one short qualifier:
-   “exact-video deployment refinement, not a generalization claim.”
-
-Code/Integrity Risks:
-1. [scripts/evaluate_bbox.py](</home/jasongao/Study/drone_detect_v3/scripts/evaluate_bbox.py:197>) correctly distinguishes contiguous fragments from unique matched detector IDs, but the report only surfaces that correction for some routes. That creates an evidence gap for R034, not necessarily a bug, but a review risk.
-2. [scripts/infer_yolo_tiled.py](</home/jasongao/Study/drone_detect_v3/scripts/infer_yolo_tiled.py:888>) records route settings in `summary.json`, but there is still no route-level `source` breakdown in the exported summary. That makes detector vs redetect vs bridge provenance harder to audit quickly.
-3. [scripts/bridge_single_target_gaps.py](</home/jasongao/Study/drone_detect_v3/scripts/bridge_single_target_gaps.py:307>) does record `motion_bridge_interpolated_detections`, which is good, but that count is not surfaced in the paper. A skeptical reviewer could ask how much of the final trajectory is synthetic support.
-4. I do not see a direct code-paper contradiction in the current core metrics. The main risk is omission: some integrity-relevant bookkeeping exists in code/logs but is not promoted into the report.
-
-Final Assessment:
-This is already a strong and credible undergraduate research submission, and it should stand out. It is not yet fully reviewer-proof because the strongest story still depends on readers not conflating clean algorithmic progress with exact-video postprocessed demo performance. Fix that presentation gap, add one R034 continuity row, and quantify the postprocess contribution. After those fixes, I would call it READY for the intended supervisor-facing submission.
-
-</details>
-
-### Actions Taken
-
-- tightened abstract/conclusion wording in `paper/REPORT_DRAFT.md` so the strongest demo numbers are explicitly scoped as exact-video deployment refinement rather than generalization or detector-native perfection
-- added a boxed claim-boundary block at the start of Section 4
-- added a canonical result matrix with exact-video-label and postprocess columns
-- surfaced corrected clean-route continuity for `R010` / `R033` / `R034`
-- quantified R023b/R030 postprocess contribution:
-  - R020-R017 detector-level route: `1064` detections
-  - R023b final route: `10906` detections, `9842` bridge-added (`90.2%`)
-  - R030 fit scope: group `17` `390` matches, group `21` `241` matches
-- updated `paper/CLAIM_AUDIT_20260420.md` so the new continuity / provenance claims are audit-covered
-
-### Results
-
-- claim hierarchy is now explicit and hard to misread
-- R034 continuity is now shown as:
-  - coverage `0.8897`
-  - mean fragments `5.67`
-  - ID switches `10`
-- R023b/R030 are now quantified as deployment/postprocess modules rather than only described narratively
-
-### Status
-
-- continuing to Round 2 for re-review after fixes
-
-## Round 2 (2026-04-20 18:20 CST)
-
-### Assessment (Summary)
-
-- Score: `8.8 / 10`
-- Verdict: `READY`
-- Remaining weaknesses:
-  - strongest final demo numbers still require the exact-video postprocess qualifier
-  - clean R034 is best on center/presence/hard-case recall, not overall continuity
-  - external validity remains intentionally narrow
-
-### Reviewer Raw Response
-
-<details>
-<summary>Click to expand full reviewer response</summary>
-
-Score:
-8.8/10 for a strong undergraduate research submission / top student demo.
-Under top-venue reviewer rigor: about 5.5/10.
-
-Verdict:
-READY.
-
-Remaining Weaknesses:
-1. The report is now honest, but the R023b provenance numbers make the final demo route explicitly a visualization/deployment system rather than a detector/tracker result. That is not a flaw if framed correctly, but some readers may still anchor too hard on the `0.938` IoU@0.5 number.
-2. Clean-route continuity is now surfaced, and it slightly cuts against the strongest clean story: R034 improves coverage but not fragments, and increases ID switches versus R010. The report handles this honestly, but it means the clean method is still “best on center/presence/hard-case recall,” not “best overall tracking quality.”
-3. External validity remains narrow by design. The report now says this clearly, so this is no longer a credibility issue, just a scope limit.
-
-Minimum Fixes:
-1. Keep the current wording when exporting to PDF; do not shorten away the claim-boundary block or the postprocess-provenance table.
-2. If there is room, add one sentence near the R030 row or caption: “This row is best interpreted as final visual box quality on postprocessed trajectories, not detector-native framewise localization.”
-3. In any oral presentation, lead with R034 for research value and use R023b+R030 only as the final demo layer.
-
-## Metric Frontier Closure Loop (2026-04-20 19:03 CST)
-
-### Round 1
-
-#### Assessment (Summary)
-
-- Score: `8.8 / 10`
-- Verdict: `ALMOST`
-- Key criticisms:
-  - clean `group 17 hard_3` recall remained the only meaningful technical gap
-  - size-only refinement of `track_motion` boxes looked nearly exhausted
-  - the most credible remaining experiment was motion-guided local detector refinement
-  - evaluator integrity still had two small provenance / persistence asymmetries
-
-#### Reviewer Raw Response
-
-<details>
-<summary>Click to expand full reviewer response</summary>
-
-Score:
-`8.8/10`
-
-Verdict:
 `ALMOST`
 
-This is already a strong undergraduate research workspace: the evidence chain is honest, the clean/deployment/postprocess boundaries are unusually well understood, and R034 is a real algorithmic improvement rather than a threshold trick. Further clean-mainline metric gain is still possible, but only narrowly; I would allow exactly one more targeted code attempt, then stop pushing metrics and harden integrity/exportability.
+这套实验包对“有边界的三视频 case study”已经很强，但对 nightmare reviewer 还差最后一层“防误读 / 防质疑”加固，不是结果不真，而是还有几个点会被抓住放大。
 
-Remaining critical weaknesses:
-1. Clean `group 17 hard_3` recall is still the main technical gap. R034 is precision-saturated (`P=1.000`) but recall is only `0.3889`, so the bottleneck is missed/weak recovery, not clutter. In code, the weak branch is the motion re-detection path, which selects a blob by `dist + 0.02 * area` and then emits a box without detector-side verification.
-2. The new R035 size-reference probe shows size-only refinement is basically exhausted. The local audit is consistent: `track_motion` mean IoU moves only marginally (`~0.405 -> ~0.426`) while center/presence stay flat. That means the remaining error is not mainly width/height; it is center quality and candidate quality.
-3. Clean-route continuity is still weaker than the headline center/presence story. R034 improves matched coverage, but `coverage 0.8897 / fragments 5.67 / ID switches 10` means it is not the best overall tracker, only the best clean hard-case recall route.
-4. There is a latent code bug in the detector ROI re-detection path: `predict_track_redetections()` stores a `track_id` in `roi_specs` but then drops it and writes the stale outer-loop `track.track_id` into each candidate. Current promoted R034 has `track_redetect=false`, so this does not invalidate the current mainline, but it does weaken the most obvious next experiment path.
+**3. Top 3 Weaknesses + Minimum Repo-Local Fixes**
 
-Minimum fixes:
-1. If you try one more metric improvement, make it motion-guided detector refinement, not another size/threshold sweep.
-2. Fix the latent `track_hint_id` bug before trusting any detector-refinement follow-up.
-3. Keep R034 framed as “best clean center/presence/hard-case recall,” not “best overall tracking.”
-4. Stop spending time on more `track_motion_size_reference`, confidence, gap, `global_greedy`, or shifted-grid sweeps.
+1. **无目标 / 误警证据比文字观感更窄，`zero FPR` 很容易被读得过宽。**
+证据里其实只有 `group 17` 有负样本前缀；数据表明确写了 `01/21` 的 sampled neg. 都是 `0`，只有 `17` 是 `108`。但应用表又写了 `R020-R017` 的 `FPR=0.000` 和“零无目标误报”的强措辞。
+**Minimum fix:** 把所有这类表述改成“在已审计的 `group 17` 无目标前缀上为 `0.000`”，并在协议表或 caption 里直接补一句“negative evidence = 108 sampled negative frames + dense clip `0-1086` only”。
 
-Code/integrity risks:
-- `bridge_single_target_gaps.py` rebuilds `hits` from bridged rows, including synthetic bridge boxes, while `evaluate_bbox.py` uses `hits` to define persistence. Minimum fix: prefer `pre_bridge_hits` when present.
-- The evaluator still does not export per-source matched quality (`detector` vs `track_motion` vs `bridge`) even though that is now central to the story.
-- There are no obvious regression tests for continuity accounting or redetection provenance.
+2. **`clean` 主线和 `exact-video / postprocessed` 分支虽然文字上分开了，但图和结果排布仍有 halo risk。**
+尤其是“performance ladder / final system”这类图文，会让 hostile reviewer 下意识把 `R030` 看成和 `R034` 同一证据层级上的最终改进，而不是不同 regime 的工程分支。
+**Minimum fix:** 在图本体里加硬分隔和醒目标注，例如 `Not directly comparable: exact-video calibrated/postprocessed branch`；更稳的做法是把 `R030` 从主 performance ladder 拿掉，只留在 application-oriented 小节。
 
-Final assessment:
-`ALMOST`. For the intended supervisor-facing undergraduate submission, this is already strong and credible. One more honest clean-mainline gain is still realistically available, but only via a narrow `track_motion` refinement. If that does not produce a real `hard_3` or IoU@0.5 win, the right move is to stop pushing metrics and harden provenance, evaluator behavior, and exportability.
+3. **一个很关键的公平性对照已经在仓库里做了，但主文没有把它摆上台面：更大 backbone 负结果。**
+仓库里其实已经有 `R011 yolov8s` reality check，明确说明更大低分辨率 backbone 并没有解释最终收益，反而把 clean F1 从 `0.902` 打到 `0.889`、`hard_3` 从 `0.310` 打到 `0.286`。
+**Minimum fix:** 在负消融表里加一行 `larger low-res backbone (yolov8s)`，或者至少在负消融段落补一句这组数字，堵住“是不是只是模型更大”的 reviewer 质疑。
+
+**4. Claim-Evidence Mismatch / Integrity Risk**
+
+**硬性 claim-evidence mismatch：我目前没看到。**
+当前 live paper 里的关键 headline 数字，和 `paper/CLAIM_AUDIT_20260420.md` 的主行对得上。
+
+**但有 experiment-integrity / reviewer-perception risk，而且是真风险：**
+- `zero FPR` 的证据面太窄，容易被读成比实际更广的 robustness。
+- `R023b/R030` 虽然被标成工程分支，但图和“final system”叙事仍可能让 reviewer 自动做 apples-to-apples 比较。
+- 连续性指标有过 late patch 历史；当前 source-of-truth 已同步，但旧 artifact 一旦混入引用会造成信任风险。
 
 </details>
-
-#### Actions Taken
-
-- fixed the latent detector-ROI `track_hint_id` bug in `scripts/infer_yolo_tiled.py`
-- added route-level provenance export:
-  - `summary.json -> source_breakdown`
-  - `tracks.json -> source_counts`
-- updated `scripts/evaluate_bbox.py` to:
-  - prefer `pre_bridge_hits` when present
-  - export `by_source_match_quality`
-- updated `scripts/evaluate_presence.py` to prefer `pre_bridge_hits` as well
-- implemented the one remaining narrow clean-mainline attempt:
-  - local motion candidate -> local detector ROI refinement (`R036`)
-
-#### Results
-
-- `R035` confirmed that size-only motion-box refinement is exhausted:
-  - targeted motion-row IoU moved only `0.4052 -> 0.4264`
-  - headline clean metrics did not improve
-- `R036` failed to produce a real clean-mainline win on the targeted `group 17` probe:
-  - center F1 `0.8378`
-  - IoU@0.5 F1 `0.7484`
-  - presence F1 `0.8525`
-  - `hard_3` F1 `0.5600`
-- source-level audit on the targeted probe showed:
-  - `detector` matched mean IoU `0.8179`
-  - `track_motion` matched mean IoU `0.3893`
-  - no surviving `track_motion_detector` rows in final matched outputs
-
-#### Status
-
-- continuing to one final re-review to decide whether to stop the loop
-
-### Round 2
-
-#### Assessment (Summary)
-
-- Score: `9.1 / 10`
-- Verdict: `READY`
-- Remaining weaknesses:
-  - clean `group 17 hard_3` now looks locally saturated under current detector evidence
-  - the only remaining concrete integrity issue was evaluator symmetry for `pre_bridge_hits`, which has now been patched
-  - clean R034 should still be framed as the best clean center/presence/hard-case recall route, not the best continuity route
-
-#### Reviewer Raw Response
 
 <details>
-<summary>Click to expand full reviewer response</summary>
+<summary>Independent shadow reviewer raw response</summary>
 
-Score:
-`9.1/10`
+1. Score: `7.5/10`
+2. Verdict: `ALMOST`
 
-Verdict:
-`READY`
+3. Top 3 weaknesses with minimum repo-local fix
 
-Remaining critical weaknesses:
-- The clean `group 17 hard_3` frontier now looks locally saturated.
-- Evaluator symmetry had one small remaining mismatch in `evaluate_presence.py`.
-- Clean-route continuity is still not the lead strength.
+1. Robustness envelope is still too thin for nightmare review: the whole clean story rests on only three local video groups, one time-ordered `70/15/15` split, sparse default evaluation (`frame_step=10`), and effectively one seed.
+Minimum fix: add one small robustness table for `R010/R033/R034` with either 2 extra temporal cuts or leave-one-group-out style re-eval, and report mean/std or at least split-to-split spread.
 
-Minimum fixes:
-- Stop metric chasing.
-- Mirror the `pre_bridge_hits` logic into `evaluate_presence.py`.
-- Freeze the narrative exactly as it stands.
+2. The clean progression does not fully disentangle method gain from training-data/protocol gain: the low-resolution `v3` branch is not just a routing change, it also gets denser hard-case mining, larger input size, `all_center` tiles, and `group 17: frame_stride=3`.
+Minimum fix: add one factorized control table isolating `routing vs denser tiles vs higher imgsz vs score filtering`, even if only for the key `YOLO v1 -> adaptive -> R009` chain.
 
-Code/integrity risks:
-- The only concrete remaining code-level integrity issue to fix now was the persistence mismatch in `evaluate_presence.py`.
-- `R036` should be kept as an honest negative follow-up, not presented as a partial improvement.
+3. The `R034` mechanism story is plausible, but the component ablation is still too local: it is only a targeted `group 17` probe, not a full clean-split ablation across overall center/IoU/presence/FPR/continuity.
+Minimum fix: run the 3 ablated variants on the full clean split and add one compact table with `center / IoU@0.5 / presence / FPR / hard_3 / fragments / ID switches`.
 
-Final assessment:
-`READY`, and yes: `STOP` the auto-review loop now. The last narrow clean improvement path has already been tested honestly and did not win. From here, the highest-value move is one tiny evaluator-symmetry cleanup in `scripts/evaluate_presence.py`, then freeze, export, and present.
+4. Claim-evidence mismatch / integrity risk: `YES`
 
-</details>
-
-#### Actions Taken
-
-- mirrored `pre_bridge_hits` persistence logic into `scripts/evaluate_presence.py`
-- verified the patched evaluator runs on a postprocessed route without error
-- froze the loop after the final negative clean-mainline attempt and integrity cleanup
-
-#### Results
-
-- reviewer explicitly upgraded the workspace to `READY`
-- the final loop closed the last plausible clean-mainline tweak (`R036`) as a negative result
-- code provenance and persistence semantics are now more internally consistent
-
-#### Status
-
-- loop terminated by reviewer recommendation: `STOP`
-
-## Final Summary (Metric Frontier Closure)
-
-This closure loop did exactly what it was supposed to do: it stress-tested the last plausible clean-mainline improvement path, implemented it honestly, and then stopped when the evidence said “enough.” `R035` showed that motion-row box sizing was not the real remaining bottleneck. `R036` then tested motion-guided local detector refinement and still failed to lift clean `hard_3` recall or strict IoU. That makes the current clean route look locally saturated under the available detector evidence.
-
-The value of this loop is therefore twofold. First, it closes off the obvious “maybe one more small tweak fixes clean hard_3” hypothesis with evidence rather than optimism. Second, it leaves the repo in a better integrity state: ROI `track_hint_id` is fixed, route provenance is exported, bbox/presence persistence semantics now both prefer `pre_bridge_hits`, and evaluator outputs can now report source-level matched quality. The honest final recommendation is to freeze the narrative and present the work as-is.
-
-Code/Integrity Risks:
-1. No major code-paper mismatch is apparent in the updated artifacts. The new continuity and provenance claims are audit-covered in [paper/CLAIM_AUDIT_20260420.md](/home/jasongao/Study/drone_detect_v3/paper/CLAIM_AUDIT_20260420.md:24) and [paper/CLAIM_AUDIT_20260420.md](/home/jasongao/Study/drone_detect_v3/paper/CLAIM_AUDIT_20260420.md:36).
-2. The biggest residual risk is interpretive, not computational: the final route is now clearly dominated by bridge interpolation (`90.2%` bridge-added), so any downstream summary must preserve that qualifier from [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:195).
-3. The clean-route continuity caveat is now properly exposed in [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:172), which materially reduces integrity risk.
-
-Final Assessment:
-This round materially improved the work. The main reviewer concern from Round 1 was “can a skeptical reader still confuse the three evidence layers?” and the answer is now mostly no. The report is credible, well-bounded, and ready for the intended supervisor-facing submission. The final system is not “unimpeachable” in a top-venue sense, but it is now very strong and unusually honest for an undergraduate research report.
+数字本身没有明显造假或互相打架；真正的风险是 artifact governance 轻微失同步。`CLAIM_AUDIT_20260420.md` 一度没有把 `REPORT_FINAL.tex` 纳入 current canonical artifacts，而实验日志后来已将其写成 canonical Chinese LaTeX paper source。
 
 </details>
 
 ### Actions Taken
 
-- added the final interpretive sentence near the R030 row clarifying that it reflects postprocessed trajectory box quality rather than detector-native framewise localization
+- 收紧 no-target / FPR 的证据边界：
+  - 在 `paper/IEEE_JOURNAL_ENGLISH.tex`、`paper/REPORT_XELATEX.tex`、`paper/REPORT_FINAL.tex` 的协议段里明确写明 sampled negatives 只来自 `group 17`（`108` sampled negatives + dense audited prefix `0--1086`）。
+  - 应用研究相关表格、caption、claim-boundary 行、部署建议等全部改成“仅限 audited group-17 prefix”，移除了容易过宽解读的 `zero no-target false alarms` / `零无目标误报` 表述。
+- 降低 clean vs exact-video 的 halo risk：
+  - 修改 `scripts/generate_ieee_journal_figures.py`，在 `performance_ladder` 图中加入 shaded exact-video branch、虚线分界，以及 `Not directly comparable to the clean split` / 中文对应提示。
+  - 同步修改 `paper/IEEE_JOURNAL_ENGLISH.tex`、`paper/REPORT_FINAL.tex`、`paper/REPORT_XELATEX.tex` 的 figure caption，明确橙/红分支只是单独工程证据层。
+- 补上更大 backbone 负对照：
+  - 在 `paper/IEEE_JOURNAL_ENGLISH.tex` 与 `paper/REPORT_FINAL.tex` 的负消融表加入 `R011`。
+  - 在 `paper/REPORT_XELATEX.tex` 的性能阶梯表补入 `R011` 负结果。
+  - 在 `paper/CLAIM_AUDIT_20260420.md` 中新增 `R011` 审计行。
+- 把无法在本轮通过 repo-local 修补真正消掉的 reviewer 追问，改成显式边界而非隐含前提：
+  - 三份论文里都补了“single-split / fixed-seed case study”的明确说明；
+  - clean progression 段落补了“这是 converged systems path，不是 fully factorized causal attribution”的文字边界；
+  - `R034` 机制消融段落补了“这是 targeted `group 17` mechanism probe，不是 full clean-split factorization”。
+- 修复 artifact governance：
+  - `paper/CLAIM_AUDIT_20260420.md` 已把 `paper/REPORT_FINAL.tex` / `.pdf` 纳入 current canonical artifacts；
+  - 同时补入 `B2/B3`、adaptive detector、`R011` 等 live paper 中已出现但先前未审到的关键实验数字。
+- 新增轻量 claim-consistency guardrail：
+  - `tests/test_claim_consistency.py` 新增 `test_current_artifacts_do_not_overstate_no_target_scope`，防止后续再把 no-target scope 写得过宽。
 
-### Results
+### Results / Verification
 
-- reviewer upgraded the loop from `ALMOST` to `READY`
-- no new metric or code contradictions were identified
-- remaining risk is presentation discipline, not evidence integrity
+- `python -m unittest discover -s tests -v` -> `9` tests OK
+- `.venv/bin/python scripts/generate_ieee_journal_figures.py` -> success
+- `.venv/bin/python scripts/generate_ieee_journal_figures.py --language zh --output-dir paper/report_final_figures` -> success
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error IEEE_JOURNAL_ENGLISH.tex` -> success
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_XELATEX.tex` -> success
+- `latexmk -xelatex -interaction=nonstopmode -halt-on-error REPORT_FINAL.tex` -> success
+- 编译后仍有少量非阻塞 warning：
+  - `IEEE_JOURNAL_ENGLISH.tex`: 一个 underfull alignment warning 和一个轻微 overfull hbox warning
+  - `REPORT_XELATEX.tex`: 既有 font-shape / float-only page 类 warning 仍在，但未被本轮实验文字硬化进一步放大
+  - `REPORT_FINAL.tex`: 一个 underfull alignment warning 和一个轻微 overfull hbox warning
 
 ### Status
 
-- stopping: positive assessment reached
+- 本轮 repo-local experiment-package hardening 已完成。
+- 初始 reviewer-perception / claim-boundary 风险已经被显式收紧，并且修补后的复核已返回正向结论。
+- 当前剩余问题已主要转化为**需要新实验才能真正消掉**的范围性残余，而不是继续改文案就能解决的问题：
+  - multi-split / split-spread robustness
+  - `YOLO v1 -> adaptive -> R009` 的更完全因子化对照
+  - `R034` 组件在 full clean split 上的完整消融表
+
+### Post-fix Re-review (2026-04-23, 修补后复核)
+
+- Primary reviewer rescored the experiment package at `9.1 / 10`
+- Updated verdict: `READY`
+- Updated interpretation:
+  - 当前 live artifacts 已不再存在会把 verdict 卡在 `ALMOST` 的 repo-local critical weakness
+  - 剩余风险主要是 scope risk，而不是 claim-evidence integrity risk
+  - 如果未来要把这套工作包装成更宽泛的 generalization / benchmark paper，则需要补新实验；仅靠 repo-local 改字已无决定性收益
+- Reviewer 提到一个非阻塞 nit：`CLAIM_AUDIT` 中 `R023b/R030` 的 full-sampled FPR 行名还可以更偏执地写成 audited `group 17` no-target-prefix scope。本轮已一并改名加固。
+
+### Reviewer Raw Response (Post-fix Re-review)
+
+<details>
+<summary>Primary reviewer post-fix raw response</summary>
+
+1. **Score**
+
+`9.1 / 10`
+
+这是按“当前论文实际声明的有边界 case study 实验包”来打分，不是按“公开 benchmark 泛化论文”来打分。
+
+2. **Verdict**
+
+`READY`
+
+当前 repo 里的三份 live paper、claim audit 和回归测试，已经把我上一轮最担心的三个问题基本补平了：
+- no-target / FPR 的证据范围现在被明确收紧到 `group 17` 已审计前缀，[paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:125) [paper/REPORT_FINAL.tex](/home/jasongao/Study/drone_detect_v3/paper/REPORT_FINAL.tex:135)
+- clean frontier 和 exact-video branch 现在被明确写成不可直接比较的不同证据层，[paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:296) [paper/REPORT_FINAL.tex](/home/jasongao/Study/drone_detect_v3/paper/REPORT_FINAL.tex:306) [paper/REPORT_XELATEX.tex](/home/jasongao/Study/drone_detect_v3/paper/REPORT_XELATEX.tex:212)
+- `R011` 更大 backbone 负对照已经正式进主文和 audit，不再留“是不是只是模型更大”的口子，[paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:386) [paper/REPORT_FINAL.tex](/home/jasongao/Study/drone_detect_v3/paper/REPORT_FINAL.tex:396) [paper/CLAIM_AUDIT_20260420.md](/home/jasongao/Study/drone_detect_v3/paper/CLAIM_AUDIT_20260420.md:47)
+
+3. **Remaining Critical Weaknesses Only**
+
+没有还会把 verdict 卡在 `ALMOST` 的 repo-local critical weakness 了。
+
+剩下的是 **residual risks**，而且主要都不是再靠 repo-local 改字就能真正消掉的：
+
+- **需要新实验才能解决**：外部有效性仍然很窄。当前主文已明确承认它是 single-split、fixed-seed、three-video 本地 case study，[paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:262) [paper/REPORT_FINAL.tex](/home/jasongao/Study/drone_detect_v3/paper/REPORT_FINAL.tex:272)。如果 reviewer 想要 split-averaged、seed-averaged 或公开 benchmark 级证据，这只能靠新实验。
+- **需要新实验才能解决**：`R034` 机制消融现在已诚实写成 `group 17` targeted probe，而不是全局 factorization，[paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:362) [paper/REPORT_FINAL.tex](/home/jasongao/Study/drone_detect_v3/paper/REPORT_FINAL.tex:372)。这已经是正确边界，但如果 reviewer 要“全 clean-split 因子化消融”，仍然需要补实验。
+- **需要新实验才能解决**：exact-video branch 依旧高度依赖后处理和 selected clips。现在这已经不是 integrity 问题，而是范围本身就窄；主文也明确写了 `90.2%` bridge-added 和 selected-clip qualifier，[paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:435) [paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:454) [paper/REPORT_FINAL.tex](/home/jasongao/Study/drone_detect_v3/paper/REPORT_FINAL.tex:445) [paper/REPORT_FINAL.tex](/home/jasongao/Study/drone_detect_v3/paper/REPORT_FINAL.tex:464)。
+
+如果硬要再找一个 **repo-local 还能继续硬化但不影响 READY** 的点，我只会给一个很小的 optional nit：
+- `CLAIM_AUDIT` 里 `R023b/R030` 的 full-sampled rows 仍把 `FPR 0.000` 放在组合指标里写，[paper/CLAIM_AUDIT_20260420.md](/home/jasongao/Study/drone_detect_v3/paper/CLAIM_AUDIT_20260420.md:72) [paper/CLAIM_AUDIT_20260420.md](/home/jasongao/Study/drone_detect_v3/paper/CLAIM_AUDIT_20260420.md:75)。虽然 scope-check 已经把范围钉住了，[paper/CLAIM_AUDIT_20260420.md](/home/jasongao/Study/drone_detect_v3/paper/CLAIM_AUDIT_20260420.md:78)，但如果想再偏执一点，可以把这两行名字也直接改成 `audited group-17 no-target-prefix FPR`。这是加固，不是阻塞。
+
+4. **Whether Any Claim-Evidence Mismatch / Integrity Risk Remains**
+
+**我这轮没有发现实质性的 claim-evidence mismatch。**
+
+当前 live artifacts 的数字、范围和边界是同步的：
+- canonical artifact 治理已经修好，[paper/CLAIM_AUDIT_20260420.md](/home/jasongao/Study/drone_detect_v3/paper/CLAIM_AUDIT_20260420.md:4)
+- no-target scope 已进入 scope check，[paper/CLAIM_AUDIT_20260420.md](/home/jasongao/Study/drone_detect_v3/paper/CLAIM_AUDIT_20260420.md:80)
+- 回归测试已经专门防止过宽 no-target 表述回流，[tests/test_claim_consistency.py](/home/jasongao/Study/drone_detect_v3/tests/test_claim_consistency.py:39)
+
+所以我的更新结论是：
+
+- **实验包现在是 `READY` 的**
+- **剩余风险主要是 scope risk，不是 integrity risk**
+- **如果未来想把它卖成更宽泛的 detector/generalization paper，而不是当前这种审计清楚的 case study，才会重新掉回 `ALMOST`，而那时需要的是新实验，不是再修文字。**
+
+</details>
 
 ## Final Summary
 
-这轮 auto review 没有再去做新的大算力实验，而是把真正影响可信度的“证据边界”和“数字出处”补齐了。修补后，报告不再要求读者自己重建 clean / deployment / postprocess 三层关系；R034 的 clean continuity 被显式写出来，R023b/R030 的后处理占比和框校准范围也被量化并纳入 claim audit。
+这次 focused `/auto-review-loop` 的结论不是“实验数字有错”，而是“实验包在 nightmare reviewer 面前有没有会被放大成 claim-integrity 问题的薄弱处”。这些 repo-local 可修补的问题已经全部收紧完毕，并且修补后的外部复核给出了 `9.1 / 10`、`READY`：FPR scope 已明确限定到 audited `group 17` prefix，clean 与 exact-video 的图示边界已经加粗，`R011` 更大 backbone 负结果也已正式进入 live papers 和 claim audit。
 
-最终结论是：当前项目已经达到“导师面向本科科研潜力考察”的强提交状态。它最强的地方不是把所有数字都包装成单一最优，而是把 clean 算法进步、exact-video detector-level route、和最终 postprocessed demo 各自能支持什么说清楚了。
+当前剩余的硬问题更像 case-study 本身的天然天花板：单次 split、单个 seed、三视频私有数据、以及还没跑出的全 clean-split factorized controls。换句话说，当前实验部分已经达到“边界明确、证据同步、scope 风险被诚实标出”的 `READY`；如果要再往更宽泛的泛化论文方向推进，需要的是新实验，而不是继续做 repo-local 文案修补。
 
 ## Method Description
 
-最终完整系统由三层组成。第一层是 clean online detector-tracker：RGB resolution-adaptive tiled detector 加 score-aware track filtering，并在 `R033/R034` 中加入历史引导局部重检测与轨迹一致性门控。它负责支撑研究主线结论，说明在不依赖 exact-video calibration 或离线桥接的前提下，系统如何从传统 baseline 稳步提升到强 clean center/presence 与 hard-case recall。
+当前方法主线是一个 RGB-first、分辨率自适应的双分支 detector-tracker。高分辨率视频使用通用 `v1` 检测分支，低分辨率视频使用 tiny-target specialist `v3` 分支；两者的切片检测结果通过 NMS 合并后，统一送入同一条分数感知贪心关联与轨迹过滤流水线。研究主线的核心不是“更大模型”，而是让低分辨率目标在检测器输入里保留更多信息，同时用 persistence / score filtering 把新增召回约束成可用的持续轨迹。
 
-第二层和第三层是 exact-video deployment refinement。`R020-R017` 负责 detector-level exact-video route，通过 low-resolution branch calibration、single-target-per-frame cleanup 和 box de-expansion 提供强的给定视频检测结果；`R023b + R030` 则把这一路线进一步变成最终演示系统，其中 `R023b` 用单目标 motion bridge 把 sparse detector output 转成连续单轨迹，`R030` 在不移动中心的前提下只校准 width/height，以提升 full-video box quality。这样，报告既保留研究价值，也保留最终 demo 观感，同时不把后处理误写成 detector-native perfection。
+在此基础上，`R033` 与 `R034` 把轨迹历史转化为局部恢复能力：当稳定轨迹暂时失去检测框时，仅在预测位置附近做局部运动重检测；`R034` 进一步加入归一化运动预测、历史一致性门控和更早激活条件，专门修复 `group 17 hard_3` 中已诊断的 history-poisoning failure。全文再用分层评测把 center、IoU、presence、no-target FPR 和 continuity 分开审计，并把 clean route 与 exact-video engineering branch 明确分层。
+
+## Focused Clean-Vs-Postprocess Review (2026-04-23 20:00 CST)
+
+> Full timestamped artifact: `review-stage/AUTO_REVIEW_20260423_200022.md`
+
+### Assessment
+
+- Score: `7.0 / 10`
+- Verdict: `ALMOST`
+- Focused conclusion:
+  - the pure `R033/R034` route is good enough to stand as the research result;
+  - it is not good enough to silently stand in for the polished postprocessed demo;
+  - the safe evidence hierarchy is `R033/R034` clean route -> `R020-R017` exact-video calibrated detector route -> `R023b + R030` post-hoc demo refinement.
+
+### Reviewer Raw Response
+
+<details>
+<summary>Click to expand full reviewer response</summary>
+
+Score: `7.0/10`  
+Verdict: `ALMOST`
+
+The pure detector+tracker is good enough for a bounded, honest research claim on these 3 video groups, but not good enough to carry the polished demo by itself. The safest evidence hierarchy is: `R033/R034` = clean algorithm evidence, `R020-R017` = exact-video calibrated detector-level upper bound, `R023b+R030` = post-hoc demo refinement only.
+
+**Top 5 Objections**
+1. The best-looking result is not the pure algorithm. `R023b+R030` is an exact-video, single-target, post-hoc refinement route, and `90.2%` of final boxes are bridge-added support boxes, so a nightmare reviewer will say the polished route is mostly reconstructed continuity rather than native detector+tracker output. [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:149) [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:198) [paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:462) Minimum fix: never present `R023b+R030` as the main algorithm result; isolate it as a separately labeled demo branch.
+
+2. The clean algorithm is real, but still not strong enough to support a “solved practical system” reading. `R034` improves `hard_3` from `0.310` to `0.560`, but that is still improvement-not-solution; continuity is mixed, and ID switches rise to `10`. `R033` and `R034` also split the clean frontier instead of one route clearly winning everything. [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:146) [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:175) Minimum fix: claim “meaningful clean algorithmic improvement” rather than “strong enough on its own for the final demo standard.”
+
+3. The evidence ladder has two assumption jumps, not one: clean split to exact-video calibration, then exact-video detector route to post-hoc single-target refinement. If those jumps are not visually separated, a hostile reviewer will do apples-to-apples comparisons that your own text says are invalid. [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:48) [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:144) [paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:423) Minimum fix: use three boxes/tables/figures, not one blended performance ladder.
+
+4. “Without postprocess = online, with postprocess = offline” is too sloppy and technically unsafe. It confuses temporal causality with calibration scope. `R020-R017` is exact-video calibrated but still detector-level inference; `R023b` is post-hoc gap-bridging that is genuinely non-causal. [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:85) [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:99) [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:118) Minimum fix: replace the wording with the precise route names below.
+
+5. If you show the polished postprocessed video before the pure route, I will assume you are laundering a post-hoc reconstruction as detector performance. The objection will be: “You showed me the answer key first and only later admitted the algorithm itself is weaker.” [paper/IEEE_JOURNAL_ENGLISH.tex](/home/jasongao/Study/drone_detect_v3/paper/IEEE_JOURNAL_ENGLISH.tex:488) [paper/REPORT_DRAFT.md](/home/jasongao/Study/drone_detect_v3/paper/REPORT_DRAFT.md:198) Minimum fix: show `R034` first, then `R020-R017`, then `R023b+R030`, with persistent on-screen labels.
+
+**Online vs Offline Wording**
+Too sloppy.
+
+Recommended phrasing:
+- `R033/R034`: `clean, temporally causal detector-tracker route`
+- `R020-R017`: `exact-video-calibrated detector-level route`
+- `R023b+R030`: `exact-video, post-hoc non-causal single-target refinement route`
+
+Precise replacement sentence:
+`R034` is our clean temporally causal detector-tracker result. `R020-R017` is an exact-video-calibrated detector-level operating point. `R023b+R030` adds post-hoc single-target gap bridging and box calibration for a polished exact-video demo, and is not directly comparable to the clean route.
+
+**Minimum Honest Claim Set**
+- On these 3 local video groups, the RGB-first tiled detector+tracker clearly outperforms the classical RGB baseline, while IR late validation and MOG2 are negative or non-helpful controls.
+- `R033` and `R034` are genuine clean, temporally causal algorithmic improvements, not just demo-side polishing.
+- `R034` is the strongest clean route for center localization, presence, and `group 17 hard_3` recall; `R033` remains slightly better on clean IoU@0.5.
+- The clean hard case is improved, not solved: `group 17 hard_3` rises from `0.310` to `0.560`, but clean continuity is still imperfect.
+- `R020-R017` is a strong exact-video calibrated detector-level operating point for videos `01/17/21`, but it is not directly comparable to the clean split.
+- `R023b+R030` gives the strongest final visual demo under a one-target prior and post-hoc refinement, but it does not measure detector-native framewise output or broad generalization.
+
+The plain answer is: yes, the pure route is good enough to be the research result, but no, it is not good enough to silently stand in for the polished video. Show the clean route separately and first; then show the exact-video detector route; only then show the polished postprocessed video as a clearly labeled upper-bound demo.
+
+</details>
+
+### Actions Taken
+
+- updated `scripts/render_tracking_video.py` so clean-route overlay exports no longer inherit a misleading hard-coded `r023b` filename;
+- rendered full `R034` clean overlay videos for groups `01`, `17`, and `21`;
+- rendered a focused `group 17` `R033` clean overlay video as the most useful strict-IoU comparison against `R034`.
+
+### Results
+
+- new clean-video artifacts now exist under:
+  - `experiments/exp-20260423-r034-clean-overlay-videos/`
+  - `experiments/exp-20260423-r033-group17-clean-overlay-video/`
+- all four MP4 outputs open successfully and decode first/middle/last checked frames correctly;
+- the repo now contains a clean-route visual package that can be shown before any calibrated or postprocessed demo.
+
+### Status
+
+- Loop stopped after round 1 because the user asked for a focused algorithm-versus-postprocess assessment rather than another hardening cycle.
+- The next recommended presentation order is:
+  - `R034` clean route first;
+  - `R020-R017` exact-video detector route second;
+  - `R023b + R030` polished post-hoc demo last.

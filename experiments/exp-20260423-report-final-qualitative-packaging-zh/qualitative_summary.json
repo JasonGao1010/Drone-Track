@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "g01_clear_stable",
+    "group": "01",
+    "frame": 50,
+    "time_sec": 2.0,
+    "title": "组 01 清晰片段",
+    "caption": "清晰高分辨率场景：切片检测路线较稳定，而 B1 仍会产生杂波框。",
+    "output": "experiments/exp-20260423-report-final-qualitative-packaging-zh/g01_clear_stable.png",
+    "gt_boxes": 1,
+    "crop": [
+      671,
+      196,
+      1667,
+      1192
+    ],
+    "detections": {
+      "B1 RGB 运动": 2,
+      "YOLOv1 切片": 1,
+      "研究主线 R010": 1,
+      "R020-R017 演示": 1
+    }
+  },
+  {
+    "slug": "g17_no_target_fp",
+    "group": "17",
+    "frame": 600,
+    "time_sec": 24.0,
+    "title": "组 17 无目标区间",
+    "caption": "无目标区间：传统运动基线会对背景运动触发误检，而检测器路线保持安静。",
+    "output": "experiments/exp-20260423-report-final-qualitative-packaging-zh/g17_no_target_fp.png",
+    "gt_boxes": 0,
+    "crop": [
+      490,
+      360,
+      850,
+      720
+    ],
+    "detections": {
+      "B1 RGB 运动": 8,
+      "YOLOv1 切片": 0,
+      "研究主线 R010": 0,
+      "R020-R017 演示": 0
+    }
+  },
+  {
+    "slug": "g17_hard3_recovery",
+    "group": "17",
+    "frame": 3890,
+    "time_sec": 155.6,
+    "title": "组 17 hard_3 极小目标",
+    "caption": "最困难的低分辨率片段：R020-R017 恢复了时间切分研究路线漏掉的极小目标。",
+    "output": "experiments/exp-20260423-report-final-qualitative-packaging-zh/g17_hard3_recovery.png",
+    "gt_boxes": 1,
+    "crop": [
+      367,
+      173,
+      727,
+      533
+    ],
+    "detections": {
+      "B1 RGB 运动": 0,
+      "YOLOv1 切片": 0,
+      "研究主线 R010": 0,
+      "R020-R017 演示": 1
+    }
+  },
+  {
+    "slug": "g21_difficult_background",
+    "group": "21",
+    "frame": 1280,
+    "time_sec": 51.2,
+    "title": "组 21 困难背景",
+    "caption": "复杂背景区间：自适应/部署路线在早期基线失效时仍能保持目标定位。",
+    "output": "experiments/exp-20260423-report-final-qualitative-packaging-zh/g21_difficult_background.png",
+    "gt_boxes": 1,
+    "crop": [
+      449,
+      170,
+      809,
+      530
+    ],
+    "detections": {
+      "B1 RGB 运动": 0,
+      "YOLOv1 切片": 0,
+      "研究主线 R010": 1,
+      "R020-R017 演示": 1
+    }
+  },
+  {
+    "slug": "g01_remaining_failure",
+    "group": "01",
+    "frame": 3700,
+    "time_sec": 148.0,
+    "title": "残余失败案例",
+    "caption": "保留的真实失败：在一个后段高分辨率帧上，所有比较路线都漏掉了标注目标。",
+    "output": "experiments/exp-20260423-report-final-qualitative-packaging-zh/g01_remaining_failure.png",
+    "gt_boxes": 1,
+    "crop": [
+      1108,
+      506,
+      1468,
+      866
+    ],
+    "detections": {
+      "B1 RGB 运动": 0,
+      "YOLOv1 切片": 0,
+      "研究主线 R010": 0,
+      "R020-R017 演示": 0
+    }
+  }
+]

@@ -5,6 +5,145 @@
 
 | Timestamp | Skill | File | Stage | Description |
 |-----------|-------|------|-------|-------------|
+| 2026-04-23 21:18 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260423_211810.md` | review | Timestamped workspace-governance review log covering conservative cleanup, artifact staging, verification, and push-readiness |
+| 2026-04-23 21:18 | /auto-review-loop | `review-stage/REVIEW_STATE_20260423_211810.json` | review | Timestamped completed state for the workspace-governance review pass (`9.0/10`, ready after final PDF restage) |
+| 2026-04-23 21:18 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | review | Logged the conservative workspace-governance pass, remediation steps, verification, and final push-readiness verdict |
+| 2026-04-23 21:18 | /auto-review-loop | `findings.md` | review | Recorded the governance lesson that manifest-tracked manuscript assets must be versioned together with precise ignore exceptions for required figures |
+| 2026-04-23 21:12 | /auto-review-loop | `refine-logs/PIPELINE_SUMMARY.md` | review | Synced the fixed pipeline summary to the pruned live paper pair and removed stale references to retired markdown-era paper artifacts |
+| 2026-04-23 21:12 | /auto-review-loop | `paper/REPORT_XELATEX.tex` | paper | Replaced the retired claim-audit path in the reproducibility table with the live manifest-based artifact ledger |
+| 2026-04-23 21:12 | /auto-review-loop | `tests/test_claim_consistency.py` | review | Added guardrails for retired-paper references and ensured active manuscript graphics exist on disk |
+| 2026-04-23 20:58 | /auto-review-loop | `paper/` | paper | Pruned `paper/` down to the canonical English IEEE manuscript, the corresponding Chinese translation manuscript, and their direct compile assets; removed legacy exports, snapshots, and build caches |
+| 2026-04-23 20:00 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260423_200022.md` | review | Timestamped focused nightmare review on clean-route strength, evidence separation, and online/offline wording |
+| 2026-04-23 20:00 | /auto-review-loop | `review-stage/AUTO_REVIEW.md` | review | Appended the focused clean-versus-postprocess review summary and raw reviewer response |
+| 2026-04-23 20:00 | /auto-review-loop | `review-stage/REVIEW_STATE_20260423_200022.json` | review | Timestamped persisted state for the completed focused clean-versus-postprocess review |
+| 2026-04-23 20:00 | /auto-review-loop | `review-stage/REVIEW_STATE.json` | review | Updated the current review-loop state to the completed focused clean-versus-postprocess assessment (`7.0/10`, `ALMOST`) |
+| 2026-04-23 20:00 | /auto-review-loop | `scripts/render_tracking_video.py` | implementation | Added `--output-prefix` so clean-route overlay renders are not mislabeled as `r023b` outputs |
+| 2026-04-23 20:00 | /auto-review-loop | `experiments/exp-20260423-r034-clean-overlay-videos/render_summary.json` | review | Render summary for full `R034` clean detector-tracker overlay videos on groups `01/17/21` |
+| 2026-04-23 20:00 | /auto-review-loop | `experiments/exp-20260423-r033-group17-clean-overlay-video/render_summary.json` | review | Render summary for the focused `group 17` `R033` clean overlay comparison video |
+| 2026-04-23 20:00 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | review | Logged the focused clean-route versus postprocess review and the new clean-video rendering artifacts |
+| 2026-04-23 20:00 | /auto-review-loop | `findings.md` | review | Recorded that the clean route is good enough as the research result but must remain separate from the polished postprocessed demo |
+| 2026-04-23 19:39 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260423_193939.md` | review | Timestamped review log for the Chinese IEEE single-column packaging loop before the later focused clean-versus-postprocess review became the fixed-name summary |
+| 2026-04-23 19:39 | /auto-review-loop | `review-stage/REVIEW_STATE_20260423_193939.json` | review | Timestamped completed state for the Chinese IEEE single-column packaging loop preserved during manifest backfill |
+| 2026-04-23 19:44 | /auto-review-loop | `review-stage/AUTO_REVIEW.md` | review | Finalized the focused experiment-only nightmare review log with the post-fix `9.1/10`, `READY` re-review and residual scope-risk framing |
+| 2026-04-23 19:44 | /auto-review-loop | `review-stage/REVIEW_STATE.json` | review | Updated the current focused experiment-review state to the completed post-fix result (`9.1/10`, `READY`) |
+| 2026-04-23 19:44 | /auto-review-loop | `paper/CLAIM_AUDIT_20260420.md` | paper | Hardened the remaining full-sampled FPR row names so they explicitly inherit the audited `group 17` no-target-prefix scope |
+| 2026-04-23 19:44 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the post-fix external re-review and the shift from integrity risk to bounded scope risk in the focused experiment package |
+| 2026-04-23 19:44 | /auto-review-loop | `findings.md` | paper | Recorded that the focused experiment-only nightmare review now ends at `9.1/10`, `READY`, with remaining work requiring new experiments rather than wording fixes |
+| 2026-04-23 12:06 | /auto-review-loop | `paper/IEEE_JOURNAL_ENGLISH.tex` | paper | Converted the final English IEEE artifact from the earlier XeLaTeX+CJK intermediate form to a PDFTeX English-only manuscript with lower IEEE-style font risk |
+| 2026-04-23 12:06 | /auto-review-loop | `paper/IEEE_JOURNAL_ENGLISH.pdf` | paper | Rebuilt final English PDF after the PDFTeX/font-standardization hardening pass |
+| 2026-04-23 12:06 | /auto-review-loop | `scripts/infer_yolo_tiled.py` | implementation | Enforced `track_hint_id` so local recoveries can attach only to the hinted track, matching the manuscript claim |
+| 2026-04-23 12:06 | /auto-review-loop | `scripts/evaluate_bbox_intervals.py` | implementation | Replaced brittle exact-float `hard_1/2/3` subdivision triggers with label-identity-based derivation |
+| 2026-04-23 12:06 | /auto-review-loop | `tests/test_evaluation_regressions.py` | implementation | Added regression coverage for label-driven `hard_1/2/3` subdivision and same-track hinted recovery under both greedy association modes |
+| 2026-04-23 12:06 | /auto-review-loop | `scripts/generate_ieee_journal_figures.py` | paper | Made the English-paper performance ladder load real experiment JSON metrics and refreshed the figure typography |
+| 2026-04-23 12:06 | /auto-review-loop | `paper/CLAIM_AUDIT_20260420.md` | paper | Reframed the claim audit around the current canonical LaTeX paper artifacts and marked markdown exports as synchronized legacy copies |
+| 2026-04-23 12:06 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260423_120600.md` | review | Timestamped archive of the nightmare-rigor hardening recheck with full raw reviewer responses and final READY verdict for the intended target |
+| 2026-04-23 12:06 | /auto-review-loop | `review-stage/AUTO_REVIEW.md` | review | Added a superseding note pointing current users to the later PDFTeX freeze-hardening recheck archive |
+| 2026-04-23 12:06 | /auto-review-loop | `review-stage/REVIEW_STATE.json` | review | Updated the current review-loop state to the completed 2026-04-23 hardening recheck (`9.2/10`, `READY`) |
+| 2026-04-23 12:06 | /auto-review-loop | `review-stage/REVIEW_STATE_20260423_120600.json` | review | Timestamped persisted state for the completed 2026-04-23 hardening recheck |
+| 2026-04-23 12:06 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the English PDFTeX freeze-hardening experiment and marked earlier XeLaTeX+CJK English-paper notes as historical intermediate state |
+| 2026-04-23 12:06 | /auto-review-loop | `findings.md` | paper | Recorded the final English PDFTeX hardening pass, code-paper contract fix, evaluator hardening, and updated re-review verdict |
+| 2026-04-23 11:37 | /auto-review-loop | `paper/IEEE_JOURNAL_ENGLISH.tex` | paper | Refocused the final English manuscript around three explicit ideas, Chinese route glosses, dedicated hard-case/failure analysis, and a more course-paper-oriented narrative |
+| 2026-04-23 11:37 | /auto-review-loop | `paper/IEEE_JOURNAL_ENGLISH.pdf` | paper | Final XeLaTeX-built IEEE single-column English PDF after the focused course-paper readability and packaging pass |
+| 2026-04-23 11:37 | /auto-review-loop | `scripts/generate_ieee_journal_figures.py` | paper | Extended the English-paper figure generator with a clearer end-to-end process figure and a dedicated `hard3_gain` chart |
+| 2026-04-23 11:37 | /auto-review-loop | `paper/figures/method_overview.png` | paper | Regenerated process overview figure emphasizing dual-branch RGB routing, history-gated recovery, and layered evaluation |
+| 2026-04-23 11:37 | /auto-review-loop | `paper/figures/hard3_gain.png` | paper | Added dedicated clean-route `group 17 hard_3` comparison chart highlighting the `0.310 -> 0.560` gain |
+| 2026-04-23 11:37 | /auto-review-loop | `review-stage/AUTO_REVIEW.md` | review | Appended the focused paper-only two-round review/fix/re-review log for `IEEE_JOURNAL_ENGLISH.tex` |
+| 2026-04-23 11:37 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260423_113700.md` | review | Timestamped archive of the focused paper-only review log for the final English manuscript |
+| 2026-04-23 11:37 | /auto-review-loop | `review-stage/REVIEW_STATE.json` | review | Final completed state for the focused paper-only auto-review loop (`9.3/10`, `READY`) |
+| 2026-04-23 11:37 | /auto-review-loop | `review-stage/REVIEW_STATE_20260423_113700.json` | review | Timestamped archive of the focused paper-only review-state snapshot |
+| 2026-04-23 11:37 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the focused IEEE course-paper readability and packaging experiment |
+| 2026-04-23 11:37 | /auto-review-loop | `findings.md` | paper | Recorded the focused readability pass, XeLaTeX switch, new figures, and final re-review outcome |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/IEEE_JOURNAL_ENGLISH.tex` | paper | Completed the English IEEE journal manuscript with two external review rounds, clearer clean/application evidence separation, and explicit algorithm / availability details |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/IEEE_JOURNAL_ENGLISH.pdf` | paper | Final 9-page English IEEE-style journal PDF with complete figures, tables, and scoped claim boundary |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/IEEE_JOURNAL_ENGLISH_resume_round0_20260421_143942.tex` | paper | Resume-point source snapshot preserved before the English manuscript completion pass |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/IEEE_JOURNAL_ENGLISH_resume_round0_20260421_143942.pdf` | paper | Resume-point PDF snapshot preserved before the English manuscript completion pass |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/IEEE_JOURNAL_ENGLISH_round1_20260421_1453.tex` | paper | Round-1 English manuscript archive after the structural journal-style rewrite |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/IEEE_JOURNAL_ENGLISH_round1_20260421_1453.pdf` | paper | Round-1 English PDF archive after the structural journal-style rewrite |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/IEEE_JOURNAL_ENGLISH_round2_20260421_1459.tex` | paper | Final archived English source after the second-round method-specification and availability fixes |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/IEEE_JOURNAL_ENGLISH_round2_20260421_1459.pdf` | paper | Final archived English PDF after the second-round method-specification and availability fixes |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_LOG.md` | paper | Extended the cumulative paper-improvement log with the completed English IEEE journal manuscript pass |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_STATE.json` | paper | Advanced the paper-improvement state to the completed English IEEE journal manuscript pass |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the resumed English manuscript completion experiment and its verification results |
+| 2026-04-21 15:00 | /auto-paper-improvement-loop | `findings.md` | paper | Recorded the English IEEE journal manuscript completion pass, review progression, and final PDF verification |
+| 2026-04-21 13:39 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX.tex` | paper | Converted the IEEE-style paper into predominantly Chinese academic prose while preserving required technical proper nouns and all audited metrics |
+| 2026-04-21 13:39 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX.pdf` | paper | Updated preferred advisor-facing IEEE-style PDF; 5 letter pages, 1068277 bytes |
+| 2026-04-21 13:39 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260421_133920.tex` | paper | Timestamped archive of the Chinese-only unified IEEE-style XeLaTeX source |
+| 2026-04-21 13:39 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260421_133920.pdf` | paper | Timestamped archive of the Chinese-only unified IEEE-style XeLaTeX PDF |
+| 2026-04-21 13:32 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_round0_before_chinese_unify_20260421_133258.tex` | paper | Round-0 source snapshot preserved before the Chinese-only manuscript pass |
+| 2026-04-21 13:32 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_round0_before_chinese_unify_20260421_133258.pdf` | paper | Round-0 PDF snapshot preserved before the Chinese-only manuscript pass |
+| 2026-04-21 13:39 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_LOG.md` | paper | Extended the paper-improvement log with the Chinese-only IEEE manuscript pass |
+| 2026-04-21 13:39 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_STATE.json` | paper | Advanced the paper-improvement state to the completed Chinese-only manuscript pass |
+| 2026-04-21 13:39 | /auto-paper-improvement-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the Chinese-only manuscript experiment and its verification results |
+| 2026-04-21 13:39 | /auto-paper-improvement-loop | `findings.md` | paper | Recorded the global Chinese-language unification pass and final PDF verification |
+| 2026-04-21 12:53 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX.tex` | paper | Fine-polished the IEEE-style paper wording, tightened claim-boundary phrasing, and improved late-paper layout while preserving all audited metrics |
+| 2026-04-21 12:53 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX.pdf` | paper | Updated preferred IEEE-style advisor-facing PDF; 6 letter pages, 1062474 bytes |
+| 2026-04-21 12:53 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260421_125315.tex` | paper | Timestamped archive of the fine-polished IEEE-style XeLaTeX source |
+| 2026-04-21 12:53 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260421_125315.pdf` | paper | Timestamped archive of the fine-polished IEEE-style XeLaTeX PDF |
+| 2026-04-21 12:49 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_round0_before_auto_polish_20260421_124931.tex` | paper | Round-0 snapshot preserved before the final IEEE manuscript fine-polish pass |
+| 2026-04-21 12:49 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_round0_before_auto_polish_20260421_124931.pdf` | paper | Round-0 PDF snapshot preserved before the final IEEE manuscript fine-polish pass |
+| 2026-04-21 12:53 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_LOG.md` | paper | Extended the cumulative paper-improvement log with the final IEEE manuscript fine-polish pass |
+| 2026-04-21 12:53 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_STATE.json` | paper | Advanced the paper-improvement state to the completed fine-polish pass |
+| 2026-04-21 12:53 | /auto-paper-improvement-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the final IEEE manuscript fine-polish experiment and verification result |
+| 2026-04-21 12:53 | /auto-paper-improvement-loop | `findings.md` | paper | Recorded the second IEEE polish pass, archived artifacts, and remaining non-fatal compile warnings |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX.tex` | paper | Reworked the XeLaTeX report into a true IEEE-style two-column paper with formal abstract, related-work citations, route matrix, and references |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX.pdf` | paper | Preferred IEEE-style advisor-facing PDF submission artifact; 6 letter pages, about 1.07 MB |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260421_112538.tex` | paper | Timestamped archive of the IEEE-style XeLaTeX paper source |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260421_112538.pdf` | paper | Timestamped archive of the IEEE-style XeLaTeX paper PDF |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `paper/IEEEtran.cls` | paper | Local official IEEEtran class asset added so the report compiles on a real IEEE conference class |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_LOG.md` | paper | Extended the paper-improvement log with the IEEE conference-style pass |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_STATE.json` | paper | Advanced the paper-improvement state to the completed IEEE-style pass |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the IEEE-style XeLaTeX conference pass and its verification results |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `refine-logs/PIPELINE_SUMMARY.md` | paper | Updated the latest pipeline summary to mark the IEEE-style paper as the preferred final artifact |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `refine-logs/PIPELINE_SUMMARY_20260421_112538.md` | paper | Timestamped pipeline summary after the IEEE-style conference pass |
+| 2026-04-21 11:25 | /auto-paper-improvement-loop | `findings.md` | paper | Recorded the IEEE-style paper conversion, verification, and unchanged claim boundary |
+| 2026-04-20 23:09 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX.tex` | paper | Polished XeLaTeX source report with cover page, claim-boundary boxes, tables, qualitative figures, limitations, and evidence-entry table |
+| 2026-04-20 23:09 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX.pdf` | paper | XeLaTeX-compiled advisor-facing PDF; A4, 17 pages, 1.1 MB, text extraction and embedded-image checks passed |
+| 2026-04-20 23:09 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260420_230942.tex` | paper | Timestamped archive of the XeLaTeX report source |
+| 2026-04-20 23:09 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260420_230942.pdf` | paper | Timestamped archive of the XeLaTeX-compiled PDF report |
+| 2026-04-20 23:09 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_STATE.json` | paper | Completed state marker for the XeLaTeX paper improvement pass |
+| 2026-04-20 23:09 | /auto-paper-improvement-loop | system packages | paper | Installed minimal XeLaTeX toolchain with `--no-install-recommends`: `texlive-xetex`, `texlive-lang-chinese`, `latexmk`, and `texlive-fonts-recommended` |
+| 2026-04-20 23:09 | /auto-paper-improvement-loop | `refine-logs/PIPELINE_SUMMARY.md` | paper | Updated latest pipeline summary to mark `paper/REPORT_XELATEX.pdf` as preferred supervisor submission artifact |
+| 2026-04-20 23:09 | /auto-paper-improvement-loop | `refine-logs/PIPELINE_SUMMARY_20260420_230942.md` | paper | Timestamped pipeline summary after XeLaTeX advisor report export |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/REPORT_FINAL.pdf` | paper | Re-exported polished supervisor-facing PDF report; 14 A4 pages, 1.4 MB, text/image sanity checks passed |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/REPORT_FINAL.html` | paper | Re-exported polished HTML report |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/REPORT_FINAL.md` | paper | Added submission summary, contribution list, metric definitions, reproducibility table, limitations, and reference-method table |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/REPORT_FINAL_20260420_225433.md` | paper | Timestamped polished Markdown archive |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/REPORT_FINAL_20260420_225433.html` | paper | Timestamped polished HTML archive |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/REPORT_FINAL_20260420_225433.pdf` | paper | Timestamped polished PDF archive |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/REPORT_FINAL_round0_before_auto_polish_20260420_225102.md` | paper | Pre-polish Markdown snapshot preserved before auto paper improvement |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/REPORT_FINAL_round0_before_auto_polish_20260420_225102.pdf` | paper | Pre-polish PDF snapshot preserved before auto paper improvement |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/PAPER_IMPROVEMENT_LOG.md` | paper | Review/fix/export log for the Markdown-adapted paper improvement loop |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `paper/CLAIM_AUDIT_20260420.md` | paper | Added post-polish note clarifying that headline metrics were unchanged |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `scripts/export_report_pdf.py` | paper | Hardened PDF CSS wrapping for long paths and method names in A4 tables |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `refine-logs/PIPELINE_SUMMARY.md` | paper | Updated pipeline summary to point to the polished 14-page supervisor PDF |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `refine-logs/PIPELINE_SUMMARY_20260420_225433.md` | paper | Timestamped pipeline summary after final paper polish |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the auto paper improvement polish and verification result |
+| 2026-04-20 22:55 | /auto-paper-improvement-loop | `findings.md` | paper | Recorded final report polish artifacts and PDF sanity checks |
+| 2026-04-20 22:44 | /research-pipeline | `paper/REPORT_FINAL_20260420_224347.pdf` | paper | Timestamped system-font PDF export after installing Noto CJK fonts |
+| 2026-04-20 22:44 | /research-pipeline | `paper/REPORT_FINAL_20260420_224347.html` | paper | Timestamped system-font HTML export after installing Noto CJK fonts |
+| 2026-04-20 22:44 | /research-pipeline | system packages | paper | Installed `pandoc`, `fonts-noto-cjk`, and `poppler-utils` for report export and PDF inspection |
+| 2026-04-20 22:40 | /research-pipeline | `paper/REPORT_FINAL.pdf` | paper | Final exported PDF report generated through project-local WeasyPrint pipeline; 11 pages, about 1.4 MB |
+| 2026-04-20 22:40 | /research-pipeline | `paper/REPORT_FINAL.html` | paper | Final exported HTML report generated from the frozen Markdown |
+| 2026-04-20 22:40 | /research-pipeline | `paper/REPORT_FINAL_20260420_224002.pdf` | paper | Timestamped archive of the final exported PDF report |
+| 2026-04-20 22:40 | /research-pipeline | `paper/REPORT_FINAL_20260420_224002.html` | paper | Timestamped archive of the final exported HTML report |
+| 2026-04-20 22:40 | /research-pipeline | `scripts/export_report_pdf.py` | paper | Reusable Markdown-to-HTML/PDF export script with Chinese font handling and PDF sanity checks |
+| 2026-04-20 22:40 | /research-pipeline | `requirements.txt` | paper | Added Markdown, WeasyPrint, and pypdf export dependencies |
+| 2026-04-20 22:33 | /research-pipeline | `paper/REPORT_FINAL_20260420_223348.md` | paper | Timestamped final Chinese supervisor-facing report with R034-led clean story and scoped R020/R023b/R030 deployment route |
+| 2026-04-20 22:33 | /research-pipeline | `paper/REPORT_FINAL.md` | paper | Fixed final-report entry copied from the audited draft and marked as the current submission artifact |
+| 2026-04-20 22:33 | /research-pipeline | `refine-logs/PIPELINE_SUMMARY_20260420_223348.md` | paper | Timestamped pipeline summary after freezing the final Markdown report |
+| 2026-04-20 22:33 | /research-pipeline | `refine-logs/PIPELINE_SUMMARY.md` | paper | Latest pipeline summary marking final report freezing complete and PDF export optional |
+| 2026-04-20 22:33 | /research-pipeline | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the final report artifact freeze and export-tool limitation |
+| 2026-04-20 22:33 | /research-pipeline | `findings.md` | paper | Recorded the final report artifact location and claim-boundary preservation note |
+| 2026-04-20 22:18 | /novelty-check | `review-stage/NOVELTY_CHECK_20260420_221827.md` | review | Timestamped refreshed novelty check focused on the final R033/R034 mainline and 2024-2026 prior work |
+| 2026-04-20 22:18 | /novelty-check | `review-stage/NOVELTY_CHECK.md` | review | Latest novelty assessment concluding that R034 carries the clearest remaining novelty signal but overall method novelty stays modest |
+| 2026-04-20 22:18 | /novelty-check | `findings.md` | review | Recorded the refreshed novelty conclusion and final safe positioning after R033/R034 |
+| 2026-04-20 22:09 | /research-review | `review-stage/RESEARCH_REVIEW_20260420_220952.md` | review | Timestamped final readiness review focused on wrap-up, IR framing, and presentation risk |
+| 2026-04-20 22:09 | /research-review | `review-stage/RESEARCH_REVIEW.md` | review | Latest research review concluding the repo is in wrap-up phase and should not reopen IR or metric chasing |
+| 2026-04-20 22:09 | /research-review | `findings.md` | review | Recorded final readiness-review conclusion that remaining risk is presentation drift rather than missing experiments |
+| 2026-04-20 21:27 | /auto-review-loop | `experiments/exp-20260420-r037-g17-motion-sizeborrow/` | implementation | Final narrow clean-mainline probe testing detector-size borrowing around motion centers on group 17 |
+| 2026-04-20 21:27 | /auto-review-loop | `experiments/exp-20260420-r037-g17-motion-sizeborrow-eval/` | implementation | Evaluation for the negative R037 detector-size-borrow probe |
+| 2026-04-20 21:27 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | implementation | Logged the R037 negative closure probe and updated the clean-route stop condition evidence |
+| 2026-04-20 21:27 | /auto-review-loop | `findings.md` | implementation | Recorded that R037 left clean metrics unchanged and further confirmed detector-evidence saturation |
 | 2026-04-20 18:20 | /auto-review-loop | `paper/REPORT_DRAFT.md` | paper | Hardened claim hierarchy, added canonical route matrix, surfaced R034 continuity, and quantified R023b/R030 postprocess provenance |
 | 2026-04-20 18:20 | /auto-review-loop | `paper/CLAIM_AUDIT_20260420.md` | paper | Extended claim audit to cover R034 continuity plus R023b/R030 provenance and calibration-scope numbers |
 | 2026-04-20 18:20 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260420_182008.md` | review | Timestamped autonomous review loop log with two external-review rounds and final READY verdict |
@@ -371,6 +510,11 @@
 | 2026-04-20 15:20 | /research-pipeline | `AGENTS.md` | implementation | Updated project instructions to use the corrected continuity metric and reject the negative broad follow-up probes |
 | 2026-04-20 15:20 | /research-pipeline | `refine-logs/PIPELINE_SUMMARY_20260420_141543.md` | implementation | Timestamped pipeline summary after the continuity fix and R027-R029 follow-up |
 | 2026-04-20 15:20 | /research-pipeline | `refine-logs/PIPELINE_SUMMARY.md` | implementation | Latest pipeline summary after the continuity fix and focused hard-case follow-up |
+| 2026-04-21 13:55 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX.tex` | paper | Cleaned up IEEE paper typography and wording; switched Latin body font to Charter, removed broken `\balance`, and rebuilt the preferred 5-page advisor-facing PDF |
+| 2026-04-21 13:55 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_round0_before_font_polish_20260421_134955.tex` | paper | Preserved the pre-font-polish IEEE paper source snapshot |
+| 2026-04-21 13:55 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_round0_before_font_polish_20260421_134955.pdf` | paper | Preserved the pre-font-polish IEEE paper PDF snapshot |
+| 2026-04-21 13:55 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260421_135506.tex` | paper | Archived the post-font-polish IEEE paper source snapshot |
+| 2026-04-21 13:55 | /auto-paper-improvement-loop | `paper/REPORT_XELATEX_20260421_135506.pdf` | paper | Archived the post-font-polish IEEE paper PDF snapshot |
 | 2026-04-20 15:31 | /research-pipeline | `scripts/fit_size_aware_box_calibration.py` | implementation | Extended exact-video box calibration to support stronger feature-aware regression families while preserving backward compatibility with R025 |
 | 2026-04-20 15:31 | /research-pipeline | `experiments/exp-20260420-r030-r023b-featureaware-boxcalib/README.md` | implementation | R030 reproduction notes and results for the stronger feature-aware exact-video box calibration route |
 | 2026-04-20 15:31 | /research-pipeline | `experiments/exp-20260420-r030-r023b-featureaware-boxcalib/` | implementation | Feature-aware calibrated R023b final-demo route with center/presence preserved and much stronger IoU@0.5 |
@@ -398,3 +542,59 @@
 | 2026-04-20 19:15 | /research-pipeline | `refine-logs/PIPELINE_SUMMARY_20260420_191500.md` | implementation | Final Stage-5 pipeline report closing the repo with reviewer score `9.1/10`, verdict `READY`, frozen claim ladder, and export-focused next steps |
 | 2026-04-20 19:15 | /research-pipeline | `refine-logs/PIPELINE_SUMMARY.md` | implementation | Latest final pipeline report after the closure review and code-paper consistency check |
 | 2026-04-20 19:15 | /research-pipeline | `findings.md` | implementation | Recorded that the end-to-end research pipeline is now closed and shifted the next action from algorithm search to report export/presentation |
+| 2026-04-21 15:20 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260420_190516.md` | review | Preserved the exact previous completed auto-review fixed-name log before starting a fresh nightmare-rigor review run |
+| 2026-04-21 15:20 | /auto-review-loop | `review-stage/REVIEW_STATE_20260420_190516.json` | review | Preserved the exact previous completed auto-review state before starting a fresh nightmare-rigor review run |
+| 2026-04-21 15:20 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260421_152003.md` | review | Fresh Round-1 nightmare-rigor review checkpoint with external reviewer score split between top-tier and intended supervisor-facing standards |
+| 2026-04-21 15:20 | /auto-review-loop | `review-stage/AUTO_REVIEW.md` | review | Latest auto-review log, now awaiting the human checkpoint before any implementation |
+| 2026-04-21 15:20 | /auto-review-loop | `review-stage/REVIEW_STATE_20260421_152003.json` | review | Timestamped state for the fresh nightmare-rigor review loop, marked in progress pending user checkpoint |
+| 2026-04-21 15:20 | /auto-review-loop | `review-stage/REVIEW_STATE.json` | review | Latest review state for the fresh nightmare-rigor review loop, marked in progress pending user checkpoint |
+| 2026-04-21 17:03 | /auto-review-loop | `paper/REPORT_XELATEX.tex` | paper | Tightened novelty positioning and related-work compare-contrast so the algorithmic increment is explicitly centered on the failure-driven `R033 -> R034` refinement |
+| 2026-04-21 17:03 | /auto-review-loop | `paper/REPORT_XELATEX.pdf` | paper | Recompiled the advisor-facing IEEE-style paper after the novelty/related-work wording pass |
+| 2026-04-21 17:03 | /auto-review-loop | `paper/REPORT_XELATEX_20260421_170341.tex` | paper | Archived the novelty/related-work wording pass source snapshot |
+| 2026-04-21 17:03 | /auto-review-loop | `paper/REPORT_XELATEX_20260421_170341.pdf` | paper | Archived the novelty/related-work wording pass PDF snapshot |
+| 2026-04-21 17:05 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260421_170539.md` | review | Finalized the novelty-and-related-work-focused review loop after manuscript-only fixes raised the reviewer verdict to READY |
+| 2026-04-21 17:05 | /auto-review-loop | `review-stage/AUTO_REVIEW.md` | review | Latest final review log for the novelty-and-related-work-focused loop |
+| 2026-04-21 17:05 | /auto-review-loop | `review-stage/REVIEW_STATE_20260421_170539.json` | review | Timestamped completed state for the novelty-and-related-work-focused loop |
+| 2026-04-21 17:05 | /auto-review-loop | `review-stage/REVIEW_STATE.json` | review | Latest completed state after the novelty-and-related-work-focused loop reached READY |
+| 2026-04-22 22:42 | /auto-review-loop | `experiments/exp-20260422-r033-contfix-eval/` | implementation | Official corrected-continuity re-evaluation for the clean R033 route under the patched evaluator |
+| 2026-04-22 22:42 | /auto-review-loop | `experiments/exp-20260422-r034-contfix-eval/` | implementation | Official corrected-continuity re-evaluation for the clean R034 route under the patched evaluator |
+| 2026-04-22 22:42 | /auto-review-loop | `paper/REPORT_XELATEX.tex` | paper | Synced corrected continuity wording and added the compact R034 component-ablation table plus live-integrity notes |
+| 2026-04-22 22:42 | /auto-review-loop | `paper/IEEE_JOURNAL_ENGLISH.tex` | paper | Synced corrected continuity wording, tightened exact-video provenance language, and added the compact R034 component-ablation table |
+| 2026-04-22 22:42 | /auto-review-loop | `paper/CLAIM_AUDIT_20260420.md` | paper | Added the continuity-sync note and audited the new R034 component-ablation table rows plus corrected continuity sources |
+| 2026-04-22 22:42 | /auto-review-loop | `paper/REPORT_DRAFT.md` | paper | Synced the live markdown draft to the patched continuity metric and current artifact-boundary wording |
+| 2026-04-22 22:42 | /auto-review-loop | `paper/REPORT_FINAL.md` | paper | Synced the live markdown report to the patched continuity metric and marked it as a legacy reading/export copy rather than the preferred submission artifact |
+| 2026-04-22 22:42 | /auto-review-loop | `paper/REPORT_FINAL.html` | paper | Re-exported synchronized HTML reading copy from the corrected markdown report |
+| 2026-04-22 22:42 | /auto-review-loop | `paper/REPORT_FINAL.pdf` | paper | Re-exported synchronized WeasyPrint PDF reading copy from the corrected markdown report |
+| 2026-04-22 22:42 | /auto-review-loop | `tests/test_evaluation_regressions.py` | implementation | Added regression coverage for persistence semantics, corrected fragment counting, and provenance bucket summaries |
+| 2026-04-22 22:42 | /auto-review-loop | `tests/test_claim_consistency.py` | implementation | Added text-level guardrails against stale continuity claims and preferred-artifact drift in current live artifacts |
+| 2026-04-22 22:42 | /auto-review-loop | `scripts/infer_yolo_tiled.py` | implementation | Centralized source-summary helpers so provenance breakdowns stay honest after filtering |
+| 2026-04-22 22:42 | /auto-review-loop | `idea-stage/docs/research_contract.md` | implementation | Synced the active contract to the patched continuity interpretation and current metric-specific R033/R034 recommendation |
+| 2026-04-22 22:42 | /auto-review-loop | `refine-logs/PIPELINE_SUMMARY.md` | implementation | Marked the XeLaTeX paper as canonical and downgraded markdown exports to synchronized legacy copies |
+| 2026-04-22 22:42 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260422_224259.md` | review | Timestamped three-round nightmare-rigor auto-review log covering integrity sync, live-artifact synchronization, and final intended-target READY verdict |
+| 2026-04-22 22:42 | /auto-review-loop | `review-stage/AUTO_REVIEW.md` | review | Latest auto-review log after the fresh 2026-04-22 nightmare-rigor integrity/package loop |
+| 2026-04-22 22:42 | /auto-review-loop | `review-stage/REVIEW_STATE_20260422_224259.json` | review | Timestamped completed review state for the fresh 2026-04-22 nightmare-rigor integrity/package loop |
+| 2026-04-22 22:42 | /auto-review-loop | `review-stage/REVIEW_STATE.json` | review | Latest review state after the fresh 2026-04-22 loop converged to intended-target READY |
+| 2026-04-22 22:42 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | implementation | Logged the fresh nightmare-rigor integrity/package loop, its three review rounds, and the final verification set |
+| 2026-04-22 22:42 | /auto-review-loop | `findings.md` | implementation | Recorded that the remaining blockers are now mostly irreducible and the intended supervisor-facing case-study target is effectively ready |
+| 2026-04-23 13:12 | /auto-review-loop | `paper/REPORT_FINAL.tex` | paper | Canonical Chinese IEEE single-column source translated from `IEEE_JOURNAL_ENGLISH` with matched structure, tables, and scoped claims |
+| 2026-04-23 13:12 | /auto-review-loop | `paper/REPORT_FINAL.pdf` | paper | Rebuilt Chinese IEEE single-column final PDF after prose, figure, and table localization |
+| 2026-04-23 13:12 | /auto-review-loop | `paper/REPORT_FINAL.md` | paper | Reframed the old markdown report as a legacy reading/export note pointing to the canonical LaTeX Chinese artifact |
+| 2026-04-23 13:12 | /auto-review-loop | `scripts/generate_ieee_journal_figures.py` | paper | Added/refined Chinese figure-generation support and localized mixed-language labels for the Chinese IEEE report |
+| 2026-04-23 13:12 | /auto-review-loop | `paper/report_final_figures/` | paper | Regenerated Chinese quantitative figures for the final single-column report |
+| 2026-04-23 13:12 | /auto-review-loop | `scripts/make_qualitative_panels.py` | paper | Added/refined Chinese qualitative-panel labeling and caption support for the final Chinese report package |
+| 2026-04-23 13:12 | /auto-review-loop | `experiments/exp-20260423-report-final-qualitative-packaging-zh/` | paper | Regenerated Chinese qualitative comparison panels for the final report |
+| 2026-04-23 13:12 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260423_131208.md` | review | Timestamped review log for the Chinese IEEE single-column translation/package loop |
+| 2026-04-23 13:12 | /auto-review-loop | `review-stage/AUTO_REVIEW.md` | review | Latest review log for the Chinese IEEE single-column translation/package loop |
+| 2026-04-23 13:12 | /auto-review-loop | `review-stage/REVIEW_STATE_20260423_131208.json` | review | Timestamped completed review state for the Chinese IEEE translation/package loop (`8.5/10`, `Almost`) |
+| 2026-04-23 13:12 | /auto-review-loop | `review-stage/REVIEW_STATE.json` | review | Latest completed review state for the Chinese IEEE translation/package loop |
+| 2026-04-23 13:12 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the Chinese IEEE single-column translation/package synchronization pass and verification results |
+| 2026-04-23 13:12 | /auto-review-loop | `findings.md` | paper | Recorded the final Chinese IEEE report packaging pass, localization policy, and verification outcome |
+| 2026-04-23 13:19 | /auto-review-loop | `paper/REPORT_FINAL.tex` | paper | Final packaging polish removed the long first-page footnotes and reduced remaining mixed-language terminology in the Chinese IEEE source |
+| 2026-04-23 13:19 | /auto-review-loop | `paper/report_final_figures/` | paper | Regenerated Chinese quantitative figures after the final localization polish (`max gap/max dist/group 17 hard_3` cleanup) |
+| 2026-04-23 13:19 | /auto-review-loop | `paper/REPORT_FINAL.pdf` | paper | Final Chinese IEEE single-column PDF after the last reviewer-driven packaging polish |
+| 2026-04-23 13:19 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260423_131907.md` | review | Timestamped final review log including the post-polish `9.4/10` READY re-review |
+| 2026-04-23 13:19 | /auto-review-loop | `review-stage/AUTO_REVIEW.md` | review | Latest completed review log for the Chinese IEEE translation/package loop, now ending in READY |
+| 2026-04-23 13:19 | /auto-review-loop | `review-stage/REVIEW_STATE_20260423_131907.json` | review | Timestamped final completed state for the Chinese IEEE translation/package loop (`9.4/10`, `READY`) |
+| 2026-04-23 13:19 | /auto-review-loop | `review-stage/REVIEW_STATE.json` | review | Latest completed review state after the Chinese IEEE translation/package loop reached READY |
+| 2026-04-23 13:19 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | paper | Logged the final READY re-review after the last packaging/localization polish |
+| 2026-04-23 13:19 | /auto-review-loop | `findings.md` | paper | Recorded the final reviewer-approved Chinese IEEE packaging state (`9.4/10`, READY) |

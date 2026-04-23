@@ -1,0 +1,582 @@
+\documentclass[journal,onecolumn]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{threeparttable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}{../experiments/exp-20260419-r013-qualitative-packaging/}}
+\hypersetup{
+  hidelinks,
+  pdftitle={A Case Study of RGB-First Tiny-Drone Detection and Tracking in Complex Background Videos},
+  pdfauthor={Jason Gao}
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{1.4em}
+\setlist[itemize]{leftmargin=*,topsep=0.25em,itemsep=0.15em,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,topsep=0.25em,itemsep=0.15em,parsep=0pt}
+
+\definecolor{rowgray}{gray}{0.95}
+\newcommand{\metric}[1]{\textbf{#1}}
+\newcommand{\route}[1]{\mbox{\ttfamily\upshape #1}}
+\makeatletter
+\def\UrlFont{\ttfamily\small\upshape}
+\makeatother
+\newcommand{\filepath}[1]{{\nolinkurl{#1}}}
+
+\title{A Case Study of RGB-First Tiny-Drone Detection and Tracking in Complex Background Videos}
+
+\author{Jason~Gao%
+\thanks{This manuscript reports an undergraduate course-project case study on RGB-first tiny-drone detection and tracking using a supervisor-provided local RGB/RGB-IR video collection.}%
+\thanks{The archived submission package contains code, evaluation artifacts, and figure-generation scripts. Raw videos and frame-level annotations are not publicly redistributed.}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper reports a course-project case study of tiny-drone detection and tracking in complex-background RGB / RGB-IR videos. The clean method is organized around three ideas: a resolution-adaptive RGB dual branch, a history-gated motion re-detection block for unmatched stable tracks, and a layered evaluation protocol that separates center localization, box quality, false alarms, and continuity. Under the clean temporal split, the history-gated variant \route{R034} reaches center F1 \metric{0.919} and presence F1 \metric{0.940}, while lifting full-video \route{group 17 hard\_3} F1 from \metric{0.310} to \metric{0.560}; when strict box quality is prioritized, the earlier \route{R033} remains slightly better on clean IoU@0.5 with \metric{0.880} versus \route{R034} at \metric{0.878}. Negative ablations further show that IR late validation, MOG2 candidate generation, and score-hysteresis tracking do not explain the final gain on this task. A separate exact-video engineering study is retained for deployment discussion, but the main conclusion remains that an RGB-first dual-branch detector with history-gated recovery is the strongest clean solution supported by the current evidence.
+\end{abstract}
+
+\begin{IEEEkeywords}
+drone detection, tiny object detection, dual-branch inference, history-gated re-detection, layered evaluation, RGB-first tracking
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Detecting and tracking tiny UAVs in real videos remains difficult because the targets occupy only a few pixels, the background is dynamic, and short detector failures can fragment an otherwise plausible track. These difficulties are especially visible in low-resolution clips and in scenarios that contain long no-target intervals mixed with hard positive frames. Under such conditions, a convincing paper needs more than a runnable demo. It needs a clean evaluation protocol, explicit negative evidence, and a precise separation between algorithmic gains and deployment-specific postprocessing.
+
+The present evidence base contains only three local video groups, \route{01}, \route{17}, and \route{21}. That scope is too narrow to support a broad methodological claim, but it is large enough for a careful case study. The key question is therefore not ``which large model wins in general,'' but ``which design choices survive careful failure analysis on this task, and which ones do not.'' This framing is important because it determines how the results should be interpreted: the paper aims to be technically complete and honest, not artificially universal.
+
+The resulting evidence ladder is stable. A tuned RGB motion baseline reaches only center F1 \metric{0.410}. A tiled detector based on the Ultralytics \route{yolov8n} implementation \cite{ultralyticsyolo} is the first variant to move clearly beyond that point, reaching center F1 \metric{0.812}. A resolution-adaptive RGB detector with score-aware filtering lifts the clean split to about \metric{0.90}. On top of that clean split, history-guided local re-detection \route{R033} and history-gated motion re-detection \route{R034} add targeted improvements inspired by sliced inference, low-score association, and detector-centered tracking ideas \cite{akyon2022sahi,zhang2022bytetrack,liu2024birds,bergmann2019tracktor}. A separate application-oriented exact-video study is reported afterwards, but it is not used to redefine the clean methodological contribution.
+
+The paper's three main contributions are intentionally simple and memorable:
+\begin{enumerate}
+  \item \textbf{Resolution-adaptive dual branch:} the clean RGB-first system uses a general high-resolution branch and a low-resolution tiny-target specialist branch, then converts their outputs into the same score-aware detector-tracker pipeline.
+  \item \textbf{History-gated motion re-detection:} \route{R033} and especially \route{R034} turn a diagnosed poisoned-history failure into a concrete recovery module, raising full-video \route{17 hard\_3} F1 from \metric{0.310} to \metric{0.560}.
+  \item \textbf{Layered evaluation and failure analysis:} the paper reports center localization, IoU, presence, false positives, and continuity separately, and uses negative ablations plus failure cases to keep the claim boundary honest.
+\end{enumerate}
+
+The exact-video engineering branch is still reported because it is useful for deployment discussion, but it is deliberately secondary to the three clean contributions above.
+
+\section{Related Work and Positioning}
+
+Tiny-drone detection in real videos combines four well-known difficulties: the target occupies very few pixels, the background contains strong texture and motion clutter, single-frame evidence is weak, and short misses can fragment a track even when the detector is locally reasonable.
+
+More broadly, recent reviews and benchmarks on small-object detection and tracking highlight the same structural challenge: limited target pixels make both representation learning and trustworthy evaluation unusually sensitive to data design and protocol choices \cite{cheng2022soda,zhu2022tinytrack}.
+
+\textbf{Classical motion and background modeling:} Frame differencing, connected components, and adaptive background models are attractive because they are simple and interpretable. Zivkovic's adaptive Gaussian mixture background model remains a representative baseline for this family \cite{zivkovic2004mog2}. In the current videos, however, tree motion, compression artifacts, and mild camera instability make it difficult for such methods to simultaneously maintain recall and suppress false positives.
+
+\textbf{Sliced inference for tiny objects:} SAHI shows that slicing large frames before detection can substantially improve performance on small and distant objects \cite{akyon2022sahi}. The project's tiled detector and later resolution-adaptive routing follow this general intuition. The major gain is not a more complex backbone, but retaining enough target pixels for the detector to remain informative.
+
+\textbf{Detector-centered tracking with history cues:} ByteTrack demonstrates that weak detections should not be discarded blindly; they can still be useful when interpreted through track consistency \cite{zhang2022bytetrack}. Tracktor, in a different way, shows that the detector itself can become a core tracking prior \cite{bergmann2019tracktor}. Particularly relevant here is history-aware tracking for small birds, where detection history is used to constrain candidate regions and stabilize association \cite{liu2024birds}. Those ideas motivate using track history as a local evidence filter instead of simply lowering thresholds.
+
+\textbf{Benchmark context:} Public UAV benchmarks such as UAVDT, Anti-UAV, and VTUAV provide important external reference points for detection and tracking under aerial or anti-UAV settings \cite{du2018uavdt,jiang2021antiuav,zhang2022vtuav}. The present work does not compete directly with those benchmarks; instead, it studies a narrower paired RGB/IR case where the data remain private and task-specific. That difference in scope is exactly why the paper is framed as a case study.
+
+\textbf{Visible-infrared fusion and motion-guided drone detection:} Recent work such as ESM-YOLO and YOLOMG reports positive results for visible-infrared fusion or motion-guided drone detection \cite{zhang2024esm,guo2025yolomg}. This means the present work cannot claim novelty merely from using RGB-IR data or adding motion. The defensible position is narrower: on this local task, an RGB-first design is the strongest supported primary model, IR late validation is a negative ablation, and history-gated local re-detection is the most useful clean-split refinement discovered through task-specific failure diagnosis.
+
+Accordingly, the paper is positioned as a tightly scoped systems case study. Its value lies in disciplined evidence handling, self-contained method reporting, and targeted algorithmic refinement under limited data, not in claiming a new universal anti-drone architecture.
+
+\section{Dataset, Annotation, and Evaluation Protocol}
+
+This section summarizes the dataset roles, annotation scope, and evaluation protocol used throughout the paper. Tables~\ref{tab:data-groups} and \ref{tab:metric-defs} collect the core dataset statistics and manuscript shorthand before the metric definitions are discussed in detail.
+
+\begin{table}[!t]
+\caption{Dataset and protocol statistics by video group}
+\label{tab:data-groups}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{11mm} L{18mm} L{17mm} L{17mm} L{17mm} L{15mm} Y}
+\toprule
+\textbf{Group} & \textbf{Resolution} & \textbf{Video frames} & \textbf{Box labels} & \textbf{Sampled pos.} & \textbf{Sampled neg.} & \textbf{Role in this paper} \\
+\midrule
+\route{01} & 2688$\times$1520 & 4459 & 4451 & 320 & 0 & High-resolution anchor for stability and late-stage failure analysis \\
+\route{17} & 1280$\times$720 & 5359 & 4269 & 388 & 108 & Contains the no-target prefix and the hardest low-resolution \route{hard\_3} slice \\
+\route{21} & 1280$\times$720 & 2484 & 2481 & 213 & 0 & Main clutter-heavy group for difficult-background and box-quality analysis \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The dataset contains paired visible and infrared videos for three groups. Interval labels define whether a drone is present in each time span, which supports presence F1 and no-target false-positive-rate evaluation. CVAT box annotations support sampled-frame center localization, IoU, and continuity analysis. Table~\ref{tab:data-groups} summarizes the frame counts, the number of visible box annotations, and the sampled positive/negative frames used by the standard \route{frame\_step=10} evaluation protocol. The most important clips are additionally audited densely with \route{frame\_step=1}. Table~\ref{tab:metric-defs} defines the manuscript shorthand so that repository identifiers remain readable without dominating the prose.
+
+The evaluation is designed not to collapse all quality into a single number. A route may detect that a drone exists while still placing poor boxes or fragmenting the track badly. Therefore the paper reports center matching, IoU matching, presence F1, no-target FPR, matched-track coverage, fragments, and ID switches. For any box-matching rule,
+\begin{equation}
+\label{eq:f1}
+\begin{aligned}
+P &= \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}, \\
+R &= \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}, \\
+\mathrm{F1} &= \frac{2PR}{P+R}.
+\end{aligned}
+\end{equation}
+Center matching uses a 30-pixel tolerance between prediction and ground-truth centers. IoU matching is reported at thresholds 0.3 and 0.5. No-target FPR measures the fraction of sampled no-target frames that still emit a persistent target hypothesis. Because sampled negatives exist only in \route{group 17} under the standard protocol (108 sampled negative frames at \route{frame\_step=10}, plus the dense audited no-target prefix at frames 0--1086), every no-target FPR statement in this paper is restricted to that audited scope rather than to a broader multi-scene robustness claim. The paper keeps center F1 as the primary endpoint because the drone often occupies only a few pixels, especially in \route{17 hard\_3}, and because the standard evaluation is sparse in time rather than dense on every frame. For broader tracking context, HOTA remains the standard MOT reference metric \cite{luiten2020hota}; however, on this single-drone case study the combination of center F1, IoU, no-target FPR, fragments, and ID switches gives a more direct answer to whether the system stays on the drone, sizes boxes sensibly, and remains quiet in true no-target intervals.
+
+\begin{table}[!t]
+\caption{Key terms and route codes used throughout the paper}
+\label{tab:metric-defs}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{L{27mm} Y}
+\toprule
+\textbf{Term} & \textbf{Definition} \\
+\midrule
+\route{R010} & Score-filtered clean temporal-split reference after adaptive RGB detection and persistent-track filtering. \\
+\route{R033} & History-guided local re-detection variant for unmatched stable tracks. \\
+\route{R034} & History-gated motion re-detection variant that adds normalized motion prediction and residual gating to \route{R033}. \\
+\route{R020-R017} & Detector-level exact-video calibrated variant with balanced box de-expansion. \\
+\route{R023b+R030} & Postprocessed final-system variant with motion bridging and feature-aware box calibration. \\
+\route{hard\_3} & The hardest low-resolution interval within \route{group 17}, used as the main hard-case recovery probe. \\
+Clean temporal split & Time-ordered 70/15/15 train/val/test separation used for methodological claims. \\
+Exact-video calibration & Uses the same videos for calibration and evaluation; reported only as an application study. \\
+Persistent & A detection survives track filtering and belongs to an active track rather than a raw single-frame candidate. \\
+Stable hit & A track has accumulated enough consistent matched detections to activate local re-detection logic. \\
+Coverage & Fraction of ground-truth annotated frames that are matched by a persistent prediction under the chosen rule. \\
+Fragments & Number of contiguous matched segments assigned to a ground-truth track under the patched evaluator. \\
+ID switch & Change in the matched track identity assigned to a ground-truth trajectory between consecutive matched frames. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The clean methodological split prioritizes persistent center F1 because, in this regime, stable center recovery is a more faithful measure of ``did the system actually keep the drone'' than strict IoU alone. At the same time, the paper always reports IoU@0.3 and IoU@0.5 whenever box quality is part of the claim, so that center accuracy does not hide inflated boxes.
+
+\section{Method}
+
+This section follows the paper's three-part method story: resolution-adaptive dual-branch detection, history-gated recovery, and layered evaluation around those outputs. The separate exact-video engineering branch is described afterwards so the reader can see where deployment-specific refinement starts.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{method_overview.png}
+  \caption{End-to-end process. The clean route combines a resolution-adaptive RGB dual branch, score-aware association, and history-gated local recovery, then reports performance through layered evaluation. The exact-video engineering branch is shown separately because it is not part of the clean methodological claim.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{From classical baseline to detector-tracker}
+
+\textbf{B0/B1 classical baseline:} The project starts from RGB frame differencing, morphological filtering, and connected-component candidates, followed by nearest-neighbor track linking. This stage is fast, simple, and interpretable, but it is fragile under tree motion, cloud texture, compression noise, and very small targets.
+
+\textbf{Tiled detector stage:} Once it became clear that presence-only metrics were masking box-level failure, the pipeline introduced sampled-frame CVAT box evaluation and a tiled \route{yolov8n} detector implemented with the Ultralytics package \cite{ultralyticsyolo}. During inference, each frame is sliced, detections are merged with non-maximum suppression, and the output is converted into the same \route{detections.csv} and \route{tracks.json} format used by the classical stage so that tracker behavior and evaluator outputs remain directly comparable. This is the first point where the pipeline moves decisively beyond the classical baseline.
+
+\subsection{Resolution-adaptive RGB clean split model}
+
+Failure analysis on \route{group 17} showed that the clean-split bottleneck was not primarily association logic, but low-resolution scale collapse. The resulting fix is an RGB-first two-branch design:
+\begin{itemize}
+  \item a general high-resolution detector branch, \route{v1}, for clearer videos;
+  \item a low-resolution tiny-target specialist branch, \route{v3}, trained from denser hard-case tiles;
+  \item stricter adaptive confidence thresholds, minimum track hits, and mean-score filtering on the low-resolution branch;
+  \item score-aware association so the recovered recall does not convert into persistent clutter tracks.
+\end{itemize}
+
+This stage yields an important systems lesson: stronger low-resolution recall is only useful when combined with stronger persistence and confidence filtering. The unfiltered \route{v3} branch improves hard-case coverage, but it also floods the evaluator with false positives. The score-filtered clean-split variants (\route{R009}/\route{R010}) are therefore not mere threshold sweeps; they are the point at which low-resolution specialization becomes usable as a methodological contribution.
+
+In the final clean-split configuration, the high-resolution branch keeps coarse \route{640 / 0.25 / 640} slicing, while the low-resolution specialist is constrained by configuration controls such as \route{adaptive\_conf=0.40}, \route{min\_track\_hits=4}, \route{score\_match\_beta=0.5}, and \route{min\_track\_mean\_score=0.50}. Those concrete settings matter because the project repeatedly found that detector recall alone does not determine final tracking quality; detector evidence and track persistence must be tuned together.
+
+The two detector branches are also trained differently. The base \route{v1} detector is trained for 10 epochs at image size 640 on a temporally split tile dataset with 1562 / 364 / 354 train/val/test tiles. The low-resolution specialist \route{v3} is trained for 10 epochs at image size 896 from a denser temporal dataset with \route{tile\_size=512}, \route{tile\_overlap=0.5}, \route{positive\_tile\_policy=all\_center}, and a group-specific \route{frame\_stride=3} override for \route{group 17}; its training split contains 9534 / 2226 / 2232 tiles. At inference time, the clean split uses the same lightweight greedy track updater with \route{max\_distance=70} pixels and \route{max\_gap=3} sampled steps across all detector variants.
+
+\subsection{History-guided local re-detection (\route{R033})}
+
+\route{R032} tested a ByteTrack-like score hysteresis rule where low-score detections may extend active tracks but cannot start new clutter tracks. That probe failed to improve the clean frontier. The next idea was therefore more local and more conservative: if a stable track temporarily loses a detector box, search only in a small region around the predicted position and keep the box size tied to recent detector evidence.
+
+This produces the history-guided local re-detection variant, \route{R033}. Its purpose is not to invent new targets, but to recover weak evidence for already-established tracks. In effect, the method uses history to decide where detector-like attention should be spent, which is why it improves clean center and IoU metrics without changing the no-target false-positive rate.
+
+\subsection{History-gated motion re-detection (\route{R034})}
+
+Frame-level auditing of \route{17 hard\_3} revealed that \route{R033}'s main failure was not an absence of motion cues. Instead, three early correct hits were followed by a motion-inconsistent detector association, which polluted the track history before local re-detection was allowed to operate. \route{R034} addresses that issue with normalized motion prediction, residual gating, and earlier activation of local re-detection:
+\begin{equation}
+\label{eq:motion}
+\bm{v}_k = \frac{\bm{c}_k - \bm{c}_{k-1}}{\max(1, f_k - f_{k-1})}, \qquad
+\hat{\bm{c}}_t = \bm{c}_k + (f_t - f_k)\bm{v}_k,
+\end{equation}
+where $\bm{c}_k$ is the center of the last stable hit and $f_k$ is its frame index. Candidate matches that disagree strongly with $\hat{\bm{c}}_t$ can be rejected by the motion gate, and local re-detection becomes eligible after three stable hits rather than four.
+
+Detector outputs from overlapping tiles are merged by non-maximum suppression with IoU threshold 0.45. The clean split then uses track-wise greedy association over active tracks with age at most three sampled steps. For track $i$ and detection $j$, the assignment cost is
+\begin{equation}
+\label{eq:assoc}
+\mathcal{C}_{ij} = \frac{\lVert \bm{d}_j - \hat{\bm{c}}_i \rVert_2}{\max(\epsilon, s_j^\beta)},
+\end{equation}
+where $\bm{d}_j$ is the detection center, $s_j$ is the detector score, $\beta=0.5$, and $\epsilon$ avoids division by zero. Matches are accepted only when the center distance is at most 70 pixels; when motion prediction is enabled, the admissible radius is enlarged by a factor of 1.15. The selected \route{R034} configuration also rejects detector associations whose residual to the normalized motion prediction exceeds 35 pixels after three stable hits.
+
+Local recovery is defined operationally rather than heuristically. For each unmatched stable track, the algorithm centers a 256$\times$256 ROI on $\hat{\bm{c}}_t$; if an existing detector box already falls within 25 pixels of that prediction, the local search is skipped. Inside the ROI, frame differencing between the current and previous frame is blurred, thresholded at intensity 8, morphologically opened and dilated, and then converted into connected components. The candidate minimizing distance-to-prediction plus a small area penalty is selected, restricted to component areas between 2 and 500 pixels, and converted into a box by reusing the latest detector-backed track size. The resulting local candidate can only extend the same existing track; it never initializes a new one.
+
+The effect is deliberately narrow and honest. \route{R034} improves clean center F1, presence F1, and \route{hard\_3} recall, but it does not dominate every clean metric. In particular, its clean IoU@0.5 is slightly below \route{R033}, so the preferred clean variant remains metric-specific rather than absolute.
+
+\begin{table}[!t]
+\caption{Pseudo-code summary of history-gated local re-detection}
+\label{tab:r034-pseudocode}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{L{8mm}Y}
+\toprule
+\textbf{Step} & \textbf{Operation} \\
+\midrule
+1 & Select detector branch: base \route{v1} for high-resolution video, specialist \route{v3} for low-resolution video. \\
+2 & Run tiled detection on frame $I_t$ and merge tile outputs with NMS. \\
+3 & Associate merged detections to active tracks with score-aware greedy matching. \\
+4 & For each unmatched active track with at least $h_{\min}$ stable hits, predict the next center with Eq.~(\ref{eq:motion}) and search a local motion region. \\
+5 & If a local candidate exists and its residual to the predicted center is below the motion gate, reuse the latest detector-supported box size on that track and attach the candidate only to the existing track. \\
+6 & Update track state and filter tracks by minimum hits and mean score; local re-detections never start new tracks. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Application-oriented exact-video variants}
+
+For completeness, the paper also reports an application-oriented exact-video study on the same three clips. Because its assumptions are narrower than the clean split, it is described separately and should not be read as the main methodological contribution:
+\begin{itemize}
+  \item \route{R017/R018}: low-resolution branch calibration using all labeled frames from the exact videos, plus a one-target-per-frame cleanup under the one-drone-per-video assumption; the robust operating point is \route{R017} with \route{base\_conf=0.02} and \route{adaptive\_conf=0.20}, while \route{R018} lowers the adaptive threshold to \route{0.10};
+  \item \route{R020}: box de-expansion around fixed centers to correct inflated boxes from tiny-target label expansion, with balanced group-wise shrink factors \route{17: 0.55 / 0.55} and \route{21: 0.77 / 0.60};
+  \item \route{R023b}: single-target motion bridging for selected dense clips and full-video sampled continuity under a deployment-only qualifier;
+  \item \route{R030}: feature-aware width and height calibration to improve exact-video IoU without changing center tracks; the selected fit uses \route{log\_w\_quadratic} for width, \route{log\_w\_log\_h\_cy} for height, and matched detections with \route{IoU >= 0.3}.
+\end{itemize}
+
+\begin{table}[!t]
+\caption{Claim boundary by evidence regime}
+\label{tab:claim-boundary}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{24mm} L{21mm} L{13mm} L{25mm} Y Y}
+\toprule
+\textbf{Variant} & \textbf{Training / calibration scope} & \textbf{Post-proc.} & \textbf{Strongest audited metric} & \textbf{What the result supports} & \textbf{What it must not be described as} \\
+\midrule
+\rowcolor{rowgray}
+History-gated clean split variant (\route{R034}) & clean temporal split & none & center \metric{0.919}, presence \metric{0.940}, \route{17 hard\_3} F1 \metric{0.560} & strongest clean center localization, presence, and hard-case recall in this repository & exact-video perfection, detector-native continuity, or broad state-of-the-art generalization \\
+History-guided clean strict-IoU variant (\route{R033}) & clean temporal split & none & center \metric{0.910}, IoU@0.5 \metric{0.880} & slightly best clean strict-IoU variant & ``\route{hard\_3} is solved'' or ``best clean tracking on every axis'' \\
+Detector-level exact-video variant (\route{R020-R017}) & exact-video calibration on groups 17/21 & none & center \metric{0.972}, IoU@0.5 \metric{0.794}, audited \route{group 17} no-target-prefix FPR \metric{0.000} & strongest detector-level exact-video result, with the no-target claim restricted to the audited \route{group 17} prefix & detector-native perfect tracking or cross-distribution generalization \\
+Postprocessed final-system variant (\route{R023b + R030}) & exact-video calibration & single-target bridge + box calibration & sampled full-video center \metric{0.987}, IoU@0.5 \metric{0.938}; dense selected clips at \metric{1.000} center / presence & strongest final-system exact-video quality & clean algorithmic superiority or detector-native frame-perfect output \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This artifact is intentionally a single-split case study: the current paper reports one time-ordered split and one fixed seed, so robustness claims are limited to that audited setup rather than to split-averaged or seed-averaged behavior.
+
+\subsection{Implementation details and artifact availability}
+
+Table~\ref{tab:implementation} consolidates the main training, inference, availability, and integrity-check settings so that the clean split and the exact-video study remain easy to distinguish.
+
+\begin{table}[!t]
+\caption{Implementation details and availability statement}
+\label{tab:implementation}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{27mm} Y Y}
+\toprule
+\textbf{Aspect} & \textbf{Clean temporal-split setting} & \textbf{Exact-video study / availability note} \\
+\midrule
+Split policy & Selected labeled frames are sorted temporally and split 70/15/15 into train/val/test by \filepath{scripts/prepare\_yolo\_dataset.py}; only this split supports the methodological claim. & Exact-video calibration uses the script's \route{all\_train} mode so that all annotated frames from the target videos can supervise calibration; these numbers are therefore application-only. \\
+Detector training & Base detector \route{v1}: image size 640, 10 epochs, and 1562 / 364 / 354 train/val/test tiles. Low-resolution specialist \route{v3}: image size 896, 9534 / 2226 / 2232 tiles, \route{tile\_size=512}, \route{tile\_overlap=0.5}, \route{positive\_tile\_policy=all\_center}, and \route{group 17: frame\_stride=3}. Dataset generation and detector training use seed 7. & The application study reuses the same detector family, then adds exact-video calibration for the low-resolution clips before reporting \route{R017}/\route{R018}, \route{R020}, \route{R023b}, and \route{R030}. \\
+Inference and tracking & Group \route{01} uses base tiling \route{640 / 0.25 / 640}; groups \route{17}/\route{21} use adaptive tiling \route{448 / 0.6 / 896}. Greedy association uses \route{max\_distance=70}, \route{max\_gap=3}, \route{score\_match\_beta=0.5}, \route{min\_track\_hits=4}, and \route{min\_track\_mean\_score=0.50}. & Detector-level exact-video operating points are \route{R017} (\route{base\_conf=0.02}, \route{adaptive\_conf=0.20}) and \route{R018} (\route{adaptive\_conf=0.10}). \\
+History-based recovery & \route{R034} enables normalized motion prediction, \route{motion\_gate\_min\_hits=3}, \route{motion\_gate\_max\_residual=35}, \route{track\_redetect\_min\_track\_hits=3}, \route{track\_redetect\_max\_distance=70}, and local motion search with threshold 8; local recoveries never start new tracks. & \route{R023b} adds single-target motion bridging, while \route{R030} changes width/height only through feature-aware box calibration and keeps center trajectories unchanged. \\
+Availability & Data availability: the raw RGB/IR videos and frame-level annotations are not publicly redistributed because they come from a supervisor-provided local collection for an internal student project. & Code availability: the project archive accompanying this manuscript contains the training, inference, evaluation, figure-generation, and claim-audit artifacts under \filepath{scripts/}, \filepath{experiments/}, \filepath{refine-logs/}, and \filepath{paper/}. \\
+Integrity checks & Clean-route bookkeeping is guarded by regression tests under \filepath{tests/test\_evaluation\_regressions.py}, covering persistent-track semantics and contiguous-fragment counting in the evaluators. & The postprocessed routes keep explicit source provenance through \route{source\_counts}, \route{source\_breakdown}, and source-resolved match summaries, so bridge-supported boxes are not silently reported as detector-native evidence. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Experimental Results}
+
+This section follows the same three-part story as the method section: the progression to the clean dual-branch baseline, the hard-case recovery story behind \route{R033}/\route{R034}, and the separate exact-video engineering branch. Figures are used as reading aids, but the quantitative tables remain the source of record.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.49\textwidth]{performance_ladder.png}\hfill
+  \includegraphics[width=0.49\textwidth]{route_tradeoffs.png}
+  \caption{Left: center-F1 progression from classical baselines to the final system. The orange/red exact-video branch is shown only as a separate engineering evidence regime and is not directly comparable to the clean methodological frontier. Right: metric-specific preferences. \route{R034} is the strongest clean variant for center localization, presence, and \route{hard\_3} recall, while \route{R033} remains slightly stronger on clean IoU@0.5 and \route{R030} is best for exact-video box quality.}
+  \label{fig:quant}
+\end{figure}
+
+\subsection{Clean split progression}
+
+\begin{table}[!t]
+\caption{Clean split progression before the history-based frontier}
+\label{tab:clean-progression}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{L{27mm} L{13mm} Y}
+\toprule
+\textbf{Variant} & \textbf{Center F1} & \textbf{Role in the progression} \\
+\midrule
+Tuned RGB motion baseline (B1) & \metric{0.410} & Classical frame differencing saturates early under clutter and tiny targets. \\
+RGB + IR late validation (B2) & 0.114 & Negative ablation; late IR validation suppresses true positives on the current videos. \\
+MOG2 background model (B3) & 0.307 & Negative ablation; more motion candidates appear, but clutter dominates. \\
+Tiled detector baseline & 0.812 & First detector-based jump that clearly outperforms all classical baselines. \\
+Adaptive RGB detector & 0.866 & Resolution-aware branch selection repairs the low-resolution scale collapse seen in \route{group 17}. \\
+Score-filtered clean-split variant (\route{R009}) & 0.899 & Stricter persistence and score-aware association convert low-resolution recall into usable clean performance. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:clean-progression} and Fig.~\ref{fig:quant} show that the final result is not the outcome of a single threshold sweep. The progression is systematic: classical motion is saturated early; tiled detection produces the first clear jump; adaptive RGB branching repairs the low-resolution failure mode; and score-aware filtering prevents that gain from turning into persistent clutter. That progression should still be read as a converged systems path rather than as a fully factorized causal study, because the low-resolution specialist changes routing, tile density, image size, and later score filtering together. Only after this clean-split progression is established does the paper compare the history-based frontier and then report the separate exact-video study.
+
+\subsection{Clean frontier comparison and continuity trade-offs}
+
+\begin{table}[!t]
+\caption{Clean temporal-split frontier: overall metrics, group-wise center F1, and continuity}
+\label{tab:clean-frontier}
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{L{33mm} c c c c c c c c c c}
+\toprule
+\textbf{Variant} & \textbf{Center} & \textbf{Presence} & \textbf{IoU@0.5} & \textbf{01} & \textbf{17} & \textbf{21} & \textbf{17 hard\_3} & \textbf{Coverage} & \textbf{Frag.} & \textbf{ID sw.} \\
+\midrule
+Score-filtered clean-split reference (\route{R010}) & 0.902 & 0.927 & 0.873 & 0.980 & 0.807 & \metric{0.941} & 0.310 & 0.858 & 8.00 & 8 \\
+History-guided local re-detection (\route{R033}) & 0.910 & 0.929 & \metric{0.880} & 0.980 & 0.807 & \metric{0.941} & 0.310 & 0.873 & 5.67 & 8 \\
+\rowcolor{rowgray}
+History-gated motion re-detection (\route{R034}) & \metric{0.919} & \metric{0.940} & 0.878 & 0.980 & \metric{0.838} & 0.937 & \metric{0.560} & \metric{0.890} & 5.67 & 10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The strongest clean claim must therefore remain specific. Table~\ref{tab:clean-frontier} shows that \route{R034} improves overall center F1, presence F1, clean coverage, and the hardest \route{group 17} interval, while \route{R033} retains the slight strict-IoU advantage. Under the patched continuity metric, both history-based variants reduce corrected fragments relative to \route{R010}, but only \route{R033} does so without increasing ID switches; \route{R034} keeps the same lower fragment count while raising ID switches to 10. The correct summary is therefore ``best clean center localization, presence, and hard-case recall,'' not ``best clean tracking quality on every axis.''
+
+\begin{table}[!t]
+\caption{Targeted \route{group 17} ablation of the R034 mechanism}
+\label{tab:r034-ablation}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{L{18mm} c c c c Y}
+\toprule
+\textbf{Variant} & \textbf{Center} & \textbf{Prec.} & \textbf{Presence} & \textbf{Frag.} & \textbf{Takeaway} \\
+\midrule
+Motion only & 0.807 & 0.924 & 0.816 & 9 & Normalized motion prediction alone does not fix the poisoned-history failure. \\
+Gate only & 0.804 & 0.927 & 0.809 & 7 & A residual gate without earlier activation trims bad links but does not unlock the missed span. \\
+Hits=3, no gate & 0.835 & 0.914 & 0.853 & 11 & Earlier activation is the main recall unlock, but it admits noisier continuation. \\
+\rowcolor{rowgray}
+Full R034 & \metric{0.838} & \metric{0.921} & \metric{0.853} & 11 & The selected combination keeps the early-activation gain while recovering precision. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:r034-ablation} clarifies the mechanism story. Earlier activation after three stable hits is the key unlock, while the history-consistency gate mainly restores precision after that unlock rather than creating the gain by itself. The table is intentionally a targeted \route{group 17} mechanism probe rather than a full clean-split factorization across every metric, so the claim it supports is specifically about the diagnosed hard-case failure mode. Carrying that combination back into the full clean split is what lifts full-video \route{17 hard\_3} from \metric{0.310} to \metric{0.560}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{hard3_gain.png}
+  \caption{Dedicated clean-route comparison on \route{group 17 hard\_3}. \route{R033} keeps the same full-video hard-case recall as \route{R010}, while \route{R034} is the first clean route to raise the interval from \metric{0.310} to \metric{0.560} (\metric{+0.250} absolute, \metric{+80.6\%} relative).}
+  \label{fig:hard3}
+\end{figure}
+
+Figure~\ref{fig:hard3} makes the hard-case story explicit rather than leaving it buried inside a larger multi-metric plot. That interval is exactly where the history-gated recovery matters most, so the paper treats it as a dedicated visual checkpoint instead of just another table entry.
+
+\subsection{Negative ablations around the clean frontier}
+
+\begin{table}[!t]
+\caption{Negative ablations and rejected follow-ups around the clean split}
+\label{tab:ablations}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{20mm} L{33mm} L{25mm} Y}
+\toprule
+\textbf{Variant} & \textbf{Why it was tested} & \textbf{Representative result} & \textbf{Decision} \\
+\midrule
+\route{B2} & Check whether IR can act as a late validation gate on top of RGB candidates & center F1 \metric{0.114}; presence F1 \metric{0.089} & reject; mild cross-modal misalignment and weak IR contrast suppress true positives instead of helping \\
+\route{B3} & Check whether a denser MOG2 foreground mask can beat the RGB frame-difference baseline & center F1 \metric{0.307} vs. tuned RGB B1 at \metric{0.410} & reject; recall rises slightly, but clutter dominates and the main objective degrades \\
+\route{R011} & Check whether the later gain is simply explained by a larger low-resolution backbone & center F1 drops from \metric{0.902} to \metric{0.889}; \route{hard\_3} drops from \metric{0.310} to \metric{0.286} & reject; more detector capacity alone does not explain the clean gain and hurts generalization \\
+\route{R032} & Extend existing tracks with low-score hysteresis & center F1 \metric{0.896--0.902}; \route{hard\_3} remains at \metric{0.310} & reject; lower thresholds admit clutter before they recover meaningful hard-case recall \\
+\route{R027/R028} & Test global-greedy association and shifted full-video grids & center F1 drops to \metric{0.895} / \metric{0.888}; continuity worsens & reject; broad global changes hurt overall clean behavior \\
+\route{R029} & Improve the densest \route{17 hard\_3} clip only & dense center F1 \metric{0.944}, IoU@0.5 \metric{0.893}, but fragments worsen from \metric{2} to \metric{22} & keep only as a diagnostic selected-clip refinement, not as a mainline change \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:ablations} matters because it shows that the paper keeps negative evidence, not only the winning path. In particular, the IR result is important for interpretation: infrared fusion was \emph{not} effective here under the tested late-validation design, so the final manuscript keeps RGB-first as the supported primary model instead of forcing a multimodal claim.
+
+\subsection{Failure-case analysis}
+
+\begin{table}[!t]
+\caption{Failure-case analysis of the strongest current routes}
+\label{tab:failure-analysis}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{28mm} L{40mm} L{24mm} Y}
+\toprule
+\textbf{Failure pattern} & \textbf{Diagnosed cause} & \textbf{Best current route} & \textbf{Remaining gap} \\
+\midrule
+Clean \route{17 hard\_3} miss span & An early motion-inconsistent detector association poisons the track history before local recovery becomes eligible. & \route{R034} & Full-video hard-case F1 improves to \metric{0.560}, but clean continuity is still not literally frame-perfect. \\
+Strict-IoU drop on \route{21 difficult} & The drone center is recovered, but the global balanced box scale is too large for this clip under strict IoU. & selected-scale \route{R023b} / \route{R030} & Clip-specific fixes help, but they belong to the engineering branch rather than the clean claim. \\
+Late miss in \route{01} & Detector evidence still collapses on some difficult late frames even when the overall route is stable. & none & All compared routes can still miss the annotated target in this scene. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{g01_remaining_failure.png}
+  \caption{Failure case. A late high-resolution frame in \route{group 01} where all compared variants miss the annotated target. The panel illustrates the residual miss pattern that remains even after the final clean-split refinements.}
+  \label{fig:qual-3}
+\end{figure}
+
+The paper treats failure analysis as a teaching tool rather than an appendix. Table~\ref{tab:failure-analysis} and Fig.~\ref{fig:qual-3} show that the current system still has three distinct limits: clean hard-case recall is improved but not solved, strict box quality can lag behind center recovery, and a few difficult late frames remain detector-evidence-limited. These observations are exactly why the manuscript keeps the clean route and the exact-video engineering route separate.
+
+\subsection{Application-oriented exact-video study}
+
+\begin{table}[!t]
+\caption{Application-oriented exact-video summary (the FPR column is audited only on the \route{group 17} no-target prefix)}
+\label{tab:application-summary}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{L{13mm} c c c c Y}
+\toprule
+\textbf{ID} & \textbf{Center} & \textbf{Presence} & \textbf{IoU@0.5} & \textbf{FPR} & \textbf{Role} \\
+\midrule
+\route{R020-R017} & 0.972 & 0.978 & 0.794 & \metric{0.000} & Strong detector-level exact-video setting; the zero-FPR claim is restricted to the audited \route{group 17} no-target prefix. \\
+\route{R023b} & 0.987 & 0.992 & 0.802 & \metric{0.000} & Improves sampled continuity, but \metric{90.2\%} of final boxes are bridge-added. \\
+\route{R030} & 0.987 & 0.992 & \metric{0.938} & \metric{0.000} & Best exact-video box quality; adjusts width/height without changing centers. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!t]
+\caption{Dense selected-clip audit for the application-oriented exact-video study (the only audited no-target clip is the \route{group 17} prefix)}
+\label{tab:dense-audit}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{L{45mm} L{18mm} L{24mm} L{18mm} Y}
+\toprule
+\textbf{Clip / variant} & \textbf{Center F1} & \textbf{Presence F1 / FPR} & \textbf{IoU@0.5} & \textbf{Main takeaway} \\
+\midrule
+\route{17} true no-target clip, \route{R020-R017} & --- & FPR \metric{0.000} & --- & The detector-level exact-video route stays quiet before the first annotated drone appears \\
+\route{17 hard\_3}, \route{R020-R017} & 0.934 & 0.938 & 0.881 & Strong route, but not yet literally frame-perfect \\
+\route{17 hard\_3}, gap interpolation $\leq 20$ & 0.968 & 0.976 & 0.892 & Short-gap repair helps, but long gaps remain \\
+\rowcolor{rowgray}
+\route{17 hard\_3}, \route{R023b} & \metric{1.000} & \metric{1.000} & 0.891 & Under the explicit single-target deployment assumption, literal center/presence continuity is reachable on the selected hard clip \\
+\route{21 difficult}, \route{R020-R017} & 0.993 & 0.993 & 0.069 & Center tracking is already strong, but the global box scale is too large for strict IoU on this clip \\
+\rowcolor{rowgray}
+\route{21 difficult}, selected scale + \route{R023b} & \metric{1.000} & \metric{1.000} & \metric{0.997} & The selected clip can satisfy center, presence, and strict box accuracy simultaneously \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The role of the exact-video study is not to inflate the headline numbers, but to test how far the same system can be pushed under narrower assumptions. Table~\ref{tab:application-summary} gives the sampled global summary, while Table~\ref{tab:dense-audit} checks whether those numbers can be interpreted literally on the hardest selected clips. The detector-level calibrated variant is already strong, but literal hard-case continuity on selected clips still requires \route{R023b}. Likewise, \route{R030} primarily improves box quality on the sampled global route; it does not create the center trajectory by itself. These results are useful as an application study, but they remain secondary to the clean-split contribution of \route{R033}/\route{R034}.
+
+\subsection{Qualitative comparison}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.49\textwidth]{g01_clear_stable.png}\hfill
+  \includegraphics[width=0.49\textwidth]{g17_no_target_fp.png}
+  \caption{Qualitative comparison, part I. Left: a clear \route{group 01} slice where detector-based routes are already much more stable than the classical B1 baseline. Right: a no-target \route{group 17} slice where false-positive suppression matters as much as recall.}
+  \label{fig:qual-1}
+\end{figure}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.49\textwidth]{g17_hard3_recovery.png}\hfill
+  \includegraphics[width=0.49\textwidth]{g21_difficult_background.png}
+  \caption{Qualitative comparison, part II. Left: the hardest \route{group 17 hard\_3} slice that motivated the \route{R033}/\route{R034} clean-split refinements. Right: a difficult \route{group 21} background where center recovery becomes strong before strict box sizing is fully corrected.}
+  \label{fig:qual-2}
+\end{figure}
+
+Figs.~\ref{fig:qual-1} and \ref{fig:qual-2} clarify two issues that raw metrics cannot fully capture. First, the detector-based routes are visibly more stable than the classical baseline in both positive and negative intervals. Second, even before clip-specific engineering fixes, the clean route already shows the right qualitative trend: center recovery becomes reliable earlier than strict box sizing.
+
+\section{Discussion and Limitations}
+
+\subsection{What the case study supports}
+
+If one only watches the final demo outputs, the system may look like ``a detector plus some postprocessing.'' The full evidence chain is more informative than that simplified view:
+\begin{itemize}
+  \item Classical motion, IR late validation, MOG2, and several tracker-side follow-ups were all tested, and multiple directions failed clearly.
+  \item The successful clean split is diagnosis-driven rather than the result of unbounded parameter search.
+  \item The strongest clean gains come from \route{R033} and especially \route{R034}, where the added logic addresses a concrete history-poisoning failure mode.
+  \item The strongest exact-video outputs come from a separate application study with narrower assumptions than the clean split.
+\end{itemize}
+
+The main scientific contribution is therefore a disciplined and self-contained case study under limited data. Negative evidence is preserved, variant provenance is explicit, and the strongest claims remain inside the evidence boundary that supports them.
+
+\subsection{Practical deployment note}
+
+For engineering use, the route should be chosen by objective rather than by one global winner:
+\begin{itemize}
+  \item choose \route{R034} when the goal is the strongest clean center localization, presence, and hard-case recall;
+  \item choose \route{R033} when strict clean IoU@0.5 is the primary reporting metric;
+  \item choose \route{R020-R017} for the most conservative exact-video operating point with zero audited no-target false alarms;
+  \item choose \route{R023b + R030} only for final visual demos on videos \route{01/17/21}, and only with the explicit qualifier that it is a postprocessed exact-video engineering route.
+\end{itemize}
+
+\subsection{Why infrared fusion was ineffective here}
+
+The study does not ignore infrared data; it treats IR as a testable hypothesis. On the current videos, RGB is visually more stable, and IR late validation is harmed by contrast limitations and mild cross-modal misalignment. As a result, \route{B2} reduces center F1 to \metric{0.114}. The correct conclusion is not that IR is universally unhelpful, but that under the present videos, alignment, and late-validation design, IR does not improve the main objective and should remain an auxiliary or negative-ablation variant.
+
+\subsection{Limitations and future work}
+
+The case study should still be read with four limitations in mind:
+\begin{itemize}
+  \item \textbf{External validity is narrow.} The evidence comes from only three local video groups and does not replace evaluation on public anti-UAV benchmarks.
+  \item \textbf{Clean \route{hard\_3} is improved, not solved.} \route{R034} raises full-video \route{17 hard\_3} F1 to \metric{0.560}, but it does not make the clean split literally frame-perfect.
+  \item \textbf{The final exact-video study depends heavily on postprocessing.} In the bridged route, 9842 out of 10906 final boxes, or \metric{90.2\%}, come from bridge-added support rather than detector-native frame outputs.
+  \item \textbf{The remaining clean gap appears detector-evidence-limited.} Later probes such as \route{R035}, \route{R036}, and \route{R037} did not improve the clean frontier, suggesting that further gain is more likely to require stronger detector evidence or richer training data than another small threshold adjustment.
+\end{itemize}
+
+These limitations also define the most useful next steps: expand box-labeled data, add harder negative backgrounds, improve the low-resolution specialist branch, and revisit RGB-IR fusion only after stricter alignment and a better fusion protocol are available. The accompanying project archive contains the variant configurations, evaluation logs, run summaries, and figure-generation scripts needed to recheck the reported numbers, even though the raw videos themselves remain private.
+
+\section{Conclusion}
+
+This paper presents a small but carefully audited course-paper case study of tiny-drone detection and tracking in complex-background videos. The main conclusions are straightforward:
+\begin{itemize}
+  \item The clean method is best understood through three ideas: a resolution-adaptive RGB dual branch, history-gated motion re-detection, and a layered evaluation protocol.
+  \item RGB-first tiled detection is the strongest supported primary model on the current data; IR late validation and MOG2 are documented negative ablations rather than hidden dead ends.
+  \item \route{R033} and \route{R034} are diagnosis-driven clean-split refinements. \route{R034} is the best clean variant for center localization, presence, and hard-case recall, while \route{R033} retains a slight clean advantage on strict IoU@0.5.
+  \item \route{R020-R017} and \route{R023b + R030} remain useful engineering routes for exact-video deployment and demo discussion, but they do not replace the clean methodological conclusion.
+\end{itemize}
+
+Under those stated boundaries, the paper is intentionally modest: it aims to be rigorous, readable, and useful for supervisor evaluation, while staying explicit that the current evidence supports a careful case study rather than a broad journal-level generalization claim.
+
+\begin{thebibliography}{99}
+
+\bibitem{akyon2022sahi}
+F. C. Akyon, S. O. Altinuc, and A. Temizel, ``Slicing Aided Hyper Inference and Fine-Tuning for Small Object Detection,'' in \emph{Proc. IEEE Int. Conf. Image Process. (ICIP)}, 2022, also available as arXiv:2202.06934.
+
+\bibitem{zhang2022bytetrack}
+Y. Zhang \emph{et al.}, ``ByteTrack: Multi-Object Tracking by Associating Every Detection Box,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2022, also available as arXiv:2110.06864.
+
+\bibitem{liu2024birds}
+T. Liu, Y. Kawanishi, T. Komamizu, and I. Ide, ``Tracking Small Birds by Detection Candidate Region Filtering and Detection History-aware Association,'' arXiv:2405.17323, 2024.
+
+\bibitem{bergmann2019tracktor}
+P. Bergmann, T. Meinhardt, and L. Leal-Taixe, ``Tracking Without Bells and Whistles,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2019, doi: 10.1109/ICCV.2019.00103.
+
+\bibitem{zivkovic2004mog2}
+Z. Zivkovic, ``Improved Adaptive Gaussian Mixture Model for Background Subtraction,'' in \emph{Proc. Int. Conf. Pattern Recognit. (ICPR)}, 2004, pp. 28--31, doi: 10.1109/ICPR.2004.1333992.
+
+\bibitem{ultralyticsyolo}
+Ultralytics, ``Ultralytics YOLO Documentation,'' 2026. [Online]. Available: \url{https://docs.ultralytics.com/}
+
+\bibitem{luiten2020hota}
+J. Luiten, A. Osep, P. Dendorfer, P. Torr, A. Geiger, L. Leal-Taixe, and B. Leibe, ``HOTA: A Higher Order Metric for Evaluating Multi-Object Tracking,'' arXiv:2009.07736, 2020.
+
+\bibitem{du2018uavdt}
+D. Du \emph{et al.}, ``The Unmanned Aerial Vehicle Benchmark: Object Detection and Tracking,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2018.
+
+\bibitem{jiang2021antiuav}
+N. Jiang \emph{et al.}, ``Anti-UAV: A Large Multi-Modal Benchmark for UAV Tracking,'' arXiv:2101.08466, 2021.
+
+\bibitem{zhang2022vtuav}
+P. Zhang, J. Zhao, D. Wang, H. Lu, and X. Ruan, ``Visible-Thermal UAV Tracking: A Large-Scale Benchmark and New Baseline,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2022, pp. 8886--8895.
+
+\bibitem{cheng2022soda}
+G. Cheng \emph{et al.}, ``Towards Large-Scale Small Object Detection: Survey and Benchmarks,'' arXiv:2207.14096, 2022.
+
+\bibitem{zhu2022tinytrack}
+Y. Zhu \emph{et al.}, ``Tiny Object Tracking: A Large-Scale Dataset and A Baseline,'' arXiv:2202.05659, 2022.
+
+\bibitem{zhang2024esm}
+Q. Zhang, L. Qiu, L. Zhou, and J. An, ``ESM-YOLO: Enhanced Small Target Detection Based on Visible and Infrared Multi-modal Fusion,'' in \emph{Proc. Asian Conf. Comput. Vis. (ACCV)}, 2024, pp. 1454--1469.
+
+\bibitem{guo2025yolomg}
+H. Guo, X. Lin, and S. Zhao, ``YOLOMG: Vision-based Drone-to-Drone Detection with Appearance and Pixel-Level Motion Fusion,'' arXiv:2503.07115, 2025.
+
+\end{thebibliography}
+
+\end{document}

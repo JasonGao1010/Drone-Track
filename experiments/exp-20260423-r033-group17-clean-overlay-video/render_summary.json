@@ -1,0 +1,19 @@
+{
+  "run_dir": "experiments/exp-20260420-r033-history-motion-redetect-tracksize-full",
+  "title": "R033 clean route: detector + tracker + history-guided motion re-detection (no deployment postprocess)",
+  "mark_bridge": false,
+  "groups": [
+    {
+      "group": "17",
+      "video": "raw/videos/17/192.168.1.64_01_20260106074624921.mp4",
+      "output": "experiments/exp-20260423-r033-group17-clean-overlay-video/group_17_r033_clean_detection_tracking.mp4",
+      "source_width": 1280,
+      "source_height": 720,
+      "output_width": 1280,
+      "output_height": 720,
+      "fps": 25.0,
+      "rendered_frames": 5356,
+      "detections_drawn": 349
+    }
+  ]
+}

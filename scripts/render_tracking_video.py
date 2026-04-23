@@ -48,6 +48,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--max-frames", type=int, default=0, help="Debug limit; 0 renders the full clip.")
     parser.add_argument(
+        "--output-prefix",
+        default="tracking_overlay",
+        help="Filename prefix for rendered MP4 files.",
+    )
+    parser.add_argument(
         "--title",
         default="R023b final system: detector + tracker + single-target motion bridge",
     )
@@ -225,7 +230,7 @@ def render_group(group: str, args: argparse.Namespace, summaries: dict[str, dict
         out_h -= 1
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = args.output_dir / f"group_{group}_r023b_detection_tracking.mp4"
+    output_path = args.output_dir / f"group_{group}_{args.output_prefix}.mp4"
     writer = cv2.VideoWriter(str(output_path), cv2.VideoWriter_fourcc(*args.codec), fps, (out_w, out_h))
     if not writer.isOpened():
         raise RuntimeError(f"Could not open VideoWriter for {output_path}")

@@ -33,6 +33,18 @@ DETECTION_FIELDNAMES = [
 ]
 
 
+def summarize_track_sources(boxes: list[dict]) -> dict[str, int]:
+    return dict(
+        sorted(Counter(str(box.get("source", "detector")) for box in boxes).items())
+    )
+
+
+def summarize_detection_sources(rows: list[dict]) -> dict[str, int]:
+    return dict(
+        sorted(Counter(str(row.get("source", "detector")) for row in rows).items())
+    )
+
+
 @dataclass
 class Track:
     track_id: int
@@ -397,6 +409,10 @@ def assign_tracks(
             track.score_ema = score_ema_alpha * float(det["score"]) + (1.0 - score_ema_alpha) * track.score_ema
         track.boxes.append(det.copy())
 
+    def passes_track_hint(track: Track, det: dict) -> bool:
+        track_hint_id = det.get("track_hint_id")
+        return track_hint_id is None or int(track_hint_id) == track.track_id
+
     active_tracks = [t for t in tracks if sample_idx - t.last_frame <= max_gap]
     unmatched = set(range(len(detections)))
     if association_mode == "global_greedy":
@@ -404,6 +420,8 @@ def assign_tracks(
         for active_idx, track in enumerate(active_tracks):
             predicted_center, allowed_distance = predict_track_state(track)
             for det_idx, det in enumerate(detections):
+                if not passes_track_hint(track, det):
+                    continue
                 dist = math.hypot(det["cx"] - predicted_center[0], det["cy"] - predicted_center[1])
                 if dist > allowed_distance:
                     continue
@@ -428,6 +446,8 @@ def assign_tracks(
             best_cost = float("inf")
             for det_idx in list(unmatched):
                 det = detections[det_idx]
+                if not passes_track_hint(track, det):
+                    continue
                 dist_to_prediction = math.hypot(det["cx"] - predicted_center[0], det["cy"] - predicted_center[1])
                 if dist_to_prediction > allowed_distance:
                     continue
@@ -971,7 +991,6 @@ def process_video(group: str, video_path: Path, models: dict[str, object], args:
     track_payload = []
     for track in tracks:
         mean_score = safe_div(sum(float(box["score"]) for box in track.boxes), len(track.boxes))
-        source_counts = Counter(str(box.get("source", "detector")) for box in track.boxes)
         track_payload.append(
             {
                 "track_id": track.track_id,
@@ -982,7 +1001,7 @@ def process_video(group: str, video_path: Path, models: dict[str, object], args:
                 "prev_frame": track.prev_frame,
                 "score_ema": track.score_ema,
                 "mean_score": mean_score,
-                "source_counts": dict(sorted(source_counts.items())),
+                "source_counts": summarize_track_sources(track.boxes),
                 "boxes": track.boxes,
             }
         )
@@ -1003,10 +1022,10 @@ def process_video(group: str, video_path: Path, models: dict[str, object], args:
             writer.writerows(filtered_rows)
         track_payload = filtered_tracks
         total_detections = len(filtered_rows)
-        source_breakdown = Counter(str(row.get("source", "detector")) for row in filtered_rows)
+        source_breakdown = summarize_detection_sources(filtered_rows)
     else:
         with detections_csv.open(newline="", encoding="utf-8") as f:
-            source_breakdown = Counter(str(row.get("source", "detector")) for row in csv.DictReader(f))
+            source_breakdown = summarize_detection_sources(list(csv.DictReader(f)))
     summary_tracks = len(track_payload)
     summary_persistent_tracks = sum(1 for track in track_payload if int(track.get("hits", 0)) >= args.min_track_hits)
     tracks_json.write_text(json.dumps(track_payload, indent=2), encoding="utf-8")
@@ -1070,7 +1089,7 @@ def process_video(group: str, video_path: Path, models: dict[str, object], args:
         "track_motion_detector_max_distance": args.track_motion_detector_max_distance,
         "redetections_before_nms": total_redetections,
         "motion_redetections_before_nms": total_motion_redetections,
-        "source_breakdown": dict(sorted(source_breakdown.items())),
+        "source_breakdown": source_breakdown,
     }
     summary_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary

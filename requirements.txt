@@ -2,3 +2,6 @@ numpy>=2.2
 opencv-python-headless>=4.11
 tqdm>=4.66
 ultralytics>=8.4
+markdown>=3.10
+weasyprint>=68.1
+pypdf>=6.10

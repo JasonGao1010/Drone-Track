@@ -134,7 +134,11 @@ def load_temporal_split_boundaries(manifest_path: Path) -> dict[str, dict[str, i
         missing = [split for split, frames in frames_by_split.items() if not frames]
         if missing:
             raise ValueError(
-                f"Group {group} lacks {', '.join(missing)} frames in temporal split manifest"
+                f"Group {group} lacks {', '.join(missing)} frames in the temporal "
+                "split manifest. A manifest produced with --split-mode all_train "
+                "cannot define a held-out region: rebuild it with --split-mode temporal, "
+                "or omit --split-manifest and explicitly use "
+                "--allow-full-video-diagnostic."
             )
         first_val = frames_by_split["val"][0]
         first_test = frames_by_split["test"][0]

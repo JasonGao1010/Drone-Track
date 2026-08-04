@@ -1,8 +1,0 @@
-platform=codex
-link_mode=symlink
-project_path=/home/jasongao/Study/drone_detect_v3
-link_path=/home/jasongao/Study/drone_detect_v3/.agents/skills/aris
-aris_repo=/home/jasongao/Study/drone_detect_v3/.aris/upstream/Auto-claude-code-research-in-sleep
-skill_source=/home/jasongao/Study/drone_detect_v3/.aris/upstream/Auto-claude-code-research-in-sleep/skills/skills-codex
-aris_commit=f6bdbafa99b616609d7125e9db7aab4fc6cac89e
-installed_at=2026-04-19T06:44:36Z

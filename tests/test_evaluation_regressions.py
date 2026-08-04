@@ -56,6 +56,18 @@ def write_detections_csv(path: Path, rows: list[dict]) -> None:
     write_text(path, "\n".join(lines) + "\n")
 
 
+def write_split_manifest(path: Path) -> None:
+    write_text(
+        path,
+        "group,frame,split\n"
+        "17,0,train\n"
+        "17,1,train\n"
+        "17,2,val\n"
+        "17,3,test\n"
+        "17,4,test\n",
+    )
+
+
 def write_minimal_annotations_xml(path: Path, frames: list[int]) -> None:
     box_entries = "\n".join(
         f'    <box frame="{frame}" xtl="0" ytl="0" xbr="10" ybr="10" outside="0" occluded="0" keyframe="1"/>'
@@ -138,6 +150,7 @@ class EvaluationRegressionTests(unittest.TestCase):
                     labels=labels_path,
                     min_track_hits=3,
                     require_persistent=True,
+                    allow_full_video_diagnostic=True,
                 )
             )
 
@@ -207,6 +220,7 @@ class EvaluationRegressionTests(unittest.TestCase):
                     center_threshold=30.0,
                     require_persistent=True,
                     min_track_hits=3,
+                    allow_full_video_diagnostic=True,
                 )
             )
 
@@ -218,6 +232,126 @@ class EvaluationRegressionTests(unittest.TestCase):
             )
             self.assertEqual(result["track_continuity"]["id_switches"], 0)
             self.assertEqual(result["by_source_match_quality"]["track_motion"]["matched"], 2)
+
+    def test_bbox_temporal_scope_excludes_training_frames(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            run_dir = root / "run"
+            group_dir = run_dir / "group_17"
+            annotations_dir = root / "annotations"
+            manifest_path = root / "tile_manifest.csv"
+
+            write_json(
+                run_dir / "run_summary.json",
+                [{"group": "17", "fps": 1.0, "frame_step": 1, "total_frames": 5}],
+            )
+            write_detections_csv(
+                group_dir / "detections.csv",
+                [
+                    {
+                        "group": "17",
+                        "video": "synthetic.mp4",
+                        "frame": frame,
+                        "time_sec": float(frame),
+                        "track_id": 1,
+                        "x": 0,
+                        "y": 0,
+                        "w": 10,
+                        "h": 10,
+                        "area": 100,
+                        "cx": 5,
+                        "cy": 5,
+                        "score": 0.9,
+                        "source": "detector",
+                    }
+                    for frame in range(5)
+                ],
+            )
+            write_minimal_annotations_xml(
+                annotations_dir / "17" / "annotations.xml", list(range(5))
+            )
+            write_split_manifest(manifest_path)
+
+            result = self.evaluate_bbox.evaluate(
+                Namespace(
+                    run_dir=run_dir,
+                    annotations_dir=annotations_dir,
+                    match="center",
+                    iou_threshold=0.1,
+                    center_threshold=30.0,
+                    require_persistent=False,
+                    min_track_hits=3,
+                    split_manifest=manifest_path,
+                    split="test",
+                )
+            )
+
+            self.assertEqual([row["frame"] for row in result["by_frame"]], [3, 4])
+            self.assertEqual(result["overall"]["tp"], 2)
+            self.assertEqual(
+                result["evaluation_scope"]["mode"],
+                "retrospective_temporal_frame_split_diagnostic",
+            )
+            self.assertFalse(result["evaluation_scope"]["reportable_as_strict_test"])
+
+    def test_presence_marks_fpr_unavailable_without_negative_frames(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            run_dir = root / "run"
+            group_dir = run_dir / "group_17"
+            labels_path = root / "labels.csv"
+            manifest_path = root / "tile_manifest.csv"
+
+            write_json(
+                run_dir / "run_summary.json",
+                [{"group": "17", "fps": 1.0, "frame_step": 1, "total_frames": 5}],
+            )
+            write_detections_csv(
+                group_dir / "detections.csv",
+                [
+                    {
+                        "group": "17",
+                        "video": "synthetic.mp4",
+                        "frame": 3,
+                        "time_sec": 3.0,
+                        "track_id": 1,
+                        "x": 0,
+                        "y": 0,
+                        "w": 10,
+                        "h": 10,
+                        "area": 100,
+                        "cx": 5,
+                        "cy": 5,
+                        "score": 0.9,
+                        "source": "detector",
+                    }
+                ],
+            )
+            write_text(
+                labels_path,
+                "group,start_sec,end_sec,target_present,subset,note\n"
+                "17,0,5,1,test,positive-only test region\n",
+            )
+            write_split_manifest(manifest_path)
+
+            result = self.evaluate_presence.evaluate(
+                Namespace(
+                    run_dir=run_dir,
+                    labels=labels_path,
+                    min_track_hits=3,
+                    require_persistent=False,
+                    split_manifest=manifest_path,
+                    split="test",
+                )
+            )
+
+            self.assertEqual(result["overall"]["negative_frames"], 0)
+            self.assertIsNone(result["overall"]["false_positive_rate"])
+            self.assertFalse(result["overall"]["false_positive_rate_estimable"])
+
+    def test_evaluation_scope_must_be_explicit(self):
+        with self.assertRaisesRegex(ValueError, "Evaluation scope is required"):
+            self.evaluate_bbox.resolve_evaluation_scope(Namespace())
 
     def test_infer_source_helpers_keep_default_detector_bucket(self):
         boxes = [

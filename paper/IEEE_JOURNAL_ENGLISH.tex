@@ -20,7 +20,7 @@
 \hypersetup{
   hidelinks,
   pdftitle={A Case Study of RGB-First Tiny-Drone Detection and Tracking in Complex Background Videos},
-  pdfauthor={Jason Gao}
+  pdfauthor={Jinze Gao}
 }
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -38,18 +38,24 @@
 \makeatother
 \newcommand{\filepath}[1]{{\nolinkurl{#1}}}
 
-\title{A Case Study of RGB-First Tiny-Drone Detection and Tracking in Complex Background Videos}
+\title{Historical Exploratory Artifact: A Case Study of RGB-First Tiny-Drone Detection and Tracking in Complex Background Videos}
 
-\author{Jason~Gao%
+\author{Jinze~Gao%
 \thanks{This manuscript reports an undergraduate course-project case study on RGB-first tiny-drone detection and tracking using a supervisor-provided local RGB/RGB-IR video collection.}%
-\thanks{The archived submission package contains code, evaluation artifacts, and figure-generation scripts. Raw videos and frame-level annotations are not publicly redistributed.}}
+\thanks{The private project archive contains code, evaluation artifacts, annotations, and figure-generation scripts. It is not a public-release package; raw videos and custom weights are absent.}}
 
 \begin{document}
 
 \maketitle
 
+\begin{center}
+\fbox{\parbox{0.92\columnwidth}{\textbf{Historical exploratory artifact---performance claims withdrawn.}
+The numerical tables and figures below aggregate sampled frames from the same three video identities used during development. The original evaluators did not enforce the dataset-manifest boundary, tracker state can cross temporal regions, and the manifest-defined test region contains no labelled negative frames. Consequently, ``clean temporal split,'' R034 superiority, and test-like false-positive claims in this document are not valid held-out evidence and must not be cited as formal results. A prospective independent-video evaluation with a frozen protocol is still required.}}
+\end{center}
+\vspace{0.8\baselineskip}
+
 \begin{abstract}
-This paper reports a course-project case study of tiny-drone detection and tracking in complex-background RGB / RGB-IR videos. The clean method is organized around three ideas: a resolution-adaptive RGB dual branch, a history-gated motion re-detection block for unmatched stable tracks, and a layered evaluation protocol that separates center localization, box quality, false alarms, and continuity. Under the clean temporal split, the history-gated variant \route{R034} reaches center F1 \metric{0.919} and presence F1 \metric{0.940}, while lifting full-video \route{group 17 hard\_3} F1 from \metric{0.310} to \metric{0.560}; when strict box quality is prioritized, the earlier \route{R033} remains slightly better on clean IoU@0.5 with \metric{0.880} versus \route{R034} at \metric{0.878}. Negative ablations further show that IR late validation, MOG2 candidate generation, and score-hysteresis tracking do not explain the final gain on this task. A separate exact-video engineering study is retained for deployment discussion, but the main conclusion remains that an RGB-first dual-branch detector with history-gated recovery is the strongest clean solution supported by the current evidence.
+This historical course-project artifact documents an engineering exploration of tiny-drone detection and tracking in complex-background RGB / RGB-IR videos. It preserves a resolution-adaptive tiled detector, score-aware association, history-gated local motion re-detection, and layered evaluation code for provenance. A later audit found that the original headline tables aggregate frames from video identities used during development and were not filtered by the declared dataset split. The displayed performance therefore does not establish held-out generalization or R034 superiority, and test false-positive rate is not estimable from the available test-region labels. A frozen prospective evaluation on independent positive and negative videos is required before any performance claim is reinstated.
 \end{abstract}
 
 \begin{IEEEkeywords}

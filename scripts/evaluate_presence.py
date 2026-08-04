@@ -9,6 +9,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from evaluate_bbox import resolve_evaluation_scope, temporal_split_for_frame
+
 
 def load_labels(path: Path) -> list[dict]:
     labels = []
@@ -65,7 +67,7 @@ def safe_div(num: float, den: float) -> float:
     return num / den if den else 0.0
 
 
-def metrics_from_counts(counts: dict[str, int]) -> dict[str, float]:
+def metrics_from_counts(counts: dict[str, int]) -> dict:
     tp = counts["tp"]
     fp = counts["fp"]
     tn = counts["tn"]
@@ -74,7 +76,8 @@ def metrics_from_counts(counts: dict[str, int]) -> dict[str, float]:
     recall = safe_div(tp, tp + fn)
     f1 = safe_div(2 * precision * recall, precision + recall)
     accuracy = safe_div(tp + tn, tp + fp + tn + fn)
-    false_positive_rate = safe_div(fp, fp + tn)
+    negative_frames = fp + tn
+    false_positive_rate = fp / negative_frames if negative_frames else None
     return {
         "tp": tp,
         "fp": fp,
@@ -84,7 +87,12 @@ def metrics_from_counts(counts: dict[str, int]) -> dict[str, float]:
         "recall": recall,
         "f1": f1,
         "accuracy": accuracy,
+        "negative_frames": negative_frames,
         "false_positive_rate": false_positive_rate,
+        "false_positive_rate_estimable": bool(negative_frames),
+        "false_positive_rate_unavailable_reason": (
+            None if negative_frames else "No negative ground-truth frames were evaluated."
+        ),
     }
 
 
@@ -108,6 +116,7 @@ def frame_range_for_interval(
 
 
 def evaluate(args: argparse.Namespace) -> dict:
+    evaluation_scope, split_boundaries = resolve_evaluation_scope(args)
     labels = load_labels(args.labels)
     summaries = load_run_summary(args.run_dir)
     all_counts = defaultdict(int)
@@ -130,6 +139,8 @@ def evaluate(args: argparse.Namespace) -> dict:
         group_dir = args.run_dir / f"group_{group}"
         persistent_ids = load_persistent_track_ids(group_dir, args.min_track_hits)
         predicted_frames = load_predicted_frames(group_dir, persistent_ids, args.require_persistent)
+        if split_boundaries is not None and group not in split_boundaries:
+            raise ValueError(f"Group {group} is absent from the split manifest")
 
         interval_counts = defaultdict(int)
         for frame in frame_range_for_interval(
@@ -141,6 +152,11 @@ def evaluate(args: argparse.Namespace) -> dict:
             clip_start_frame,
             clip_end_frame,
         ):
+            if (
+                split_boundaries is not None
+                and temporal_split_for_frame(frame, split_boundaries[group]) != args.split
+            ):
+                continue
             pred = frame in predicted_frames
             actual = target == "1"
             if actual and pred:
@@ -176,6 +192,7 @@ def evaluate(args: argparse.Namespace) -> dict:
     return {
         "run_dir": str(args.run_dir),
         "labels": str(args.labels),
+        "evaluation_scope": evaluation_scope,
         "require_persistent": args.require_persistent,
         "min_track_hits": args.min_track_hits,
         "overall": overall,
@@ -207,6 +224,17 @@ def main() -> None:
         "--require-persistent",
         action="store_true",
         help="Only count detections from tracks with at least --min-track-hits hits.",
+    )
+    parser.add_argument(
+        "--split-manifest",
+        type=Path,
+        help="Authoritative temporal tile_manifest.csv used to assign frames to a split.",
+    )
+    parser.add_argument("--split", choices=["train", "val", "test"])
+    parser.add_argument(
+        "--allow-full-video-diagnostic",
+        action="store_true",
+        help="Explicitly allow non-held-out full-video diagnostic aggregation.",
     )
     args = parser.parse_args()
 

@@ -206,8 +206,6 @@ def calibrated_size(original_size: float, predicted_size: float, min_scale: floa
 
 def build_calibrated_box(box: dict, model: dict, min_scale: float, max_scale: float) -> tuple[dict, dict]:
     normalized = normalize_box(box)
-    x = normalized["x"]
-    y = normalized["y"]
     w = normalized["w"]
     h = normalized["h"]
     cx = normalized["cx"]

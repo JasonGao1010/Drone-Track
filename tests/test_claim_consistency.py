@@ -10,6 +10,28 @@ class ClaimConsistencyTests(unittest.TestCase):
     def read_text(self, relative_path: str) -> str:
         return (ROOT / relative_path).read_text(encoding="utf-8")
 
+    def test_manuscripts_withdraw_historical_performance_claims(self):
+        expectations = {
+            "paper/IEEE_JOURNAL_ENGLISH.tex": (
+                "Historical exploratory artifact---performance claims withdrawn.",
+                "must not be cited as formal results",
+            ),
+            "paper/REPORT_XELATEX.tex": (
+                "历史探索性文稿——性能结论已撤回。",
+                "不得作为正式结果引用",
+            ),
+        }
+        for relative_path, phrases in expectations.items():
+            text = self.read_text(relative_path)
+            for phrase in phrases:
+                self.assertIn(phrase, text, relative_path)
+
+    def test_readme_withdraws_strict_test_and_r034_superiority_claims(self):
+        text = self.read_text("README.md")
+        self.assertIn("The previous claim that R034 is the strongest clean route is withdrawn", text)
+        self.assertIn("false-positive rate is unavailable rather than zero", text)
+        self.assertIn("not reportable held-out test results", text)
+
     def test_current_manuscripts_do_not_revert_r010_to_333_fragments(self):
         expectations = {
             "paper/IEEE_JOURNAL_ENGLISH.tex": re.compile(

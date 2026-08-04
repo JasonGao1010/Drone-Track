@@ -33,7 +33,7 @@
 \hypersetup{
   hidelinks,
   pdftitle={复杂背景下无人机小目标检测与跟踪: 分辨率自适应 RGB 检测与历史门控重检测},
-  pdfauthor={Jason Gao}
+  pdfauthor={Jinze Gao}
 }
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -57,11 +57,12 @@
 \renewcommand{\figurename}{图}
 \renewcommand{\refname}{参考文献}
 
-\title{复杂背景下无人机小目标检测与跟踪:\\
+\title{历史探索性文稿（性能结论已撤回）:\\
+复杂背景下无人机小目标检测与跟踪:\\
 分辨率自适应 RGB 检测与历史门控重检测}
 
 \author{
-\IEEEauthorblockN{Jason Gao}
+\IEEEauthorblockN{Jinze Gao}
 \IEEEauthorblockA{本科科研项目\\
 RGB / RGB-IR 无人机检测与跟踪}
 }
@@ -69,8 +70,14 @@ RGB / RGB-IR 无人机检测与跟踪}
 \begin{document}
 \maketitle
 
+\begin{center}
+\fbox{\parbox{0.92\columnwidth}{\textbf{历史探索性文稿——性能结论已撤回。}
+下文表格与图片汇总了与模型开发共用的三组视频中的采样帧；原评测器未按数据集清单强制过滤时间边界，跟踪状态可能跨越时间区域，且清单所定义的测试区域不含已标注的负样本帧。因此，本文中的“纯净时间切分”、R034 最优以及类似测试集误报率的表述均不构成有效的留出测试证据，不得作为正式结果引用。仍需在冻结协议后使用独立视频进行前瞻性评估。}}
+\end{center}
+\vspace{0.8\baselineskip}
+
 \begin{abstract}
-本文面向复杂背景 RGB / RGB-IR 视频中的无人机小目标检测与跟踪任务，在三组本地视频上建立了从传统运动基线、分块 YOLO 检测器、分辨率自适应 RGB 双分支，到历史门控局部重检测的完整证据链。围绕目标极小、背景扰动强、无目标区间明确等特点，本文同时构建存在性、中心定位、IoU 与稠密连续性的分层评测协议。纯研究路线中，\route{R034} 取得中心 F1 \metric{0.919}、存在性 F1 \metric{0.940}，并将全视频 \route{17 hard\_3} F1 从 \metric{0.310} 提升到 \metric{0.560}；若以严格 IoU@0.5 为主指标，\route{R033} 略优，达到 \metric{0.880}。针对指定视频的部署路线，\route{R020-R017} 取得中心 F1 \metric{0.972}、IoU@0.5 F1 \metric{0.794}，并在已审计的 17 组无目标前缀上取得无目标 FPR \metric{0.000}；在单目标桥接与特征感知框校准后，\route{R023b + R030} 的全视频采样中心 F1 和 IoU@0.5 F1 分别达到 \metric{0.987} 和 \metric{0.938}。由于该路线 10906 个最终框中有 9842 个来自 motion bridge 支持框，这些强数字只能被解释为 exact-video 后处理最终系统质量，而不是检测器原生泛化能力。本文始终将纯研究结果、检测器级部署结果与后处理演示结果分层陈述，以保证结论边界与证据范围保持一致。
+本文为本科课程科研项目的历史探索性文稿，记录复杂背景 RGB / RGB-IR 视频中无人机小目标检测与跟踪的工程研究过程。保留内容包括分辨率自适应分块检测、分数感知关联、历史门控局部运动重检测及分层评测代码。后续审查发现，原文的主要结果汇总了开发期间已经使用过的视频身份，且评测器未按声明的数据集切分过滤输出。因此，文中数字不能证明留出泛化或 R034 最优；现有测试时间区域也没有负样本，无法估计测试误报率。只有在冻结协议后，使用独立的正负视频进行前瞻性评估，才能重新提出性能结论。
 \end{abstract}
 
 \begin{IEEEkeywords}

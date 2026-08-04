@@ -102,6 +102,106 @@ def load_run_summary(run_dir: Path) -> dict[str, dict]:
     return {item["group"]: item for item in summaries}
 
 
+def load_temporal_split_boundaries(manifest_path: Path) -> dict[str, dict[str, int]]:
+    """Load half-open temporal split boundaries from a tiled-dataset manifest."""
+    frame_splits: dict[str, dict[int, str]] = defaultdict(dict)
+    with manifest_path.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        required = {"group", "frame", "split"}
+        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise ValueError(
+                f"Split manifest must contain {sorted(required)} columns: {manifest_path}"
+            )
+        for row in reader:
+            group = row["group"]
+            frame = int(row["frame"])
+            split = row["split"].strip().lower()
+            if split not in {"train", "val", "test"}:
+                raise ValueError(f"Unsupported split {split!r} in {manifest_path}")
+            previous = frame_splits[group].get(frame)
+            if previous is not None and previous != split:
+                raise ValueError(
+                    f"Group {group} frame {frame} occurs in both {previous} and {split}"
+                )
+            frame_splits[group][frame] = split
+
+    boundaries = {}
+    for group, mapping in sorted(frame_splits.items()):
+        frames_by_split = {
+            split: sorted(frame for frame, value in mapping.items() if value == split)
+            for split in ("train", "val", "test")
+        }
+        missing = [split for split, frames in frames_by_split.items() if not frames]
+        if missing:
+            raise ValueError(
+                f"Group {group} lacks {', '.join(missing)} frames in temporal split manifest"
+            )
+        first_val = frames_by_split["val"][0]
+        first_test = frames_by_split["test"][0]
+        if not (
+            frames_by_split["train"][-1] < first_val
+            and frames_by_split["val"][-1] < first_test
+        ):
+            raise ValueError(f"Group {group} does not have an ordered train/val/test split")
+        boundaries[group] = {"first_val_frame": first_val, "first_test_frame": first_test}
+    if not boundaries:
+        raise ValueError(f"Split manifest contains no frame rows: {manifest_path}")
+    return boundaries
+
+
+def temporal_split_for_frame(frame: int, boundaries: dict[str, int]) -> str:
+    if frame < boundaries["first_val_frame"]:
+        return "train"
+    if frame < boundaries["first_test_frame"]:
+        return "val"
+    return "test"
+
+
+def resolve_evaluation_scope(
+    args: argparse.Namespace,
+) -> tuple[dict, dict[str, dict[str, int]] | None]:
+    manifest_path = getattr(args, "split_manifest", None)
+    selected_split = getattr(args, "split", None)
+    allow_full_video = bool(getattr(args, "allow_full_video_diagnostic", False))
+    if bool(manifest_path) != bool(selected_split):
+        raise ValueError("--split-manifest and --split must be provided together")
+    if selected_split is not None and selected_split not in {"train", "val", "test"}:
+        raise ValueError(f"Unsupported evaluation split: {selected_split}")
+    if manifest_path:
+        boundaries = load_temporal_split_boundaries(Path(manifest_path))
+        return (
+            {
+                "mode": "retrospective_temporal_frame_split_diagnostic",
+                "split": selected_split,
+                "split_manifest": str(manifest_path),
+                "boundaries_by_group": boundaries,
+                "reportable_as_strict_test": False,
+                "warnings": [
+                    "Frames are filtered by manifest boundaries, but stored tracks may carry state from earlier frames.",
+                    "Video identities and evaluation intervals were available during development; this is not an independent-video test.",
+                ],
+            },
+            boundaries,
+        )
+    if not allow_full_video:
+        raise ValueError(
+            "Evaluation scope is required. Provide --split-manifest and --split, "
+            "or explicitly opt into --allow-full-video-diagnostic."
+        )
+    return (
+        {
+            "mode": "full_video_diagnostic",
+            "split": None,
+            "split_manifest": None,
+            "reportable_as_strict_test": False,
+            "warnings": [
+                "This output aggregates the full evaluated video interval and must not be presented as held-out test performance."
+            ],
+        },
+        None,
+    )
+
+
 def load_persistent_ids(group_dir: Path, min_hits: int) -> set[int]:
     with (group_dir / "tracks.json").open(encoding="utf-8") as f:
         tracks = json.load(f)
@@ -237,6 +337,7 @@ def summarize_track_continuity(track_rows: list[dict]) -> dict:
 
 
 def evaluate(args: argparse.Namespace) -> dict:
+    evaluation_scope, split_boundaries = resolve_evaluation_scope(args)
     annotations, ignored_frames, metas = load_annotations(args.annotations_dir)
     run_summary = load_run_summary(args.run_dir)
     all_counts = defaultdict(int)
@@ -270,6 +371,14 @@ def evaluate(args: argparse.Namespace) -> dict:
         clip_end_frame = int(summary.get("clip_end_frame", total_frames))
         sampled_frames = list(range(clip_start_frame, clip_end_frame, frame_step))
         valid_frames = [frame for frame in sampled_frames if frame not in ignored]
+        if split_boundaries is not None:
+            if group not in split_boundaries:
+                raise ValueError(f"Group {group} is absent from the split manifest")
+            valid_frames = [
+                frame
+                for frame in valid_frames
+                if temporal_split_for_frame(frame, split_boundaries[group]) == args.split
+            ]
 
         annotation_summary[group] = {
             **metas.get(group, {}),
@@ -363,6 +472,7 @@ def evaluate(args: argparse.Namespace) -> dict:
     return {
         "run_dir": str(args.run_dir),
         "annotations_dir": str(args.annotations_dir),
+        "evaluation_scope": evaluation_scope,
         "match": args.match,
         "iou_threshold": args.iou_threshold,
         "center_threshold": args.center_threshold,
@@ -413,6 +523,17 @@ def main() -> None:
     parser.add_argument("--center-threshold", type=float, default=30.0)
     parser.add_argument("--require-persistent", action="store_true")
     parser.add_argument("--min-track-hits", type=int, default=3)
+    parser.add_argument(
+        "--split-manifest",
+        type=Path,
+        help="Authoritative temporal tile_manifest.csv used to assign frames to a split.",
+    )
+    parser.add_argument("--split", choices=["train", "val", "test"])
+    parser.add_argument(
+        "--allow-full-video-diagnostic",
+        action="store_true",
+        help="Explicitly allow non-held-out full-video diagnostic aggregation.",
+    )
     args = parser.parse_args()
 
     result = evaluate(args)

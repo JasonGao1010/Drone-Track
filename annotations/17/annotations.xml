@@ -24,8 +24,8 @@
         </segment>
       </segments>
       <owner>
-        <username>jasongao</username>
-        <email>2878911520@qq.com</email>
+        <username>redacted</username>
+        <email>redacted@example.invalid</email>
       </owner>
       <assignee></assignee>
       <labels>
@@ -48,7 +48,7 @@
         <width>1280</width>
         <height>720</height>
       </original_size>
-      <source>192.168.1.64_01_20260106074624921.mp4</source>
+      <source>group_17_private_video.mp4</source>
     </task>
     <dumped>2026-04-09 06:10:26.419208+00:00</dumped>
   </meta>

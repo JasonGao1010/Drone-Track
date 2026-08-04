@@ -294,6 +294,21 @@ class EvaluationRegressionTests(unittest.TestCase):
             )
             self.assertFalse(result["evaluation_scope"]["reportable_as_strict_test"])
 
+    def test_all_train_manifest_error_explains_valid_alternatives(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            manifest_path = Path(tmpdir) / "tile_manifest.csv"
+            write_text(
+                manifest_path,
+                "group,frame,split\n17,0,train\n17,1,train\n",
+            )
+
+            with self.assertRaisesRegex(ValueError, "--split-mode all_train") as raised:
+                self.evaluate_bbox.load_temporal_split_boundaries(manifest_path)
+
+            self.assertIn("--split-mode temporal", str(raised.exception))
+            self.assertIn("omit both --split-manifest and --split", str(raised.exception))
+            self.assertIn("--allow-full-video-diagnostic", str(raised.exception))
+
     def test_presence_marks_fpr_unavailable_without_negative_frames(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)

@@ -306,6 +306,7 @@ class EvaluationRegressionTests(unittest.TestCase):
                 self.evaluate_bbox.load_temporal_split_boundaries(manifest_path)
 
             self.assertIn("--split-mode temporal", str(raised.exception))
+            self.assertIn("omit both --split-manifest and --split", str(raised.exception))
             self.assertIn("--allow-full-video-diagnostic", str(raised.exception))
 
     def test_presence_marks_fpr_unavailable_without_negative_frames(self):

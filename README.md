@@ -2,6 +2,8 @@
 
 Tiny drones can disappear into the background for several frames. Drone-Track runs YOLOv8n on overlapping RGB tiles, links detections by position and confidence, and searches near a track’s predicted position when the detector misses a target.
 
+**Partial implementation.** The release includes tiled detection, tracking, CVAT annotations and a replay of the recorded predictions. Source videos and trained weights are stored separately.
+
 [Tracking method](theory.md) · [Evaluation](results.md) · [Inference code](scripts/infer_yolo_tiled.py)
 
 ![Two annotated drone boxes in solid black and corresponding detections in dashed blue at a common scale.](assets/boxes.svg)
@@ -44,7 +46,7 @@ python scripts/prepare_yolo_dataset.py --split-mode temporal --output-dir out/ti
 python scripts/train_yolo_detector.py --dataset-dir out/tiles --output-dir out/train
 ```
 
-[RGB motion](scripts/rgb_motion_baseline.py) and [RGB–IR validation](scripts/rgb_ir_late_validation.py) provide comparison methods. The source recordings and trained weights are stored separately.
+[RGB motion](scripts/rgb_motion_baseline.py) and [RGB–IR validation](scripts/rgb_ir_late_validation.py) provide comparison methods.
 
 <details>
 <summary>Historical evaluation correction</summary>
@@ -52,3 +54,7 @@ python scripts/train_yolo_detector.py --dataset-dir out/tiles --output-dir out/t
 The [original manuscripts](paper/) pooled frames across the three development videos. Their tables are exploratory records, not reportable held-out test results. The previous claim that R034 is the strongest clean route is withdrawn. The selected temporal regions have no negative presence labels, so the false-positive rate is unavailable rather than zero.
 
 </details>
+
+## License and citation
+
+[MIT](LICENSE) covers the original code in this release. Recordings, annotations, model weights and third-party software retain their own terms. See the [Ultralytics license](https://github.com/ultralytics/ultralytics/blob/main/LICENSE) for the YOLO dependency. See [CITATION.cff](CITATION.cff) to cite the software.

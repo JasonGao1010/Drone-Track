@@ -6,6 +6,10 @@
 
 # Research Findings
 
+## 2026-12-25 Temporal replay of R034
+
+Of 140 center matches, 14 fail the IoU criterion. Eleven of those are from video 17. The paired examples in [results.md](results.md) show how two center errors within 0.004 pixels of each other can fall on opposite sides of the IoU threshold.
+
 ## 2026-04-23 Focused Clean-Versus-Postprocess Nightmare Review
 
 - Ran a focused `/auto-review-loop` on the exact question "is the pure detector-tracker strong enough on its own, and how should it be separated from the polished postprocessed video?"

@@ -9,51 +9,19 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from evaluate_bbox import resolve_evaluation_scope, temporal_split_for_frame
-
-
-def load_labels(path: Path) -> list[dict]:
-    labels = []
-    with path.open(newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            labels.append(
-                {
-                    "group": row["group"],
-                    "start_sec": float(row["start_sec"]),
-                    "end_sec": float(row["end_sec"]),
-                    "target_present": row["target_present"].strip().lower(),
-                    "subset": row.get("subset", ""),
-                    "note": row.get("note", ""),
-                }
-            )
-    return labels
-
-
-def load_run_summary(run_dir: Path) -> dict[str, dict]:
-    with (run_dir / "run_summary.json").open(encoding="utf-8") as f:
-        summaries = json.load(f)
-    return {item["group"]: item for item in summaries}
-
-
-def load_persistent_track_ids(group_dir: Path, min_hits: int) -> set[int]:
-    tracks_path = group_dir / "tracks.json"
-    if not tracks_path.exists():
-        return set()
-    with tracks_path.open(encoding="utf-8") as f:
-        tracks = json.load(f)
-    persistent_ids = set()
-    for track in tracks:
-        effective_hits = int(track.get("pre_bridge_hits", track.get("hits", 0)))
-        if effective_hits >= min_hits:
-            persistent_ids.add(int(track["track_id"]))
-    return persistent_ids
+from evaluation import (
+    load_interval_labels,
+    load_persistent_ids,
+    load_run_summary,
+    resolve_evaluation_scope,
+    safe_div,
+    temporal_split_for_frame,
+)
 
 
 def load_predicted_frames(group_dir: Path, persistent_ids: set[int], require_persistent: bool) -> set[int]:
     detections_path = group_dir / "detections.csv"
     predicted = set()
-    if not detections_path.exists():
-        return predicted
     with detections_path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             track_id = int(row["track_id"])
@@ -61,10 +29,6 @@ def load_predicted_frames(group_dir: Path, persistent_ids: set[int], require_per
                 continue
             predicted.add(int(row["frame"]))
     return predicted
-
-
-def safe_div(num: float, den: float) -> float:
-    return num / den if den else 0.0
 
 
 def metrics_from_counts(counts: dict[str, int]) -> dict:
@@ -117,11 +81,12 @@ def frame_range_for_interval(
 
 def evaluate(args: argparse.Namespace) -> dict:
     evaluation_scope, split_boundaries = resolve_evaluation_scope(args)
-    labels = load_labels(args.labels)
+    labels = load_interval_labels(args.labels)
     summaries = load_run_summary(args.run_dir)
     all_counts = defaultdict(int)
     group_counts = defaultdict(lambda: defaultdict(int))
     interval_rows = []
+    predictions: dict[str, set[int]] = {}
 
     for label in labels:
         target = label["target_present"]
@@ -137,8 +102,10 @@ def evaluate(args: argparse.Namespace) -> dict:
         clip_start_frame = int(summary.get("clip_start_frame", 0))
         clip_end_frame = int(summary.get("clip_end_frame", total_frames))
         group_dir = args.run_dir / f"group_{group}"
-        persistent_ids = load_persistent_track_ids(group_dir, args.min_track_hits)
-        predicted_frames = load_predicted_frames(group_dir, persistent_ids, args.require_persistent)
+        if group not in predictions:
+            ids = load_persistent_ids(group_dir, args.min_track_hits) if args.require_persistent else set()
+            predictions[group] = load_predicted_frames(group_dir, ids, args.require_persistent)
+        predicted_frames = predictions[group]
         if split_boundaries is not None and group not in split_boundaries:
             raise ValueError(f"Group {group} is absent from the split manifest")
 

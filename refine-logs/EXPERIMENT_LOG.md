@@ -2,6 +2,10 @@
 
 > Complete record of all experiments run in this project. Every experiment gets an entry, successful or not.
 
+## 2026-12-25 R034 evaluation replay
+
+Replayed the [documented commands](../README.md#replay-the-stored-detections) before and after consolidating the evaluators. All eight CSV and JSON artifacts were byte-identical. Center and IoU matching recovered 140 and 126 of 184 boxes. Presence had 42 hits in 72 positive frames. The same three development videos and stored tracks were used throughout. See [frame examples](../results.md#two-nearly-identical-center-errors).
+
 ## Experiment: Conservative Workspace Governance And Push Freeze
 
 **Date**: 2026-04-23  

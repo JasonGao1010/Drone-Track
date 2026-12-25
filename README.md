@@ -1,75 +1,54 @@
-# Tiny-Drone Detection and Tracking Case Study
+# Drone-Track
 
-This repository is an undergraduate course-project case study on detecting and tracking tiny drones in complex RGB and RGB-IR videos. The implementation explores a resolution-adaptive tiled YOLOv8n detector, score-aware association, and history-gated local motion re-detection. It also contains CVAT-to-YOLO preprocessing and separate evaluators for localization, target presence, and track continuity.
+Tiny drones can disappear into the background for several frames. Drone-Track runs YOLOv8n on overlapping RGB tiles, links detections by position and confidence, and searches near a track’s predicted position when the detector misses a target.
 
-## Evidence status
+[Tracking method](theory.md) · [Evaluation](results.md) · [Inference code](scripts/infer_yolo_tiled.py)
 
-The archived papers and experiment folders are **historical exploratory artifacts**, not a validated benchmark result. Their headline tables aggregate sampled frames from the same three video identities used during model development. The original evaluators did not filter their outputs by the dataset manifest, so terms such as “clean temporal split,” “best R034,” and the reported test-like performance must not be interpreted as held-out evidence.
+![Two annotated drone boxes in solid black and corresponding detections in dashed blue at a common scale.](assets/boxes.svg)
 
-The corrected evaluators now require one of two explicit scopes:
+The two detections miss the annotated center by about **1.62 pixels** each. The larger drone on the left scores 0.784 IoU. The smaller one on the right scores 0.487, just below the 0.50 cutoff. Solid outlines show the annotations and dashed outlines show the predictions.
 
-- a manifest-defined temporal region, labelled in the output as a retrospective diagnostic; or
-- `--allow-full-video-diagnostic`, labelled as a full-video diagnostic.
+## Replay the stored detections
 
-Neither mode establishes independent-video generalization because all three video identities were available during development, and stored tracker state may cross a temporal boundary. In addition, the manifest-defined test regions contain no labelled no-target frames, so test false-positive rate is unavailable rather than zero. The previous claim that R034 is the strongest clean route is withdrawn pending a prospective evaluation on independent videos with a frozen protocol.
+The R034 run, CVAT boxes, interval labels and tile manifest are in the repository. These checks use Python 3.10+ and the standard library.
 
-## Main components
+```bash
+run=experiments/exp-20260420-r034-history-gated-motion-redetect-full
+manifest=experiments/exp-20260419-r003-yolo-dataset-v3/tile_manifest.csv
 
-- `scripts/prepare_yolo_dataset.py`: converts CVAT boxes into tiled YOLO datasets with temporal split manifests.
-- `scripts/train_yolo_detector.py`: trains the lightweight detector.
-- `scripts/infer_yolo_tiled.py`: runs resolution-adaptive tiled inference, association, and optional local recovery.
-- `scripts/evaluate_bbox.py`: evaluates center or IoU matching and track continuity with an explicit scope.
-- `scripts/evaluate_presence.py`: evaluates frame-level target presence and marks false-positive rate unavailable when no negative frames exist.
-- `scripts/rgb_motion_baseline.py` and `scripts/rgb_ir_late_validation.py`: classical and RGB-IR comparison routes.
+for match in center iou; do
+  python scripts/evaluate_bbox.py --run-dir "$run" --annotations-dir annotations \
+    --output-dir "out/$match" --match "$match" --center-threshold 30 --iou-threshold 0.5 \
+    --require-persistent --min-track-hits 4 --split-manifest "$manifest" --split test
+done
 
-## Setup
+python scripts/evaluate_presence.py --run-dir "$run" --labels labels/interval_labels.csv \
+  --output-dir out/presence --require-persistent --min-track-hits 4 \
+  --split-manifest "$manifest" --split test
+
+python scripts/compare_boxes.py
+python -m unittest discover -s tests
+```
+
+[Frame and track metrics](results.md) cover the final temporal region of each of three development videos. The replay uses the saved tracker state.
+
+## Train on video
+
+With access to the source videos, place them under `raw/videos/` and pair each group with its CVAT annotations. The following commands train a single tiled detector. The archived run used separate base and adaptive checkpoints.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python scripts/prepare_yolo_dataset.py --split-mode temporal --output-dir out/tiles
+python scripts/train_yolo_detector.py --dataset-dir out/tiles --output-dir out/train
 ```
 
-The dependency list records minimum versions, not a fully locked environment. Ultralytics software and model assets have their own licensing terms; review them before redistribution or commercial use.
+[RGB motion](scripts/rgb_motion_baseline.py) and [RGB–IR validation](scripts/rgb_ir_late_validation.py) provide comparison methods. The source recordings and trained weights are stored separately.
 
-## Re-auditing the stored R034 outputs
+<details>
+<summary>Historical evaluation correction</summary>
 
-The following commands filter stored detections to the temporal test region defined by the authoritative v3 manifest. Their outputs remain retrospective diagnostics, not reportable held-out test results.
+The [original manuscripts](paper/) pooled frames across the three development videos. Their tables are exploratory records, not reportable held-out test results. The previous claim that R034 is the strongest clean route is withdrawn. The selected temporal regions have no negative presence labels, so the false-positive rate is unavailable rather than zero.
 
-```bash
-python scripts/evaluate_bbox.py \
-  --run-dir experiments/exp-20260420-r034-history-gated-motion-redetect-full \
-  --annotations-dir annotations \
-  --output-dir /tmp/drone-r034-test-center \
-  --match center --center-threshold 30 \
-  --require-persistent --min-track-hits 4 \
-  --split-manifest experiments/exp-20260419-r003-yolo-dataset-v3/tile_manifest.csv \
-  --split test
-
-python scripts/evaluate_presence.py \
-  --run-dir experiments/exp-20260420-r034-history-gated-motion-redetect-full \
-  --labels labels/interval_labels.csv \
-  --output-dir /tmp/drone-r034-test-presence \
-  --require-persistent --min-track-hits 4 \
-  --split-manifest experiments/exp-20260419-r003-yolo-dataset-v3/tile_manifest.csv \
-  --split test
-```
-
-Run the regression tests with:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
-```
-
-## Reproducibility and release limits
-
-The supervisor-provided raw videos and trained custom weights are not included, so the repository cannot reproduce training and inference from scratch. The current history also contains CVAT owner metadata, local paths, private capture identifiers, derived labels, cached dataset indexes, and qualitative frames whose redistribution permission has not been established. A public release therefore requires a fresh sanitized export or a verified history rewrite, explicit data permission, and a deliberate project-license decision. Deleting these files only in a new commit would not remove them from earlier Git history.
-
-This project was independently implemented by Jinze Gao under a
-supervisor-assigned undergraduate task. The repository also retains AI-assisted
-research-orchestration and review logs; they are process records and do not
-independently validate scientific claims.
-
-## Historical manuscripts
-
-`paper/IEEE_JOURNAL_ENGLISH.tex` and `paper/REPORT_XELATEX.tex` preserve the original project narrative for provenance. Both are explicitly marked as historical exploratory documents. Their tables and figures must not be cited as current held-out performance evidence.
+</details>

@@ -35,3 +35,9 @@ raw/videos/
 .agents/skills/aris
 tools
 templates
+
+# Local checks and exported diagnostics
+.pytest_cache/
+.ruff_cache/
+out/
+.env

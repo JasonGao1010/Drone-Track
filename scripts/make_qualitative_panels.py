@@ -16,6 +16,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from evaluation import load_run_summary
+
 
 METHODS = [
     {
@@ -181,11 +183,6 @@ def load_annotations(annotations_dir: Path) -> dict[str, dict[int, list[dict]]]:
                 )
         annotations[group] = dict(boxes_by_frame)
     return annotations
-
-
-def load_run_summary(run_dir: Path) -> dict[str, dict]:
-    with (run_dir / "run_summary.json").open(encoding="utf-8") as f:
-        return {item["group"]: item for item in json.load(f)}
 
 
 def persistent_track_ids(group_dir: Path, min_hits: int) -> set[int]:

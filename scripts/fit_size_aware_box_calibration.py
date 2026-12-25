@@ -10,7 +10,8 @@ import math
 import shutil
 from pathlib import Path
 
-from evaluate_bbox import center_distance, iou, load_annotations, load_detections, load_run_summary, match_frame
+from evaluate_bbox import center_distance, iou, load_annotations, match_frame
+from evaluation import load_detections, load_run_summary
 
 
 FIELDNAMES = [

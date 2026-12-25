@@ -5,6 +5,7 @@
 
 | Timestamp | Skill | File | Stage | Description |
 |-----------|-------|------|-------|-------------|
+| 2026-12-25 08:39 UTC | Maintenance | `scripts/evaluation.py`, `scripts/compare_boxes.py`, `assets/boxes.svg`, `theory.md`, `results.md` | evaluation | Shared readers and a two-frame comparison from the saved R034 predictions |
 | 2026-04-23 21:18 | /auto-review-loop | `review-stage/AUTO_REVIEW_20260423_211810.md` | review | Timestamped workspace-governance review log covering conservative cleanup, artifact staging, verification, and push-readiness |
 | 2026-04-23 21:18 | /auto-review-loop | `review-stage/REVIEW_STATE_20260423_211810.json` | review | Timestamped completed state for the workspace-governance review pass (`9.0/10`, ready after final PDF restage) |
 | 2026-04-23 21:18 | /auto-review-loop | `refine-logs/EXPERIMENT_LOG.md` | review | Logged the conservative workspace-governance pass, remediation steps, verification, and final push-readiness verdict |

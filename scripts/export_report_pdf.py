@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 from pathlib import Path
-from urllib.parse import quote
 
 import markdown
 from pypdf import PdfReader
@@ -20,57 +20,17 @@ from weasyprint import HTML
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def file_uri(path: Path) -> str:
-    return "file://" + quote(str(path.resolve()))
-
-
-def first_existing(paths: list[Path]) -> Path | None:
-    for path in paths:
-        if path.exists():
-            return path
-    return None
-
-
 def font_face_css() -> str:
-    regular = first_existing(
-        [
-            Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
-            Path("/mnt/c/Windows/Fonts/Noto Sans SC.ttf"),
-            Path("/mnt/c/Windows/Fonts/NotoSansSC-VF.ttf"),
-            Path("/mnt/c/Windows/Fonts/msyh.ttc"),
-            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-        ]
-    )
-    bold = first_existing(
-        [
-            Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"),
-            Path("/mnt/c/Windows/Fonts/NotoSansSC-Medium.otf"),
-            Path("/mnt/c/Windows/Fonts/msyhbd.ttc"),
-            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
-        ]
-    )
-
-    if regular is None:
-        return ""
-
-    css = [
-        "@font-face {",
-        "  font-family: 'ReportCJK';",
-        f"  src: url('{file_uri(regular)}');",
-        "  font-weight: 400;",
-        "}",
-    ]
-    if bold is not None:
-        css.extend(
-            [
-                "@font-face {",
-                "  font-family: 'ReportCJK';",
-                f"  src: url('{file_uri(bold)}');",
-                "  font-weight: 700;",
-                "}",
-            ]
-        )
-    return "\n".join(css)
+    """Allow project fonts to override system font selection for the report."""
+    rules = []
+    for variable, weight in (("DRONE_REPORT_FONT", 400), ("DRONE_REPORT_BOLD_FONT", 700)):
+        if path := os.getenv(variable):
+            uri = Path(path).expanduser().resolve(strict=True).as_uri()
+            rules.append(
+                "@font-face { font-family: 'ReportCJK'; "
+                f"src: url('{uri}'); font-weight: {weight}; }}"
+            )
+    return "\n".join(rules)
 
 
 def build_css() -> str:
@@ -86,7 +46,7 @@ def build_css() -> str:
   }}
 }}
 body {{
-  font-family: 'ReportCJK', 'Noto Sans SC', 'Microsoft YaHei', 'DejaVu Sans', sans-serif;
+  font-family: 'ReportCJK', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', 'DejaVu Sans', sans-serif;
   color: #1f2933;
   font-size: 10.5pt;
   line-height: 1.58;

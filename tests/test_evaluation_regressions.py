@@ -97,10 +97,23 @@ def write_minimal_annotations_xml(path: Path, frames: list[int]) -> None:
 class EvaluationRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.evaluation = load_script_module("evaluation")
         cls.evaluate_bbox = load_script_module("evaluate_bbox")
         cls.evaluate_presence = load_script_module("evaluate_presence")
         cls.infer_yolo_tiled = load_script_module("infer_yolo_tiled")
         cls.evaluate_bbox_intervals = load_script_module("evaluate_bbox_intervals")
+
+    def test_run_summary_rejects_duplicate_groups(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            folder = Path(tmpdir)
+            write_json(folder / "run_summary.json", [{"group": "17"}, {"group": "17"}])
+            with self.assertRaisesRegex(ValueError, "Duplicate group 17"):
+                self.evaluation.load_run_summary(folder)
+
+    def test_full_video_and_split_are_mutually_exclusive(self):
+        scope = Namespace(split="test", split_manifest="tiles.csv", allow_full_video_diagnostic=True)
+        with self.assertRaisesRegex(ValueError, "either a temporal split"):
+            self.evaluation.resolve_evaluation_scope(scope)
 
     def test_presence_prefers_pre_bridge_hits_for_persistence(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -303,7 +316,7 @@ class EvaluationRegressionTests(unittest.TestCase):
             )
 
             with self.assertRaisesRegex(ValueError, "--split-mode all_train") as raised:
-                self.evaluate_bbox.load_temporal_split_boundaries(manifest_path)
+                self.evaluation.load_temporal_split_boundaries(manifest_path)
 
             self.assertIn("--split-mode temporal", str(raised.exception))
             self.assertIn("omit both --split-manifest and --split", str(raised.exception))

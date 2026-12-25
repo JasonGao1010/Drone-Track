@@ -9,6 +9,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from evaluation import box_metrics, load_interval_labels, load_run_summary
+
 
 DERIVED_INTERVAL_SPECS = {
     ("17", "difficult", "1"): {
@@ -17,50 +19,6 @@ DERIVED_INTERVAL_SPECS = {
         "note": "subdivided from difficult interval",
     }
 }
-
-
-def safe_div(num: float, den: float) -> float:
-    return num / den if den else 0.0
-
-
-def metrics_from_counts(counts: dict[str, int]) -> dict[str, float]:
-    tp = counts["tp"]
-    fp = counts["fp"]
-    fn = counts["fn"]
-    precision = safe_div(tp, tp + fp)
-    recall = safe_div(tp, tp + fn)
-    f1 = safe_div(2 * precision * recall, precision + recall)
-    return {
-        "tp": tp,
-        "fp": fp,
-        "fn": fn,
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
-    }
-
-
-def load_run_summary(run_dir: Path) -> dict[str, dict]:
-    with (run_dir / "run_summary.json").open(encoding="utf-8") as f:
-        summaries = json.load(f)
-    return {item["group"]: item for item in summaries}
-
-
-def load_interval_labels(path: Path) -> list[dict]:
-    rows = []
-    with path.open(newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            rows.append(
-                {
-                    "group": row["group"],
-                    "start_sec": float(row["start_sec"]),
-                    "end_sec": float(row["end_sec"]),
-                    "target_present": row["target_present"].strip().lower(),
-                    "subset": row.get("subset", ""),
-                    "note": row.get("note", ""),
-                }
-            )
-    return rows
 
 
 def load_bbox_by_frame(path: Path) -> list[dict]:
@@ -158,7 +116,7 @@ def evaluate_intervals(
             counts["tp"] += row["tp"]
             counts["fp"] += row["fp"]
             counts["fn"] += row["fn"]
-        metrics = metrics_from_counts(counts)
+        metrics = box_metrics(counts)
         results.append(
             {
                 "group": group,
@@ -176,8 +134,8 @@ def evaluate_intervals(
             by_group_counts[group][key] += counts[key]
 
     return {
-        "overall": metrics_from_counts(overall_counts),
-        "by_group": {group: metrics_from_counts(counts) for group, counts in sorted(by_group_counts.items())},
+        "overall": box_metrics(overall_counts),
+        "by_group": {group: box_metrics(counts) for group, counts in sorted(by_group_counts.items())},
         "by_interval": results,
     }
 
